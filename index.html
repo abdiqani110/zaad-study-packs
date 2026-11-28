@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B6E52">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Zaad Al-Mufassiriin — Student Study Packs</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230B121D%27/%3E%3Cpath d=%27M7 8h8a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H7zM25 8h-8a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h9z%27 fill=%27none%27 stroke=%27%2338D399%27 stroke-width=%272%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem("zaad_theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        var s = localStorage.getItem("zaad_ar_scale");
+        if (s) document.documentElement.style.setProperty("--ar-scale", s);
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+
+    :root {
+      --ar-scale: 1;
+      --bg: #0B121D;
+      --surface: #111B29;
+      --raised: #172436;
+      --elevated: #1D2E44;
+      --line: #263B54;
+      --text: #F3EFE6;
+      --muted: #9FB2C7;
+      --mint: #38D399;
+      --on-mint: #052218;
+      --gold: #EAB34D;
+      --blue: #60A5FA;
+      --purple: #B197FC;
+      --rose: #FB7185;
+      --cyan: #38BDF8;
+      --orange: #FB923C;
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 12px 32px rgba(3, 8, 16, 0.36);
+      --shadow-sm: 0 4px 14px rgba(3, 8, 16, 0.22);
+      --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-ar-serif: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Traditional Arabic", serif;
+      --font-ar-ui: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    }
+    html[data-theme="light"] {
+      --bg: #F7F4EC;
+      --surface: #FFFFFF;
+      --raised: #EFEAE0;
+      --elevated: #E6DFD1;
+      --line: #D7CEBE;
+      --text: #16212C;
+      --muted: #4E5E6E;
+      --mint: #0B6E52;
+      --on-mint: #FFFFFF;
+      --gold: #94610E;
+      --blue: #1D5FA7;
+      --purple: #633BBC;
+      --rose: #BE2558;
+      --cyan: #0369A1;
+      --orange: #C2410C;
+      --shadow: 0 10px 28px rgba(38, 30, 18, 0.08);
+      --shadow-sm: 0 3px 10px rgba(38, 30, 18, 0.05);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overscroll-behavior-y: contain;
+    }
+    .ico { width: 17px; height: 17px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .ar-body, .ar-title, .ar-cell, .ar-inline {
+      font-family: var(--font-ar-serif);
+      letter-spacing: 0 !important;
+    }
+    .ar-pill, .mm-ar, .mm-leaf-ar, .mm-node-ar, .opt-btn, .quiz-q, .ar-ui {
+      font-family: var(--font-ar-ui);
+      letter-spacing: 0 !important;
+    }
+    .ar-inline {
+      font-size: calc(1.08em * var(--ar-scale));
+      color: var(--gold);
+      font-weight: 700;
+      padding-inline: 2px;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 2.5px solid var(--mint);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 12px;
+      top: -60px;
+      background: var(--mint);
+      color: var(--on-mint);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 200;
+      transition: top 120ms ease;
+    }
+    .skip-link:focus { top: 12px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 72px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .brand-tag { font-weight: 700; font-size: 0.92rem; color: var(--mint); letter-spacing: 0.02em; }
+    .btn-outline, .ctrl-btn {
+      min-height: 44px; padding: 8px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--line); background: var(--raised); color: var(--text);
+      cursor: pointer; font-family: inherit; font-weight: 600; font-size: 0.88rem;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .ctrl-btn.sm { min-height: 36px; padding: 5px 12px; font-size: 0.83rem; }
+    .btn-outline:hover, .ctrl-btn:hover { border-color: var(--mint); background: var(--elevated); }
+    .ctrl-btn.active { background: rgba(56, 211, 153, 0.14); border-color: var(--mint); color: var(--mint); }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--mint);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero-ar { font-size: 1.35rem; color: var(--gold); margin: 0 0 4px; font-weight: 700; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.25; }
+    .sub { color: var(--muted); margin: 0 0 16px; max-width: 68ch; font-size: 0.96rem; }
+    .stats-strip { display: flex; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+      background: rgba(96, 165, 250, 0.13); border: 1px solid rgba(96, 165, 250, 0.28);
+      color: var(--blue); font-size: 0.78rem; font-weight: 600;
+    }
+    .badge.mint { background: rgba(56, 211, 153, 0.13); border-color: rgba(56, 211, 153, 0.30); color: var(--mint); }
+    .badge.gold { background: rgba(234, 179, 77, 0.14); border-color: rgba(234, 179, 77, 0.34); color: var(--gold); }
+
+    .filter-bar {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; margin-bottom: 16px;
+    }
+    .search-box { position: relative; flex: 1 1 260px; }
+    .search-box .ico { position: absolute; inset-inline-start: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .search-input {
+      width: 100%; min-height: 44px; padding: 10px 14px 10px 38px;
+      border-radius: var(--radius-sm); border: 1px solid var(--line);
+      background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.96rem;
+    }
+    .track-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .card {
+      display: flex; flex-direction: column; text-decoration: none; color: inherit;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 20px; box-shadow: var(--shadow-sm);
+      transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+    .card:hover { border-color: var(--mint); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .card h2 { margin: 2px 0 8px; font-size: 1.3rem; line-height: 1.6; }
+    .card-so { color: var(--muted); margin: 0 0 16px; font-size: 0.93rem; flex: 1; }
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); margin-bottom: 8px;
+    }
+    .mini-stats { display: flex; gap: 6px; align-items: center; }
+    .local-prog { color: var(--mint); font-weight: 700; }
+    .mini-bar { height: 5px; background: var(--raised); border-radius: 999px; overflow: hidden; }
+    .mini-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint), var(--gold)); border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#hubMain">Skip to lessons</a>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand-tag">ZAAD AL-MUFASSIRIIN · BATCH 3</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="btn-outline" id="installPwaBtn" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Install Offline App</span></button>
+        <button class="btn-outline" id="themeBtn" type="button" aria-label="Switch color theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Dark Mode</span></button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="hero-ar ar-title" dir="rtl">برنامج زاد المفسّرين — الدفعة الثالثة</div>
+      <h1>Interactive Bilingual Study Packs</h1>
+      <p class="sub">Graphic Mind Maps (main ideas, definitions, scholar sayings &amp; nuances), deep Somali comprehension, Arabic kitab notes, active-recall flashcards, and Tamaariin exam simulators — taught by Sheikh Maxamed Sheekh Cumar Dirir.</p>
+      <div class="stats-strip">
+        <span class="badge mint">5 Lessons Ready</span>
+        <span class="badge">84 Exam Questions</span>
+        <span class="badge gold">41 Flashcards</span>
+        <span class="badge mint" id="overallMastery">Your Progress: 0%</span>
+      </div>
+    </header>
+
+    <div class="filter-bar">
+      <div class="search-box">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="search-input" id="hubSearch" type="search" placeholder="Search lessons by Arabic title, Somali topic, or Kitab..." oninput="filterHub()">
+      </div>
+      <div class="track-pills">
+        <button class="ctrl-btn sm active" type="button" data-trackfilter="all" onclick="setTrackFilter(this)">All Tracks</button>
+        <button class="ctrl-btn sm" type="button" data-trackfilter="علوم القرآن" onclick="setTrackFilter(this)">علوم القرآن</button><button class="ctrl-btn sm" type="button" data-trackfilter="علوم القرآن / أصول التفسير" onclick="setTrackFilter(this)">علوم القرآن / أصول التفسير</button><button class="ctrl-btn sm" type="button" data-trackfilter="المدخل إلى علم التفسير" onclick="setTrackFilter(this)">المدخل إلى علم التفسير</button>
+      </div>
+    </div>
+
+    <main id="hubMain">
+    <div class="grid" id="hubGrid"><a class="card" href="L01-ulum-al-quran-part1/index.html" data-track="علوم القرآن" data-lid="L01" data-search="l01 علوم القرآن جمع القرآن الكريم وترتيبه وأهمية اللغة العربية لطالب التفسير ururinta qur&#x27;aanka, habaynta aayadaha &amp; suuradaha, iyo waajibnimada luqadda carabiga علوم القرآن (ص ٥-١٣، ٢٤-٢٦)"><div class="meta"><span class="badge mint">L01</span><span class="badge">علوم القرآن</span><span class="badge gold">علوم القرآن (ص ٥-١٣، ٢٤-٢٦)</span><span class="badge">1:03:13</span></div><h2 class="ar-title" dir="rtl">جمع القرآن الكريم وترتيبه وأهمية اللغة العربية لطالب التفسير</h2><p class="card-so" dir="ltr">Ururinta Qur&#x27;aanka, Habaynta Aayadaha &amp; Suuradaha, iyo Waajibnimada Luqadda Carabiga</p><div class="card-foot"><div class="mini-stats"><span>14 Quizzes</span><span>·</span><span>8 Cards</span><span>·</span><span>12 Segments</span></div><div class="local-prog" data-prog-for="L01"></div></div><div class="mini-bar"><div class="mini-bar-fill" data-bar-for="L01"></div></div></a><a class="card" href="L02-ulum-al-quran-part2/index.html" data-track="علوم القرآن / أصول التفسير" data-lid="L02" data-search="l02 علوم القرآن / أصول التفسير المكي والمدني وأسباب النزول والمحكم والمتشابه والناسخ والمنسوخ وأقسام القرآن makki iyo madani, asbaabul nuzuul, muxkam iyo mutashaabih, naasikh iyo mansuukh, iyo qasamyada qur&#x27;aanka علوم القرآن (ص ٢٦-٣٤)"><div class="meta"><span class="badge mint">L02</span><span class="badge">علوم القرآن / أصول التفسير</span><span class="badge gold">علوم القرآن (ص ٢٦-٣٤)</span><span class="badge">52:46</span></div><h2 class="ar-title" dir="rtl">المكي والمدني وأسباب النزول والمحكم والمتشابه والناسخ والمنسوخ وأقسام القرآن</h2><p class="card-so" dir="ltr">Makki iyo Madani, Asbaabul Nuzuul, Muxkam iyo Mutashaabih, Naasikh iyo Mansuukh, iyo Qasamyada Qur&#x27;aanka</p><div class="card-foot"><div class="mini-stats"><span>15 Quizzes</span><span>·</span><span>8 Cards</span><span>·</span><span>24 Segments</span></div><div class="local-prog" data-prog-for="L02"></div></div><div class="mini-bar"><div class="mini-bar-fill" data-bar-for="L02"></div></div></a><a class="card" href="L03-ulum-al-quran-part3/index.html" data-track="علوم القرآن" data-lid="L03" data-search="l03 علوم القرآن إعجاز القرآن الكريم وتناسق الآيات والسور والخاتمة في الاستغناء بالقرآن mucjisada qur&#x27;aanka, isku xirnaanta aayadaha iyo suuradaha, iyo ku filnaanshaha qur&#x27;aanka علوم القرآن (ص ٣٥-٣٧، ٥١-٥٣)"><div class="meta"><span class="badge mint">L03</span><span class="badge">علوم القرآن</span><span class="badge gold">علوم القرآن (ص ٣٥-٣٧، ٥١-٥٣)</span><span class="badge">41:04</span></div><h2 class="ar-title" dir="rtl">إعجاز القرآن الكريم وتناسق الآيات والسور والخاتمة في الاستغناء بالقرآن</h2><p class="card-so" dir="ltr">Mucjisada Qur&#x27;aanka, Isku xirnaanta Aayadaha iyo Suuradaha, iyo Ku filnaanshaha Qur&#x27;aanka</p><div class="card-foot"><div class="mini-stats"><span>11 Quizzes</span><span>·</span><span>8 Cards</span><span>·</span><span>7 Segments</span></div><div class="local-prog" data-prog-for="L03"></div></div><div class="mini-bar"><div class="mini-bar-fill" data-bar-for="L03"></div></div></a><a class="card" href="L04-madkhal-tafsir-part1/index.html" data-track="المدخل إلى علم التفسير" data-lid="L04" data-search="l04 المدخل إلى علم التفسير مدخل إلى علم التفسير: تعريفه وأهميته وحكمه وفضله وشروطه hordhaca cilmiga tafsiirka: qeexitaankiisa, ahmiyaddiisa, xukunkiisa, fadligiisa iyo shuruudihiisa مدخل إلى علم التفسير (ص ٢-٣)"><div class="meta"><span class="badge mint">L04</span><span class="badge">المدخل إلى علم التفسير</span><span class="badge gold">مدخل إلى علم التفسير (ص ٢-٣)</span><span class="badge">18:53</span></div><h2 class="ar-title" dir="rtl">مدخل إلى علم التفسير: تعريفه وأهميته وحكمه وفضله وشروطه</h2><p class="card-so" dir="ltr">Hordhaca Cilmiga Tafsiirka: Qeexitaankiisa, Ahmiyaddiisa, Xukunkiisa, Fadligiisa iyo Shuruudihiisa</p><div class="card-foot"><div class="mini-stats"><span>16 Quizzes</span><span>·</span><span>7 Cards</span><span>·</span><span>22 Segments</span></div><div class="local-prog" data-prog-for="L04"></div></div><div class="mini-bar"><div class="mini-bar-fill" data-bar-for="L04"></div></div></a><a class="card" href="L05-madkhal-tafsir-part2/index.html" data-track="المدخل إلى علم التفسير" data-lid="L05" data-search="l05 المدخل إلى علم التفسير مَدْخَلٌ إِلَى عِلْمِ التَّفْسِيرِ (الجزء الثاني) hordhaca cilmiga tafsiirka (qaybta 2aad) مدخل إلى علم التفسير (ص ٤-١١)"><div class="meta"><span class="badge mint">L05</span><span class="badge">المدخل إلى علم التفسير</span><span class="badge gold">مدخل إلى علم التفسير (ص ٤-١١)</span><span class="badge">1:13:57</span></div><h2 class="ar-title" dir="rtl">مَدْخَلٌ إِلَى عِلْمِ التَّفْسِيرِ (الجزء الثاني)</h2><p class="card-so" dir="ltr">Hordhaca Cilmiga Tafsiirka (Qaybta 2aad)</p><div class="card-foot"><div class="mini-stats"><span>28 Quizzes</span><span>·</span><span>10 Cards</span><span>·</span><span>9 Segments</span></div><div class="local-prog" data-prog-for="L05"></div></div><div class="mini-bar"><div class="mini-bar-fill" data-bar-for="L05"></div></div></a></div>
+    </main>
+  </div>
+
+  <script>
+    const LESSONS_META = [{"lesson_id": "L01", "quizzes": [1, 0, 2, 2, 0, 0, 1, 0, 3, 1, 1, 0, 1, 1], "fc_count": 8}, {"lesson_id": "L02", "quizzes": [1, 2, 0, 0, 0, 0, 0, 0, 2, 1, 2, 1, 1, 2, 1], "fc_count": 8}, {"lesson_id": "L03", "quizzes": [0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1], "fc_count": 8}, {"lesson_id": "L04", "quizzes": [2, 2, 0, 3, 2, 1, 0, 1, 1, 2, 1, 1, 2, 1, 1, 2], "fc_count": 7}, {"lesson_id": "L05", "quizzes": [2, 2, 0, 3, 2, 2, 1, 2, 2, 0, 2, 1, 0, 0, 1, 2, 1, 3, 0, 1, 1, 2, 1, 1, 2, 1, 1, 0], "fc_count": 10}];
+    const ICON_SUN = "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg>";
+    const ICON_MOON = "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>";
+    function syncThemeBtn() {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      const btn = document.getElementById("themeBtn");
+      btn.innerHTML = (isDark ? ICON_SUN : ICON_MOON) + "<span>" + (isDark ? "Light Mode" : "Dark Mode") + "</span>";
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    }
+    syncThemeBtn();
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("zaad_theme", next); } catch {}
+      syncThemeBtn();
+    });
+
+    let activeTrack = "all";
+    function setTrackFilter(btn) {
+      activeTrack = btn.dataset.trackfilter || "all";
+      document.querySelectorAll("[data-trackfilter]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      filterHub();
+    }
+    function filterHub() {
+      const q = (document.getElementById("hubSearch").value || "").toLowerCase();
+      document.querySelectorAll("#hubGrid .card").forEach(card => {
+        const tOk = activeTrack === "all" || card.dataset.track === activeTrack;
+        const qOk = !q || card.dataset.search.includes(q);
+        card.style.display = (tOk && qOk) ? "flex" : "none";
+      });
+    }
+
+    (function hydrateProgress() {
+      let totalUnits = 0, doneUnits = 0;
+      LESSONS_META.forEach(item => {
+        let qAns = {}, fcAns = {};
+        try { qAns = JSON.parse(localStorage.getItem("zaad_quiz_" + item.lesson_id) || "{}"); } catch {}
+        try { fcAns = JSON.parse(localStorage.getItem("zaad_fc_" + item.lesson_id) || "{}"); } catch {}
+        let qCorrect = 0;
+        item.quizzes.forEach((ci, idx) => { if (qAns[idx] === ci) qCorrect += 1; });
+        let fcDone = Object.values(fcAns).filter(v => v === "mastered").length;
+        const denom = Math.max(1, item.quizzes.length + item.fc_count);
+        const pct = Math.round(((qCorrect + fcDone) / denom) * 100);
+        totalUnits += denom;
+        doneUnits += (qCorrect + fcDone);
+        const lbl = document.querySelector(`[data-prog-for="${item.lesson_id}"]`);
+        const bar = document.querySelector(`[data-bar-for="${item.lesson_id}"]`);
+        if (lbl && (qCorrect > 0 || fcDone > 0)) lbl.textContent = `${pct}% mastered`;
+        if (bar) bar.style.width = pct + "%";
+      });
+      const overall = totalUnits ? Math.round((doneUnits / totalUnits) * 100) : 0;
+      document.getElementById("overallMastery").textContent = `Your Progress: ${overall}%`;
+    })();
+
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById("installPwaBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installBtn) installBtn.hidden = false;
+    });
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installBtn.hidden = true;
+      });
+    }
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B6E52">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <title>L02 — المكي والمدني وأسباب النزول والمحكم والمتشابه والناسخ والمنسوخ وأقسام القرآن</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230B121D%27/%3E%3Cpath d=%27M7 8h8a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H7zM25 8h-8a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h9z%27 fill=%27none%27 stroke=%27%2338D399%27 stroke-width=%272%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem("zaad_theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        var s = localStorage.getItem("zaad_ar_scale");
+        if (s) document.documentElement.style.setProperty("--ar-scale", s);
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+
+    :root {
+      --ar-scale: 1;
+      --bg: #0B121D;
+      --surface: #111B29;
+      --raised: #172436;
+      --elevated: #1D2E44;
+      --line: #263B54;
+      --text: #F3EFE6;
+      --muted: #9FB2C7;
+      --mint: #38D399;
+      --on-mint: #052218;
+      --gold: #EAB34D;
+      --blue: #60A5FA;
+      --purple: #B197FC;
+      --rose: #FB7185;
+      --cyan: #38BDF8;
+      --orange: #FB923C;
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 12px 32px rgba(3, 8, 16, 0.36);
+      --shadow-sm: 0 4px 14px rgba(3, 8, 16, 0.22);
+      --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-ar-serif: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Traditional Arabic", serif;
+      --font-ar-ui: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    }
+    html[data-theme="light"] {
+      --bg: #F7F4EC;
+      --surface: #FFFFFF;
+      --raised: #EFEAE0;
+      --elevated: #E6DFD1;
+      --line: #D7CEBE;
+      --text: #16212C;
+      --muted: #4E5E6E;
+      --mint: #0B6E52;
+      --on-mint: #FFFFFF;
+      --gold: #94610E;
+      --blue: #1D5FA7;
+      --purple: #633BBC;
+      --rose: #BE2558;
+      --cyan: #0369A1;
+      --orange: #C2410C;
+      --shadow: 0 10px 28px rgba(38, 30, 18, 0.08);
+      --shadow-sm: 0 3px 10px rgba(38, 30, 18, 0.05);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overscroll-behavior-y: contain;
+    }
+    .ico { width: 17px; height: 17px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .ar-body, .ar-title, .ar-cell, .ar-inline {
+      font-family: var(--font-ar-serif);
+      letter-spacing: 0 !important;
+    }
+    .ar-pill, .mm-ar, .mm-leaf-ar, .mm-node-ar, .opt-btn, .quiz-q, .ar-ui {
+      font-family: var(--font-ar-ui);
+      letter-spacing: 0 !important;
+    }
+    .ar-inline {
+      font-size: calc(1.08em * var(--ar-scale));
+      color: var(--gold);
+      font-weight: 700;
+      padding-inline: 2px;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 2.5px solid var(--mint);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 12px;
+      top: -60px;
+      background: var(--mint);
+      color: var(--on-mint);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 200;
+      transition: top 120ms ease;
+    }
+    .skip-link:focus { top: 12px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 16px 88px;
+    }
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .crumbs a {
+      color: var(--mint);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding-inline: 4px;
+    }
+    .crumbs a:hover { text-decoration: underline; }
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-outline, .tab-btn, .ctrl-btn, .sec-done-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--raised);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+      touch-action: manipulation;
+    }
+    .ctrl-btn.sm, .sec-done-btn { min-height: 36px; padding: 5px 11px; font-size: 0.82rem; }
+    .btn-outline:hover, .ctrl-btn:hover, .sec-done-btn:hover {
+      border-color: var(--mint);
+      background: var(--elevated);
+    }
+    .ctrl-btn.active, .sec-done-btn.done {
+      background: rgba(56, 211, 153, 0.14);
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+    .font-ctl {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--raised);
+    }
+    .font-ctl button {
+      min-height: 44px;
+      min-width: 42px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0 10px;
+    }
+    .font-ctl button:hover { background: var(--elevated); color: var(--mint); }
+    .font-ctl button + button { border-inline-start: 1px solid var(--line); }
+
+    /* Hero header — Islamic editorial restraint */
+    .hero {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--mint);
+      border-radius: 20px;
+      padding: 22px 22px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle at top right, rgba(234, 179, 77, 0.10), transparent 68%);
+      pointer-events: none;
+    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; position: relative; z-index: 1; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.13);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      color: var(--blue);
+      font-size: 0.79rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .badge.mint { background: rgba(56, 211, 153, 0.13); border-color: rgba(56, 211, 153, 0.30); color: var(--mint); }
+    .badge.gold { background: rgba(234, 179, 77, 0.14); border-color: rgba(234, 179, 77, 0.34); color: var(--gold); }
+    .hero h1 {
+      margin: 4px 0 8px;
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      line-height: 1.58;
+      position: relative;
+      z-index: 1;
+    }
+    .hero .subtitle { color: var(--muted); margin: 0 0 14px; font-size: 0.96rem; position: relative; z-index: 1; }
+    .hero-progress {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .prog-track {
+      flex: 1 1 180px;
+      height: 8px;
+      background: var(--raised);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint), var(--gold));
+      border-radius: 999px;
+      transition: width 260ms ease;
+    }
+    .prog-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .prog-stats strong { color: var(--text); }
+
+    /* Navigation Tabs (Desktop) & Bottom Dock (Mobile) */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+    .tab-btn.active {
+      background: var(--mint);
+      color: var(--on-mint);
+      border-color: var(--mint);
+      box-shadow: var(--shadow-sm);
+    }
+    .mobile-dock { display: none; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Cards & Prose */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card.highlight-gold {
+      border-color: rgba(234, 179, 77, 0.45);
+      border-inline-start: 4px solid var(--gold);
+    }
+    .card.sec-mastered { border-inline-start: 4px solid var(--mint); }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .card-head h3 { margin: 0; font-size: 1.12rem; line-height: 1.45; }
+    .card-head-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .ar-pill {
+      color: var(--purple);
+      font-weight: 700;
+      font-size: calc(1.02rem * var(--ar-scale));
+      margin-top: 3px;
+    }
+    .clean-list { margin: 8px 0 0; padding-inline-start: 20px; max-width: 74ch; }
+    .clean-list li { margin-bottom: 9px; }
+    .ar-body {
+      font-size: calc(1.2rem * var(--ar-scale));
+      line-height: 1.95;
+    }
+    .prose-so { max-width: 72ch; font-size: 1.02rem; }
+    .prose-so p { margin: 0 0 12px; }
+    .prose-so p:last-child { margin-bottom: 0; }
+
+    /* Split View (Somali + Arabic Side-by-Side on Desktop) */
+    .summary-mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .split-wrap { display: none; }
+    .split-wrap.show { display: block; }
+    .single-wrap.hide { display: none; }
+    .split-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .split-pane + .split-pane {
+      border-inline-start: 1px solid var(--line);
+      padding-inline-start: 20px;
+    }
+    .split-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .split-head h4 { margin: 0; font-size: 1.04rem; }
+    @media (max-width: 900px) {
+      .split-card { grid-template-columns: 1fr; }
+      .split-pane + .split-pane { border-inline-start: 0; border-top: 1px solid var(--line); padding-inline-start: 0; padding-top: 14px; }
+      .split-toggle-btn { display: none !important; }
+    }
+
+    /* Mind Map (Mind-Elixir Pro) */
+    .mm-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .mm-toolbar-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .mm-search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+    }
+    .search-box .ico {
+      position: absolute;
+      inset-inline-start: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px 10px 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--raised);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+    }
+    .mm-legend {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+    }
+    .mm-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid currentColor;
+      background: rgba(255, 255, 255, 0.04);
+      white-space: nowrap;
+      font-family: var(--font-ar-ui);
+    }
+    .mm-legend-btn {
+      cursor: pointer;
+      min-height: 32px;
+      padding: 3px 11px;
+      transition: transform 140ms ease, opacity 140ms ease, box-shadow 140ms ease;
+    }
+    .mm-legend-btn:hover { transform: translateY(-1px); }
+    .mm-legend-btn.active {
+      box-shadow: 0 0 0 2px currentColor;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .kind-definition { color: var(--cyan); }
+    .kind-scholar_quote { color: var(--gold); }
+    .kind-consideration { color: var(--rose); }
+    .kind-rule { color: var(--purple); }
+    .kind-evidence { color: var(--mint); }
+    .kind-division, .kind-main_idea { color: var(--blue); }
+    .kind-example { color: var(--orange); }
+
+    .mm-viewport {
+      position: relative;
+      width: 100%;
+      height: clamp(460px, 66vh, 680px);
+      background:
+        radial-gradient(circle at 50% 45%, rgba(56, 211, 153, 0.06), transparent 65%),
+        radial-gradient(var(--line) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      box-shadow: var(--shadow);
+    }
+    .mm-viewport.panning { cursor: grabbing; }
+    .mm-hud {
+      position: absolute;
+      inset-block-end: 12px;
+      inset-inline-end: 12px;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      opacity: 0.96;
+    }
+    .mm-hud button {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0 9px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .mm-hud button:hover { background: var(--raised); color: var(--mint); }
+    .mm-hud-sep { width: 1px; height: 20px; background: var(--line); }
+    .mm-focus-pill {
+      position: absolute;
+      inset-block-start: 12px;
+      inset-inline-start: 12px;
+      z-index: 15;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--mint);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .mm-focus-pill.show { display: inline-flex; }
+    .mm-focus-pill button {
+      border: 0;
+      background: var(--mint);
+      color: var(--on-mint);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mm-graphic-wrap.mm-fullscreen,
+    .mm-graphic-wrap:fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--bg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100vw;
+      height: 100vh;
+    }
+    .mm-graphic-wrap.mm-fullscreen .mm-viewport,
+    .mm-graphic-wrap:fullscreen .mm-viewport {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 300px;
+    }
+    .mm-graphic-wrap.mm-fullscreen .mm-inspector,
+    .mm-graphic-wrap:fullscreen .mm-inspector {
+      margin-top: 0;
+      flex-shrink: 0;
+    }
+    .mm-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .mm-wires { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+    .mm-node {
+      position: absolute;
+      border-radius: 14px;
+      padding: 10px 13px;
+      background: var(--raised);
+      border: 1.5px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      max-width: 300px;
+      min-width: 150px;
+      cursor: pointer;
+      transition: box-shadow 150ms ease, border-color 150ms ease, opacity 180ms ease;
+    }
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--mint);
+      box-shadow: 0 0 0 2.5px rgba(56, 211, 153, 0.34);
+    }
+    .mm-node.dimmed { opacity: 0.24; }
+    .mm-node.matched {
+      box-shadow: 0 0 0 3px rgba(234, 179, 77, 0.55);
+      border-color: var(--gold) !important;
+    }
+    .mm-node.root-node {
+      background: linear-gradient(145deg, #102B27, #13253C);
+      border: 2px solid var(--mint);
+      max-width: 325px;
+      text-align: center;
+      padding: 15px 20px;
+    }
+    html[data-theme="light"] .mm-node.root-node {
+      background: linear-gradient(145deg, #E5F4EE, #E7EFFA);
+    }
+    .mm-node.lvl1 { font-weight: 700; border-width: 2px; }
+    .mm-node-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .mm-node-ar {
+      font-size: calc(1.06rem * var(--ar-scale));
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .mm-node.root-node .mm-node-ar { font-size: calc(1.24rem * var(--ar-scale)); }
+    .mm-node-so { font-size: 0.8rem; color: var(--muted); line-height: 1.38; margin-top: 3px; }
+    .mm-toggle, .mm-focus-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mm-focus-btn { color: var(--muted); }
+    .mm-focus-btn:hover, .mm-toggle:hover { color: var(--mint); border-color: var(--mint); }
+
+    .mm-inspector {
+      margin-top: 10px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mm-inspector-path { font-size: 0.79rem; color: var(--muted); margin-bottom: 5px; }
+
+    /* Outline fallback */
+    .mm-outline-wrap { display: none; }
+    .mm-outline-wrap.show { display: block; }
+    .mm-graphic-wrap.hide { display: none; }
+    .mm-root-card {
+      background: var(--surface);
+      border: 1.5px solid var(--mint);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .mm-root-card .ar-title { font-size: calc(1.4rem * var(--ar-scale)); font-weight: 700; }
+    .mm-root-card .so-sub { color: var(--muted); font-weight: 600; }
+    .mm-outline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .mm-branch { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+    .mm-branch-head { cursor: pointer; list-style: none; display: flex; flex-direction: column; gap: 4px; font-weight: 700; }
+    .mm-head-top, .mm-leaf-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mm-ar { font-size: calc(1.14rem * var(--ar-scale)); color: var(--mint); }
+    .mm-so { font-size: 0.9rem; color: var(--blue); }
+    .mm-summary { font-size: 0.9rem; color: var(--muted); margin: 8px 0; }
+    .mm-leaves, .mm-subleaves { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+    .mm-subleaves { padding-inline-start: 12px; border-inline-start: 2px solid var(--line); }
+    .mm-leaf {
+      background: var(--raised);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .mm-leaf-ar { font-size: calc(1.05rem * var(--ar-scale)); font-weight: 600; }
+    .mm-leaf-so { font-size: 0.85rem; color: var(--muted); }
+    .mm-leaf-note { font-size: 0.83rem; color: var(--text); opacity: 0.9; margin-top: 2px; }
+
+    /* Flashcards — Active Recall Studio */
+    .fc-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .fc-progress-track {
+      height: 6px;
+      background: var(--raised);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+    }
+    .fc-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--mint);
+      transition: width 220ms ease;
+    }
+    .fc-stage {
+      background: var(--raised);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 30px 22px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+    .fc-stage:hover { border-color: var(--mint); }
+    .fc-stage.flipped { border-color: var(--gold); }
+    .fc-dir-pill {
+      font-size: 0.75rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: var(--surface);
+    }
+    .fc-front {
+      font-size: calc(1.42rem * var(--ar-scale));
+      font-weight: 700;
+      line-height: 1.78;
+      max-width: 34ch;
+    }
+    .fc-back {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--line);
+      width: 100%;
+      max-width: 58ch;
+    }
+    .fc-stage.flipped .fc-back { display: block; }
+    .fc-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .fc-rate-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .btn-review { border-color: rgba(234, 179, 77, 0.5); color: var(--gold); }
+    .btn-mastered { border-color: rgba(56, 211, 153, 0.5); color: var(--mint); }
+
+    /* Table & Self-Test Blur */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 11px 12px; text-align: start; vertical-align: top; }
+    th { background: var(--raised); font-size: 0.85rem; color: var(--muted); }
+    .ar-cell { font-size: calc(1.16rem * var(--ar-scale)); font-weight: 600; line-height: 1.75; }
+    .blur-so .blur-target-so:not(.unblur),
+    .blur-ar .blur-target-ar:not(.unblur) {
+      filter: blur(6px);
+      cursor: pointer;
+      user-select: none;
+      transition: filter 160ms ease;
+    }
+    .blur-so .blur-target-so:not(.unblur):hover,
+    .blur-ar .blur-target-ar:not(.unblur):hover { filter: blur(3px); }
+
+    /* Quiz Simulator */
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .quiz-meta { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    .quiz-q {
+      font-size: calc(1.18rem * var(--ar-scale));
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.8;
+    }
+    .quiz-opts { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn {
+      min-height: 46px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--raised);
+      color: var(--text);
+      text-align: start;
+      cursor: pointer;
+      font-size: calc(1.03rem * var(--ar-scale));
+      line-height: 1.6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .opt-btn:hover { border-color: var(--blue); background: var(--elevated); }
+    .opt-btn.correct {
+      background: rgba(56, 211, 153, 0.16);
+      border-color: var(--mint);
+      color: var(--mint);
+      font-weight: 700;
+    }
+    .opt-btn.wrong {
+      background: rgba(251, 113, 133, 0.16);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+    .opt-mark { font-weight: 800; font-size: 0.95rem; flex-shrink: 0; }
+    .quiz-exp {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--raised);
+      border-inline-start: 3px solid var(--mint);
+      display: none;
+      font-size: 0.95rem;
+    }
+    .quiz-exp.show { display: block; }
+    .quiz-focus-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Transcript */
+    .seg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .seg-head-left { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .ts-link:hover { border-color: var(--mint); color: var(--mint); }
+    .so-seg { color: var(--muted); margin: 8px 0 0; max-width: 74ch; }
+    .seg-card.bookmarked { border-inline-start: 4px solid var(--gold); }
+    .seg-mode-ar .seg-so { display: none; }
+    .seg-mode-so .seg-ar { display: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      inset-inline-end: 18px;
+      background: var(--elevated);
+      color: var(--text);
+      border: 1px solid var(--mint);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 12px 12px calc(92px + env(safe-area-inset-bottom)); }
+      .hero { padding: 16px; border-radius: 16px; }
+      .card { padding: 15px; }
+      .tabs { display: none; }
+      .mm-legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+      .mm-legend::-webkit-scrollbar { display: none; }
+      .mm-legend-btn { flex-shrink: 0; }
+      .mm-viewport { height: clamp(390px, 56vh, 520px); }
+      .mobile-dock {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        z-index: 50;
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
+      }
+      .dock-btn {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 48px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 4px 2px;
+        border-radius: 10px;
+      }
+      .dock-btn.active { color: var(--mint); background: rgba(56, 211, 153, 0.10); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    @media print {
+      body { background: #fff !important; color: #111 !important; }
+      .topbar, .tabs, .mobile-dock, .mm-toolbar, .mm-search-row, .mm-graphic-wrap, .mm-inspector, .fc-controls, .fc-rate-row, .sec-done-btn, .ctrl-btn, .search-input, .search-box, .score-bar { display: none !important; }
+      .panel { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
+      .mm-outline-wrap { display: block !important; }
+      .card, .quiz-card { box-shadow: none !important; border-color: #ccc !important; background: #fff !important; color: #111 !important; }
+      .badge { border-color: #999 !important; color: #222 !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to study content</a>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="crumbs"><a href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>All Zaad Study Packs</span></a></div>
+      <div class="top-actions">
+        <a class="btn-outline" href="https://www.youtube.com/watch?v=r2_C60Eazcc" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>YouTube</span></a>
+        <div class="font-ctl" role="group" aria-label="Arabic text size">
+          <button type="button" onclick="stepArabicScale(-0.1)" title="Smaller Arabic text" aria-label="Decrease Arabic font size">ع−</button>
+          <button type="button" onclick="stepArabicScale(0.1)" title="Larger Arabic text" aria-label="Increase Arabic font size">ع+</button>
+        </div>
+        <button class="btn-outline" type="button" onclick="window.print()" title="Print or save PDF study sheet"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+        <button class="btn-outline" id="themeBtn" type="button" aria-label="Switch color theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Dark Mode</span></button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="meta-row">
+        <span class="badge mint">L02</span>
+        <span class="badge">علوم القرآن / أصول التفسير</span>
+        <span class="badge gold">Kitab: <bdi dir="rtl">علوم القرآن (ص ٢٦-٣٤)</bdi></span>
+        <span class="badge">52:46</span>
+        <span class="badge">2023-12-02</span>
+      </div>
+      <h1 class="ar-title" dir="rtl">المكي والمدني وأسباب النزول والمحكم والمتشابه والناسخ والمنسوخ وأقسام القرآن</h1>
+      <p class="subtitle" dir="ltr">Makki iyo Madani, Asbaabul Nuzuul, Muxkam iyo Mutashaabih, Naasikh iyo Mansuukh, iyo Qasamyada Qur&#x27;aanka · Sheikh Maxamed Sheekh Cumar Dirir</p>
+      <div class="hero-progress">
+        <div class="prog-track" aria-hidden="true"><div class="prog-fill" id="heroProgFill"></div></div>
+        <div class="prog-stats" id="heroProgStats">
+          <span>Quiz: <strong id="statQuiz">0/15</strong></span>
+          <span>Cards: <strong id="statFc">0/8</strong></span>
+          <span>Sections: <strong id="statSec">0/5</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Study sections">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-mindmap" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>1. Mind Map</span></button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-somali" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>2. Somali Summary</span></button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-arabic" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>3. الملخص العربي</span></button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-vocab" data-tab="vocab" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="16" height="13" rx="2"/><path d="M7 3h13a2 2 0 0 1 2 2v10"/></svg><span>4. Vocab &amp; Cards (8/8)</span></button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-quiz" data-tab="quiz" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>5. Quiz (15)</span></button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-transcript" data-tab="transcript" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>6. Transcript</span></button>
+    </nav>
+
+    <main id="mainContent">
+    <section id="tab-mindmap" class="panel active" role="tabpanel">
+      <div class="mm-toolbar">
+        <div class="mm-toolbar-group">
+          <button class="ctrl-btn active" id="btnGraphicView" type="button" onclick="setMindmapMode('graphic')">Graphic Branches</button>
+          <button class="ctrl-btn" id="btnOutlineView" type="button" onclick="setMindmapMode('outline')">Outline Cards</button>
+          <button class="ctrl-btn" type="button" onclick="mmToggleLayout()" id="btnLayout">Both Sides ↔</button>
+          <button class="ctrl-btn" type="button" onclick="mmClearFocus()" id="btnUnfocus" style="display:none;">Exit Focus</button>
+        </div>
+        <div class="mm-toolbar-group" id="mmGraphicControls">
+          <button class="ctrl-btn sm" type="button" onclick="mmExpandAll(true)">Expand All</button>
+          <button class="ctrl-btn sm" type="button" onclick="mmExpandAll(false)">Collapse Sub</button>
+          <button class="ctrl-btn sm" type="button" onclick="mmExportSVG()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>SVG</span></button>
+          <button class="ctrl-btn sm" id="btnFullscreen" type="button" onclick="mmToggleFullscreen()" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>Fullscreen</span></button>
+        </div>
+      </div>
+
+      <div class="mm-search-row">
+        <div class="search-box">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="search-input" id="mmSearch" type="search" placeholder="Search Mind Map nodes (Arabic or Somali)..." oninput="filterMindMap(this.value)">
+        </div>
+        <span class="badge" id="mmSearchCount" style="display:none;"></span>
+      </div>
+
+      <div class="mm-legend" aria-label="Filter mind map by concept type">
+        <button type="button" class="mm-tag mm-legend-btn kind-main_idea" onclick="toggleKindFilter('main_idea', this)">محور / Main Idea</button>
+        <button type="button" class="mm-tag mm-legend-btn kind-definition" onclick="toggleKindFilter('definition', this)">تعريف / Definition</button>
+        <button type="button" class="mm-tag mm-legend-btn kind-scholar_quote" onclick="toggleKindFilter('scholar_quote', this)">قول عالم / Saying</button>
+        <button type="button" class="mm-tag mm-legend-btn kind-rule" onclick="toggleKindFilter('rule', this)">قاعدة / Rule</button>
+        <button type="button" class="mm-tag mm-legend-btn kind-consideration" onclick="toggleKindFilter('consideration', this)">تنبيه/خلاف / Nuance</button>
+        <button type="button" class="mm-tag mm-legend-btn kind-evidence" onclick="toggleKindFilter('evidence', this)">دليل / Proof</button>
+        <button type="button" class="mm-tag mm-legend-btn kind-example" onclick="toggleKindFilter('example', this)">مثال / Example</button>
+      </div>
+
+      <div id="mmGraphicWrap" class="mm-graphic-wrap">
+        <div class="mm-viewport" id="mmViewport" role="region" aria-label="Interactive Lesson Mind Map Canvas">
+          <div class="mm-focus-pill" id="mmFocusPill">
+            <span id="mmFocusLabel">Branch Focus</span>
+            <button type="button" onclick="mmClearFocus()">Exit Focus</button>
+          </div>
+          <div class="mm-world" id="mmWorld">
+            <svg class="mm-wires" id="mmWires"></svg>
+          </div>
+          <div class="mm-hud" role="toolbar" aria-label="Mind map zoom and view controls">
+            <button type="button" onclick="mmZoom(0.90)" aria-label="Zoom out" title="Zoom out (−)">−</button>
+            <button type="button" id="mmZoomPct" onclick="mmResetZoom()" aria-label="Reset zoom to 100 percent" title="Reset zoom to 100%">100%</button>
+            <button type="button" onclick="mmZoom(1.11)" aria-label="Zoom in" title="Zoom in (+)">+</button>
+            <span class="mm-hud-sep" aria-hidden="true"></span>
+            <button type="button" onclick="mmFit()" aria-label="Fit entire mind map" title="Fit to screen">Fit</button>
+            <button type="button" id="mmHudFsBtn" onclick="mmToggleFullscreen()" aria-label="Toggle fullscreen mind map" title="Fullscreen (F)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+          </div>
+        </div>
+        <div class="mm-inspector" id="mmInspector" aria-live="polite">
+          <div style="flex:1 1 320px;">
+            <div class="mm-inspector-path" id="mmInspPath">Click or Tab to a node to inspect · Double-click a main branch to focus · Mouse wheel or pinch to zoom.</div>
+            <div class="ar-body" dir="rtl" id="mmInspAr" style="font-weight:700;"></div>
+            <div dir="ltr" id="mmInspSo" style="color:var(--blue);font-size:0.97rem;font-weight:600;margin-top:2px;"></div>
+            <div dir="ltr" id="mmInspSummary" style="color:var(--muted);font-size:0.92rem;margin-top:4px;"></div>
+          </div>
+          <div id="mmInspActions" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        </div>
+      </div>
+
+      <div id="mmOutlineWrap" class="mm-outline-wrap">
+        <div class="mm-outline-root"><div class="mm-root-card"><div class="ar-title" dir="rtl">الدرس الثاني: خمسة أصول في علوم القرآن</div><div class="so-sub" dir="ltr">Casharka 2aad: Shanta Tiir ee Culuumta Qur&#x27;aanka</div><p class="so-sub" dir="ltr" style="margin-top:8px;">Darsiga 2aad wuxuu dhisaa shan tiir oo furaha fahamka tafsiirka ah: waqtiga soo degista (Makki/Madani), sababta soo degista (Asbaab al-Nuzuul), kala saarista cad iyo qarsoon (Muxkam/Mutashaabih), xukun-beddelka (Naasikh/Mansuukh), iyo xikmadda dhaaraha Qur&#x27;aanka (Aqsaam).</p></div><div class="mm-outline-grid"><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">١. المكي والمدني</span></div><span class="mm-so" dir="ltr">1. Al-Makki wal-Madani</span></summary><div class="mm-branch-body"><p class="mm-summary" dir="ltr">Qaybinta aayadaha Qur&#x27;aanka ee ku salaysan waqtiga Hijrada (ka hor ama ka dib), iyadoon loo eegin goobta.</p><ul class="mm-leaves"><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">التعريف الراجح: المكي قبل الهجرة والمدني بعدها</span></div><span class="mm-leaf-so" dir="ltr">Qeexitaanka raajixa ah: Hijrada ka hor (Makki) vs Hijrada ka dib (Madani)</span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="scholar_quote"><div class="mm-leaf-top"><span class="mm-tag kind-scholar_quote">قول عالم</span><span class="mm-leaf-ar" dir="rtl">قال يحيى بن سلام: ما نزل بمكة وطريق المدينة قبل بلوغها مكي، وبعدها مدني ولو بفتح مكة</span></div><span class="mm-leaf-so" dir="ltr">Yaxya bin Salaam: Jidka Madiina ka hor intaan la gaarin waa Makki; safarrada &amp; Fatxu Makkah waa Madani</span></li></ul></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">دليل</span><span class="mm-leaf-ar" dir="rtl">مصدر المعرفة: الآثار عن الصحابة والتابعين</span></div><span class="mm-leaf-so" dir="ltr">Meelaha laga ogaado: Aathaarta Saxaabada iyo Taabiciinta</span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="scholar_quote"><div class="mm-leaf-top"><span class="mm-tag kind-scholar_quote">قول عالم</span><span class="mm-leaf-ar" dir="rtl">أثر ابن مسعود (البخاري): «...إلا أنا أعلم أين أُنزِلت وفيم أُنزِلت»</span></div><span class="mm-leaf-so" dir="ltr">Ibnu Mascuud: Suurad iyo aayad walba waan ogahay halka &amp; sababta ay ku soo degtay</span></li></ul></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٢. أسباب النزول</span></div><span class="mm-so" dir="ltr">2. Asbaab al-Nuzuul</span></summary><div class="mm-branch-body"><p class="mm-summary" dir="ltr">Ogaanshaha qissada ama dhacdada aayaddu ku soo degtay si looga baxo jahawareerka, iyadoo la ilaalinayo guud ahaanta xukunka.</p><ul class="mm-leaves"><li class="mm-leaf" data-kind="scholar_quote"><div class="mm-leaf-top"><span class="mm-tag kind-scholar_quote">قول عالم</span><span class="mm-leaf-ar" dir="rtl">قال الواحدي: «لا يمكن معرفة تفسير الآية دون الوقوف على قصتها وبيان نزولها»</span></div><span class="mm-leaf-so" dir="ltr">Al-Waaxidi: Tafsiirka aayadda lama fahmo qissadeeda la&#x27;aanteed</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">قاعدة</span><span class="mm-leaf-ar" dir="rtl">قاعدة: «إن العبرة بعموم اللفظ، لا بخصوص السبب»</span></div><span class="mm-leaf-so" dir="ltr">Qaacido: Xukunku wuxuu ku xiran yahay guud ahaanta lafza, ee ma aha sababta gaarka ah</span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">مثال</span><span class="mm-leaf-ar" dir="rtl">أمثلة: آية الظهار (أوس بن الصامت)، اللعان (هلال بن أمية)، الكلالة (جابر)، حد القذف (رُماة عائشة)</span></div><span class="mm-leaf-so" dir="ltr">Tusaalooyin: Dhihaar, Licaan, Kalaalah, iyo Qadhaf (Rumaatu Caa&#x27;ishah)</span></li></ul></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تنبيه/خلاف</span><span class="mm-leaf-ar" dir="rtl">تنبيه الزركشي: قولهم «نزلت هذه الآية في كذا»</span></div><span class="mm-leaf-so" dir="ltr">Kala saaris (Al-Zarkashi): Labada macne ee <bdi dir="rtl" class="ar-inline">«نزلت في كذا»</bdi></span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">ضابط</span><span class="mm-leaf-ar" dir="rtl">إما بيان سبب النزول، أو تضمّن الحكم وتطبيقه على شؤون أخرى</span></div><span class="mm-leaf-so" dir="ltr">1) Sababta soo degista tooska ah, ama 2) In aayaddu xukunkaas daboolayso</span></li></ul></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٣. المحكم والمتشابه</span></div><span class="mm-so" dir="ltr">3. Al-Muxkam wal-Mutashaabih</span></summary><div class="mm-branch-body"><p class="mm-summary" dir="ltr">Kala saarista aayadaha macnahoodu cad yahay (Ummul-Kitaab) iyo kuwa u baahan in loo celiyo Muxkamka.</p><ul class="mm-leaves"><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">دليل</span><span class="mm-leaf-ar" dir="rtl">الدليل: ﴿مِنْهُ آيَاتٌ مُحْكَمَاتٌ هُنَّ أُمُّ الْكِتَابِ وَأُخَرُ مُتَشَابِهَاتٌ﴾ [آل عمران: ٧]</span></div><span class="mm-leaf-so" dir="ltr">Aayadda Aali-Cimraan: 7 — Aayado Muxkam ah iyo kuwo Mutashaabih ah</span></li><li class="mm-leaf" data-kind="scholar_quote"><div class="mm-leaf-top"><span class="mm-tag kind-scholar_quote">قول عالم</span><span class="mm-leaf-ar" dir="rtl">تفصيل ابن عباس وابن الحصّار</span></div><span class="mm-leaf-so" dir="ltr">Sharaxaadda Ibnu Cabbaas iyo Ibnu Al-Xassaar</span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="scholar_quote"><div class="mm-leaf-top"><span class="mm-tag kind-scholar_quote">قول عالم</span><span class="mm-leaf-ar" dir="rtl">ابن عباس: المحكم (الناسخ، الحلال، الحرام، الحدود) / المتشابه (المنسوخ، الأمثال)</span></div><span class="mm-leaf-so" dir="ltr">Ibnu Cabbaas: Muxkam (xalaal/xaraam/xuduud) vs Mutashaabih (mansuukh/amthaal)</span></li><li class="mm-leaf" data-kind="scholar_quote"><div class="mm-leaf-top"><span class="mm-tag kind-scholar_quote">قول عالم</span><span class="mm-leaf-ar" dir="rtl">ابن الحصّار: سُمّيت المحكمات أم الكتاب لأن المتشابهات تردّ إليها؛ وأهل الزيغ يطلبون الفتنة</span></div><span class="mm-leaf-so" dir="ltr">Ibnu Al-Xassaar: Muxkamaadku waa asalka; kuwa qalbiga ka qalloocan baa raaca Mutashaabihka</span></li></ul></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تنبيه/خلاف</span><span class="mm-leaf-ar" dir="rtl">تنبيه: معاني «المحكم» في الاستعمال القرآني</span></div><span class="mm-leaf-so" dir="ltr">Saddexda macne ee ereyga Al-Muxkam (dabin imtixaan!)</span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">١. مقابل المتشابه  ٢. الإتقان وعدم النقص ﴿كِتَابٌ أُحْكِمَتْ آيَاتُهُ﴾  ٣. مقابل المنسوخ</span></div><span class="mm-leaf-so" dir="ltr">1) Lidka Mutashaabih, 2) Itqaan &amp; sugnaan (Qur&#x27;aanka oo dhan), 3) Lidka Mansuukh</span></li></ul></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٤. الناسخ والمنسوخ</span></div><span class="mm-so" dir="ltr">4. Al-Naasikh wal-Mansuukh</span></summary><div class="mm-branch-body"><p class="mm-summary" dir="ltr">Shardi la isku raacsan yahay oo mufassirka ku waajib ah: Naskhu wuxuu galaa axkaamta oo keliya, ee ma galo wararka.</p><ul class="mm-leaves"><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">قاعدة</span><span class="mm-leaf-ar" dir="rtl">الإجماع: شرط المفسر، وجوازه ووقوعه (خلافًا لليهود وأبي مسلم الأصفهاني)</span></div><span class="mm-leaf-so" dir="ltr">Ijmaac: Shardi u ah mufassirka; bannaan yahayna (khilaaf Yahuud &amp; Abii Muslim)</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">ضابط</span><span class="mm-leaf-ar" dir="rtl">مجال النسخ: يقع في الأوامر والنواهي لا في الأخبار والوعد والوعيد</span></div><span class="mm-leaf-so" dir="ltr">Meelaha uu galo: Axkaamta oo keliya; Axbaarta &amp; ballanqaadyada ma galo</span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">دليل</span><span class="mm-leaf-ar" dir="rtl">مكي بن أبي طالب في الإيضاح عن ابن عباس في ﴿يَمْحُو اللَّهُ مَا يَشَاءُ وَيُثْبِتُ﴾</span></div><span class="mm-leaf-so" dir="ltr">Makki bin Abii Taalib / Ibnu Cabbaas: Alle wuxuu tirtiraa wuxuu doono oo xukun ah</span></li><li class="mm-leaf" data-kind="scholar_quote"><div class="mm-leaf-top"><span class="mm-tag kind-scholar_quote">قول عالم</span><span class="mm-leaf-ar" dir="rtl">الشافعي: حيث نسخ القرآن بالسنة فمعها قرآن عاضد، وعكسه سنة عاضدة</span></div><span class="mm-leaf-so" dir="ltr">Imaam Shaafici: Sunnadu markay Qur&#x27;aan nasakhdo Qur&#x27;aan xoojiya ayaa la socda</span></li></ul></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تنبيه/خلاف</span><span class="mm-leaf-ar" dir="rtl">عدد الآيات المنسوخة (خلاف العلماء)</span></div><span class="mm-leaf-so" dir="ltr">Tirada aayadaha la nasakhay</span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="division"><div class="mm-leaf-top"><span class="mm-tag kind-division">أعداد</span><span class="mm-leaf-ar" dir="rtl">من وسّع: ٥٠٠ | السيوطي في الإتقان (عن ابن العربي): ٢٠ | الدهلوي في الفوز الكبير: ٥</span></div><span class="mm-leaf-so" dir="ltr">Qaar: 500 | Al-Suyuuti (Al-Itqaan): 20 | Al-Dahlawi (Al-Fawz al-Kabiir): 5</span></li></ul></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٥. أقسام القرآن ودفع الشبهات</span></div><span class="mm-so" dir="ltr">5. Aqsaam al-Qur&#x27;aan (Dhaaraha)</span></summary><div class="mm-branch-body"><p class="mm-summary" dir="ltr">Dhaaraha Qur&#x27;aanku waxay ku socdaan tiirarka iimaanka, waana dhaaro is-tidlaal ah oo ka duwan dhaaraha dadka.</p><ul class="mm-leaves"><li class="mm-leaf" data-kind="scholar_quote"><div class="mm-leaf-top"><span class="mm-tag kind-scholar_quote">قول عالم</span><span class="mm-leaf-ar" dir="rtl">ابن قيم الجوزية (التبيان): الأقسام على أصول الإيمان</span></div><span class="mm-leaf-so" dir="ltr">Ibnul Qayyim: Dhaaruhu waxay adkeeyaan Tawxiidka, Risaalada, Jazaaha &amp; xaalka dadka</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تنبيه/خلاف</span><span class="mm-leaf-ar" dir="rtl">الشبهات الثلاث والرد عليها</span></div><span class="mm-leaf-so" dir="ltr">Saddexda shubho iyo jawaabahooda</span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="scholar_quote"><div class="mm-leaf-top"><span class="mm-tag kind-scholar_quote">قول عالم</span><span class="mm-leaf-ar" dir="rtl">١-٢: لغة العرب في التوكيد، والقشيري: كمال الحجة بالشهادة والقسم ﴿قُلْ إِي وَرَبِّي﴾</span></div><span class="mm-leaf-so" dir="ltr">1–2) Caadada Carabta &amp; Al-Qushayri: Dhammaystirka xujada (Shahaado + Qasam)</span></li><li class="mm-leaf" data-kind="scholar_quote"><div class="mm-leaf-top"><span class="mm-tag kind-scholar_quote">قول عالم</span><span class="mm-leaf-ar" dir="rtl">٣: الفراهي (الإمعان): القسم بالمخلوقات للاستدلال وهو مباين للأقسام التعظيمية</span></div><span class="mm-leaf-so" dir="ltr">3) Al-Faraahi: Dhaarta makhluuqaadku waa is-tidlaal, wayna ka duwan tahay tan weyneynta</span></li></ul></li></ul></div></details></div></div>
+      </div>
+    </section>
+
+    <section id="tab-somali" class="panel">
+      <div class="summary-mode-bar">
+        <span class="badge mint">Deep Somali Comprehension + Verbatim Arabic Quotes</span>
+        <button class="ctrl-btn sm split-toggle-btn" id="btnSplitSo" type="button" onclick="toggleSplitSummary()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span>Side-by-Side AR | SO</span></button>
+      </div>
+      <div class="single-wrap" id="soSingleWrap">
+        <article class="card">
+          <h3>Sawirka Guud ee Casharka (The Big Picture)</h3>
+          <div class="prose-so" dir="ltr"><p>Darsigan labaad ee maaddada Culuumta Qur&#x27;aanka, wuxuu Sheekh Maxamed Sheekh Cumar Dirir ku sharaxayaa shan mabxath oo muhiim u ah barashada iyo fahamka Tafaasiirta Qur&#x27;aanka Kariimka ah. Waxaa darsiga lagu bilaabay qeexida Makki iyo Madani, halkaas oo raajixu yahay in Makki yahay wixii soo degay Hijradii Nabiga <bdi dir="rtl" class="ar-inline">«صلى الله عليه وسلم»</bdi> ka hor, Madaniguna yahay wixii soo degay Hijrada ka dib, haba ku soo dego safar ama Makkah dhexdeeda xilligii Fatxu Makkah.</p><p>Wuxuu darsigu sii dhexgalayaa cilmiga Asbaabul Nuzuulka iyo muhiimaddiisa baaxadda leh ee ka hortagga faham-darrada, iyadoo la raacinayo qaaciddada caanka ah oo ah <bdi dir="rtl" class="ar-inline">«العبرة بعموم اللفظ لا بخصوص السبب»</bdi> (Cibradu waxay ku xiran tahay guud ahaanta lafza, ee ma aha gaar ahaanta sababtii ay u soo degtay). Waxaa sidoo kale lagu lafaguray aayadaha Muxkamaadka iyo Mutashaabihaadka iyadoo la raacayo Suuratu Aali-Cimraan aayadda 7aad, iyo sida culimadu (sida Ibnu Cabbaas iyo Ibnu Al-Xassaar <bdi dir="rtl" class="ar-inline">«ابن الحصّار»</bdi>) u kala saareen macnayaasha Muxkamka.</p><p>Ugu dambayntii, wuxuu darsigu iftiiminayaa Cilmiga Naasikha iyo Mansuukha oo ay culimadu isku raaceen inuu shardi u yahay mufassirka, iyadoo la caddeeyay in Naskhu ku kooban yahay axkaamta (amarka iyo nahyiga) oo uusan galin wararka (Axbaarta) ama ballanqaadyada (Wa&#x27;dka iyo Wa&#x27;eedka). Darsiga waxaa lagu soo afjaray mabxathka Aqsaamta Qur&#x27;aanka (Dhaaraha), halkaas oo lagaga jawaabay saddexda shubho ee laga keeno dhaaraha Qur&#x27;aanka iyadoo la soo qaadanayo hadallada Al-Qushayri iyo Xamiiduddiin Al-Faraahi.</p></div>
+        </article>
+        <article class="card study-sec" data-sec-idx="0"><div class="card-head"><div><h3 dir="ltr">1. Garanida Makki iyo Madani (المكي والمدني)</h3><div class="ar-pill" dir="rtl">المكي والمدني</div></div><div class="card-head-right"><span class="badge">ص ٢٦-٢٧</span><button class="sec-done-btn" type="button" data-sec="0" onclick="toggleSecDone(0)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li>Qeexitaanka ugu raajixan culimada dhexdeeda waa: Makki waa wixii soo degay Hijrada ka hor, Madaniguna waa wixii soo degay Hijrada ka dib.</li><li>Qowlka Yaxya bin Salaam: <bdi dir="rtl" class="ar-inline">«ما نزل بمكة وما نزل في طريق المدينة قبل أن يبلغ النبي صلى الله عليه وسلم المدينة فهو من المكي، وما نزل على النبي صلى الله عليه وسلم في أسفاره بعد ما قدم المدينة فهو من المدني»</bdi> — wixii Makkah ama jidka Madiina ku soo degay intaan Nabigu ﷺ Madiina gaarin waa Makki; wixii safarradiisa ku soo degay Madiina ka dib waa Madani (xataa Fatxu Makkah).</li><li>Meelaha laga ogaado Makki iyo Madani: Aathaarta ka soo aroortay Saxaabada iyo Taabiciinta; sida xadiiska Ibnu Mascuud ee Bukhaari: <bdi dir="rtl" class="ar-inline">«والله الذي لا إله غيره، ما أُنزِلت سورة من كتاب الله إلا أنا أعلم أين أُنزِلت، ولا أُنزِلت آية من كتاب الله إلا أنا أعلم فيم أُنزِلت»</bdi>.</li></ul></article><article class="card study-sec" data-sec-idx="1"><div class="card-head"><div><h3 dir="ltr">2. Muhiimadda Cilmiga Asbaabul Nuzuulka (أسباب النزول)</h3><div class="ar-pill" dir="rtl">أسباب النزول</div></div><div class="card-head-right"><span class="badge">ص ٢٧-٢٨</span><button class="sec-done-btn" type="button" data-sec="1" onclick="toggleSecDone(1)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li>Qowlka Imaam Al-Waaxidi: <bdi dir="rtl" class="ar-inline">«لا يمكن معرفة تفسير الآية دون الوقوف على قصتها وبيان نزولها»</bdi> — Ma suuroowdo in la ogaado tafsiirka aayadda iyadoo aan la joogsan qissadeeda iyo caddaynta nuzuulkeeda.</li><li>Qaaciddada Asaasiga ah: <bdi dir="rtl" class="ar-inline">«إن العبرة بعموم اللفظ، لا بخصوص السبب»</bdi> — Cibrada waxaa leh guud ahaanta lafza aayadda, ee ma aha gaar ahaanta qissadii ama shakhsigii ay u soo degtay.</li><li>Tusaalooyinka: Aayadda Dhihaarka (xaaska Aws bin Al-Saamit), Aayadda Licaanka (Hilaal bin Umayyah ama Cuwaymir Al-Cajlaani), Aayadda Kalaalaha (Jaabir bin Cabdillaah), iyo Xadka Qadhafku oo ku soo degay kuwii caayay Caa&#x27;isha <bdi dir="rtl" class="ar-inline">«رُماة عائشة»</bdi>.</li><li>Tanbiihka Al-Zarkashi: Hadalka Saxaabiga iyo Taabiciyga ee ah <bdi dir="rtl" class="ar-inline">«نزلت هذه الآية في كذا»</bdi> wuxuu yeelan karaa laba macne: 1) Inuu sheegayo sababtii soo degista, ama 2) Inuu sheegayo in aayaddu xukunkaas daboolayso xataa haddii aanu sabab u ahayn.</li></ul></article><article class="card study-sec" data-sec-idx="2"><div class="card-head"><div><h3 dir="ltr">3. Al-Muxkam wal-Mutashaabih (المحكم والمتشابه)</h3><div class="ar-pill" dir="rtl">المحكم والمتشابه</div></div><div class="card-head-right"><span class="badge">ص ٢٨-٣١</span><button class="sec-done-btn" type="button" data-sec="2" onclick="toggleSecDone(2)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li>Alle wuxuu yiri: <bdi dir="rtl" class="ar-inline">«هُوَ الَّذِي أَنْزَلَ عَلَيْكَ الْكِتَابَ مِنْهُ آيَاتٌ مُحْكَمَاتٌ هُنَّ أُمُّ الْكِتَابِ وَأُخَرُ مُتَشَابِهَاتٌ»</bdi> [آل عمران: ٧]. Qur&#x27;aanku wuxuu adeegsaday ereyo iyo tibaaxo ay dadku barteen (<bdi dir="rtl" class="ar-inline">«كلمات وتعبيرات ألِفوها»</bdi>).</li><li>Ibnu Cabbaas wuxuu ku fasiray Muxkamaadka inay yihiin Naasikha, Xalaasha, Xaraamta, Xuduudaha, Faraa&#x27;idda, iyo wixii la rumeeyo laguna dhaqmo; Mutashaabihaadkana Mansuukha, Muqaddamka, Mu&#x27;akharka, Amthaasha, iyo Qasamyada.</li><li>Ibnu Al-Xassaar (<bdi dir="rtl" class="ar-inline">«ابن الحصّار»</bdi>): Muxkamaadka waxaa loogu yeeray <bdi dir="rtl" class="ar-inline">«أم الكتاب»</bdi> sababtoo ah Mutashaabihka ayaa loo celiyaa; kuwa qalbigooda qallooc (<bdi dir="rtl" class="ar-inline">«زيغ»</bdi>) ku jiro waxay daba kacaan Mutashaabihka fitno iyo ta&#x27;wiil-raadis darteed. Xadiiska Caa&#x27;isha (Bukhaari): <bdi dir="rtl" class="ar-inline">«فإذا رأيت الذين يتبعون ما تشابه منه، فأولئك الذين سمّى الله، فاحذروهم»</bdi>.</li><li>Macnayaasha <bdi dir="rtl" class="ar-inline">«المحكم»</bdi>: 1) Ka soo horjeeda Mutashaabih, 2) Itqaanka iyo sugnaanta hadalka (<bdi dir="rtl" class="ar-inline">«كِتَابٌ أُحْكِمَتْ آيَاتُهُ»</bdi> — markaasoo Qur&#x27;aanka oo dhan yahay Muxkam), 3) Ka soo horjeeda Mansuukh.</li></ul></article><article class="card study-sec" data-sec-idx="3"><div class="card-head"><div><h3 dir="ltr">4. Al-Naasikh wal-Mansuukh (الناسخ والمنسوخ)</h3><div class="ar-pill" dir="rtl">الناسخ والمنسوخ</div></div><div class="card-head-right"><span class="badge">ص ٣١-٣٢</span><button class="sec-done-btn" type="button" data-sec="3" onclick="toggleSecDone(3)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li>Ijmaaca culimada: Ma bannaana in qofna Qur&#x27;aanka fasiro ilaa uu ogaado Naasikha iyo Mansuukha. Muslimiintuna waxay isku raaceen bannaanaanshaha Naskha (khilaaf Yahuudda) iyo dhicitaankiisa Qur&#x27;aanka (khilaaf Abii Muslim Al-Asfahaani).</li><li>Daliilka: <bdi dir="rtl" class="ar-inline">«يَمْحُو اللَّهُ مَا يَشَاءُ وَيُثْبِتُ وَعِنْدَهُ أُمُّ الْكِتَابِ»</bdi> [الرعد: ٣٩] iyo <bdi dir="rtl" class="ar-inline">«مَا نَنْسَخْ مِنْ آيَةٍ أَوْ نُنْسِهَا نَأْتِ بِخَيْرٍ مِنْهَا أَوْ مِثْلِهَا»</bdi> [البقرة: ١٠٦].</li><li>Majaalka Naskha: Wuxuu ku dhacaa AWAAMIRTA iyo NAHYIGA (Axkaamta) oo keliya; ma galo AXBAARTA (Wararka) iyo WA&#x27;DKA/WA&#x27;EEDKA.</li><li>Imaam Al-Shaafici: Meel kasta oo Qur&#x27;aan lagu nasakho Sunno waxaa la socda Qur&#x27;aan xoojiya (<bdi dir="rtl" class="ar-inline">«قرآن عاضد لها»</bdi>); meel kasta oo Sunno lagu nasakho Qur&#x27;aan waxaa la socota Sunno xoojisa.</li><li>Tirada aayadaha la nasakhay: Qaar baa gaarsiiyay 500; Al-Suyuuti wuxuu ku raajixiyay <bdi dir="rtl" class="ar-inline">«الإتقان»</bdi> (isagoo ka soo xiganaya Ibnu Al-Carabi) 20 aayadood; Axmed bin Cabdiraxiim Al-Dahlawi wuxuu ku soo koobay 5 aayadood kitaabkiisa <bdi dir="rtl" class="ar-inline">«الفوز الكبير»</bdi>.</li></ul></article><article class="card study-sec" data-sec-idx="4"><div class="card-head"><div><h3 dir="ltr">5. Aqsaam al-Qur&#x27;aan / Dhaaraha Qur&#x27;aanka (أقسام القرآن)</h3><div class="ar-pill" dir="rtl">أقسام القرآن</div></div><div class="card-head-right"><span class="badge">ص ٣٣-٣٤</span><button class="sec-done-btn" type="button" data-sec="4" onclick="toggleSecDone(4)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li>Ibnu Qayyim Al-Jawziyyah (<bdi dir="rtl" class="ar-inline">«التبيان في أقسام القرآن»</bdi>): Dhaaraha Qur&#x27;aanka ku jira waxay ku socdaan Tiirarka Iimaanka (Tawxiidka, runnimada Qur&#x27;aanka, runnimada Rasuulka, Jazaaha/Wa&#x27;dka &amp; Wa&#x27;eedka, iyo xaalka aadanaha).</li><li>Saddexda shubho iyo jawaabahooda: 1–2) Dhaartu ma aha bahdilid ee waa caadada Carabta ee adkaynta hadalka; Abul-Qaasim Al-Qushayri wuxuu yiri Alle wuxuu xusay Shahaadada iyo Qasamka si xujadu u dhammaystiranto (tusaale <bdi dir="rtl" class="ar-inline">«قُلْ إِي وَرَبِّي إِنَّهُ لَحَقٌّ»</bdi>).</li><li>3) Shubhada 3aad (sidee Alle ugu dhaartaa makhluuqaadkiisa sida Tiinka &amp; Zaytuunka?): Callaamah Xamiiduddiin Al-Faraahi (<bdi dir="rtl" class="ar-inline">«الإمعان في أقسام القرآن»</bdi>) wuxuu yiri: dhaaraha makhluuqaadku waa calaamado iyo is-tidlaal (<bdi dir="rtl" class="ar-inline">«آيات دالة»</bdi> / <bdi dir="rtl" class="ar-inline">«للاستشهاد والاستدلال»</bdi>), wayna ka duwan yihiin (<bdi dir="rtl" class="ar-inline">«مُباين للأقسام التعظيمية»</bdi>) dhaaraha weyneynta.</li><li>Ereyada muhiimka ah (OneNote): <bdi dir="rtl" class="ar-inline">«إِي»</bdi> = nacam (haah); <bdi dir="rtl" class="ar-inline">«عاضِد»</bdi> = xoojin; <bdi dir="rtl" class="ar-inline">«زَيْغ»</bdi> = qallooc; <bdi dir="rtl" class="ar-inline">«يَمْحُو»</bdi> = wuu tirtiraa/nasakhaa; <bdi dir="rtl" class="ar-inline">«مُبايِن»</bdi> = ka duwan / ka gaar ah (ee ma aha raacsan!).</li></ul></article>
+        <article class="card highlight-gold" id="takeawaysCard"><div class="card-head"><h3>Qodobbo Muhiim u ah Imtixaanka (Exam Key Takeaways)</h3><button class="ctrl-btn sm" type="button" onclick="copyTakeaways()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy Notes</span></button></div><ul class="clean-list" dir="ltr"><li>Tarjiixda Makki iyo Madani waxay ku xiran tahay waqtiga Hijrada (ka hor = Makki; ka dib = Madani), xataa haddii Makkah lagu soo dego Hijrada ka dib.</li><li>Qaaciddada <bdi dir="rtl" class="ar-inline">«العبرة بعموم اللفظ لا بخصوص السبب»</bdi> waxay ka hortagtaa in aayadaha guud lagu koobo shakhsiyaadkii ay ku soo degeen.</li><li>Muxkamaadku waa <bdi dir="rtl" class="ar-inline">«أم الكتاب»</bdi> ee Mutashaabihka loo celiyo; Al-Muxkamna wuxuu leeyahay 3 adeegsi (lidka Mutashaabih, Itqaan, lidka Mansuukh).</li><li>Naskhu wuxuu galaa AWAAMIRTA iyo NAHYIGA oo keliya; Axbaarta iyo Ballanqaadyada ma galo. Tirada: Suyuuti 20, Al-Dahlawi 5.</li><li>Dhaaraha makhluuqaadka ee Qur&#x27;aanka ku jira waa kuwo Is-tidlaal ah oo <bdi dir="rtl" class="ar-inline">«مباين للأقسام التعظيمية»</bdi> (Al-Faraahi).</li></ul></article>
+      </div>
+      <div class="split-wrap" id="soSplitWrap">
+        <article class="card split-card"><div class="split-pane"><div class="split-head"><h4 dir="ltr">1. Garanida Makki iyo Madani (المكي والمدني)</h4><span class="badge">ص ٢٦-٢٧</span></div><ul class="clean-list" dir="ltr"><li>Qeexitaanka ugu raajixan culimada dhexdeeda waa: Makki waa wixii soo degay Hijrada ka hor, Madaniguna waa wixii soo degay Hijrada ka dib.</li><li>Qowlka Yaxya bin Salaam: <bdi dir="rtl" class="ar-inline">«ما نزل بمكة وما نزل في طريق المدينة قبل أن يبلغ النبي صلى الله عليه وسلم المدينة فهو من المكي، وما نزل على النبي صلى الله عليه وسلم في أسفاره بعد ما قدم المدينة فهو من المدني»</bdi> — wixii Makkah ama jidka Madiina ku soo degay intaan Nabigu ﷺ Madiina gaarin waa Makki; wixii safarradiisa ku soo degay Madiina ka dib waa Madani (xataa Fatxu Makkah).</li><li>Meelaha laga ogaado Makki iyo Madani: Aathaarta ka soo aroortay Saxaabada iyo Taabiciinta; sida xadiiska Ibnu Mascuud ee Bukhaari: <bdi dir="rtl" class="ar-inline">«والله الذي لا إله غيره، ما أُنزِلت سورة من كتاب الله إلا أنا أعلم أين أُنزِلت، ولا أُنزِلت آية من كتاب الله إلا أنا أعلم فيم أُنزِلت»</bdi>.</li></ul></div><div class="split-pane" dir="rtl"><div class="split-head"><h4>المكي والمدني</h4><span class="badge">ص ٢٦-٢٧</span></div><ul class="clean-list ar-body"><li>المكي من القرآن ما نزل قبل الهجرة، والمدني ما نزل بعدها؛ وقال يحيى بن سلام: «ما نزل بمكة وما نزل في طريق المدينة قبل أن يبلغ النبي صلى الله عليه وسلم المدينة، فهو من المكي، وما نزل على النبي صلى الله عليه وسلم في أسفاره بعد ما قدم المدينة فهو من المدني».</li><li>يُرجع في معرفة المكي والمدني إلى الآثار الواردة عن الصحابة والتابعين، ومنه أثر ابن مسعود في البخاري: «والله الذي لا إله غيره، ما أُنزِلت سورة من كتاب الله إلا أنا أعلم أين أُنزِلت، ولا أُنزِلت آية من كتاب الله إلا أنا أعلم فيم أُنزِلت».</li></ul></div></article><article class="card split-card"><div class="split-pane"><div class="split-head"><h4 dir="ltr">2. Muhiimadda Cilmiga Asbaabul Nuzuulka (أسباب النزول)</h4><span class="badge">ص ٢٧-٢٨</span></div><ul class="clean-list" dir="ltr"><li>Qowlka Imaam Al-Waaxidi: <bdi dir="rtl" class="ar-inline">«لا يمكن معرفة تفسير الآية دون الوقوف على قصتها وبيان نزولها»</bdi> — Ma suuroowdo in la ogaado tafsiirka aayadda iyadoo aan la joogsan qissadeeda iyo caddaynta nuzuulkeeda.</li><li>Qaaciddada Asaasiga ah: <bdi dir="rtl" class="ar-inline">«إن العبرة بعموم اللفظ، لا بخصوص السبب»</bdi> — Cibrada waxaa leh guud ahaanta lafza aayadda, ee ma aha gaar ahaanta qissadii ama shakhsigii ay u soo degtay.</li><li>Tusaalooyinka: Aayadda Dhihaarka (xaaska Aws bin Al-Saamit), Aayadda Licaanka (Hilaal bin Umayyah ama Cuwaymir Al-Cajlaani), Aayadda Kalaalaha (Jaabir bin Cabdillaah), iyo Xadka Qadhafku oo ku soo degay kuwii caayay Caa&#x27;isha <bdi dir="rtl" class="ar-inline">«رُماة عائشة»</bdi>.</li><li>Tanbiihka Al-Zarkashi: Hadalka Saxaabiga iyo Taabiciyga ee ah <bdi dir="rtl" class="ar-inline">«نزلت هذه الآية في كذا»</bdi> wuxuu yeelan karaa laba macne: 1) Inuu sheegayo sababtii soo degista, ama 2) Inuu sheegayo in aayaddu xukunkaas daboolayso xataa haddii aanu sabab u ahayn.</li></ul></div><div class="split-pane" dir="rtl"><div class="split-head"><h4>أسباب النزول وأهميتها</h4><span class="badge">ص ٢٧-٢٨</span></div><ul class="clean-list ar-body"><li>قال الواحدي: «لا يمكن معرفة تفسير الآية دون الوقوف على قصتها وبيان نزولها».</li><li>القاعدة الأصولية المتفق عليها: «إن العبرة بعموم اللفظ، لا بخصوص السبب»، كآية الظهار، واللعان، والكلالة، وحدّ القذف في رُماة عائشة رضي الله عنها.</li><li>نبّه الزركشي في البرهان أن قول الصحابي «نزلت هذه الآية في كذا» يحتمل بيان سبب النزول أو تضمّن الحكم وتطبيقه على شؤون أخرى.</li></ul></div></article><article class="card split-card"><div class="split-pane"><div class="split-head"><h4 dir="ltr">3. Al-Muxkam wal-Mutashaabih (المحكم والمتشابه)</h4><span class="badge">ص ٢٨-٣١</span></div><ul class="clean-list" dir="ltr"><li>Alle wuxuu yiri: <bdi dir="rtl" class="ar-inline">«هُوَ الَّذِي أَنْزَلَ عَلَيْكَ الْكِتَابَ مِنْهُ آيَاتٌ مُحْكَمَاتٌ هُنَّ أُمُّ الْكِتَابِ وَأُخَرُ مُتَشَابِهَاتٌ»</bdi> [آل عمران: ٧]. Qur&#x27;aanku wuxuu adeegsaday ereyo iyo tibaaxo ay dadku barteen (<bdi dir="rtl" class="ar-inline">«كلمات وتعبيرات ألِفوها»</bdi>).</li><li>Ibnu Cabbaas wuxuu ku fasiray Muxkamaadka inay yihiin Naasikha, Xalaasha, Xaraamta, Xuduudaha, Faraa&#x27;idda, iyo wixii la rumeeyo laguna dhaqmo; Mutashaabihaadkana Mansuukha, Muqaddamka, Mu&#x27;akharka, Amthaasha, iyo Qasamyada.</li><li>Ibnu Al-Xassaar (<bdi dir="rtl" class="ar-inline">«ابن الحصّار»</bdi>): Muxkamaadka waxaa loogu yeeray <bdi dir="rtl" class="ar-inline">«أم الكتاب»</bdi> sababtoo ah Mutashaabihka ayaa loo celiyaa; kuwa qalbigooda qallooc (<bdi dir="rtl" class="ar-inline">«زيغ»</bdi>) ku jiro waxay daba kacaan Mutashaabihka fitno iyo ta&#x27;wiil-raadis darteed. Xadiiska Caa&#x27;isha (Bukhaari): <bdi dir="rtl" class="ar-inline">«فإذا رأيت الذين يتبعون ما تشابه منه، فأولئك الذين سمّى الله، فاحذروهم»</bdi>.</li><li>Macnayaasha <bdi dir="rtl" class="ar-inline">«المحكم»</bdi>: 1) Ka soo horjeeda Mutashaabih, 2) Itqaanka iyo sugnaanta hadalka (<bdi dir="rtl" class="ar-inline">«كِتَابٌ أُحْكِمَتْ آيَاتُهُ»</bdi> — markaasoo Qur&#x27;aanka oo dhan yahay Muxkam), 3) Ka soo horjeeda Mansuukh.</li></ul></div><div class="split-pane" dir="rtl"><div class="split-head"><h4>المحكم والمتشابه</h4><span class="badge">ص ٢٨-٣١</span></div><ul class="clean-list ar-body"><li>الاستدلال بقوله تعالى: ﴿هُوَ الَّذِي أَنْزَلَ عَلَيْكَ الْكِتَابَ مِنْهُ آيَاتٌ مُحْكَمَاتٌ هُنَّ أُمُّ الْكِتَابِ وَأُخَرُ مُتَشَابِهَاتٌ﴾ [آل عمران: ٧]، واستعمال القرآن كلمات وتعبيرات ألِفوها.</li><li>تفسير ابن عباس: المحكمات ناسخه وحلاله وحرامه وحدوده وفرائضه؛ والمتشابهات منسوخه ومقدّمه ومؤخره وأمثاله وأقسامه.</li><li>بيان ابن الحصّار أن المحكمات أُمّ الكتاب لأن المتشابهات تردّ إليها، بخلاف أهل الزيغ الذين يتبعون المتشابه ابتغاء الفتنة (مع حديث عائشة: «فاحذروهم»).</li><li>معاني المحكم: مقابل المتشابه، وبمعنى الإتقان ﴿كِتَابٌ أُحْكِمَتْ آيَاتُهُ﴾ فالقرآن كله محكم، ومقابل المنسوخ.</li></ul></div></article><article class="card split-card"><div class="split-pane"><div class="split-head"><h4 dir="ltr">4. Al-Naasikh wal-Mansuukh (الناسخ والمنسوخ)</h4><span class="badge">ص ٣١-٣٢</span></div><ul class="clean-list" dir="ltr"><li>Ijmaaca culimada: Ma bannaana in qofna Qur&#x27;aanka fasiro ilaa uu ogaado Naasikha iyo Mansuukha. Muslimiintuna waxay isku raaceen bannaanaanshaha Naskha (khilaaf Yahuudda) iyo dhicitaankiisa Qur&#x27;aanka (khilaaf Abii Muslim Al-Asfahaani).</li><li>Daliilka: <bdi dir="rtl" class="ar-inline">«يَمْحُو اللَّهُ مَا يَشَاءُ وَيُثْبِتُ وَعِنْدَهُ أُمُّ الْكِتَابِ»</bdi> [الرعد: ٣٩] iyo <bdi dir="rtl" class="ar-inline">«مَا نَنْسَخْ مِنْ آيَةٍ أَوْ نُنْسِهَا نَأْتِ بِخَيْرٍ مِنْهَا أَوْ مِثْلِهَا»</bdi> [البقرة: ١٠٦].</li><li>Majaalka Naskha: Wuxuu ku dhacaa AWAAMIRTA iyo NAHYIGA (Axkaamta) oo keliya; ma galo AXBAARTA (Wararka) iyo WA&#x27;DKA/WA&#x27;EEDKA.</li><li>Imaam Al-Shaafici: Meel kasta oo Qur&#x27;aan lagu nasakho Sunno waxaa la socda Qur&#x27;aan xoojiya (<bdi dir="rtl" class="ar-inline">«قرآن عاضد لها»</bdi>); meel kasta oo Sunno lagu nasakho Qur&#x27;aan waxaa la socota Sunno xoojisa.</li><li>Tirada aayadaha la nasakhay: Qaar baa gaarsiiyay 500; Al-Suyuuti wuxuu ku raajixiyay <bdi dir="rtl" class="ar-inline">«الإتقان»</bdi> (isagoo ka soo xiganaya Ibnu Al-Carabi) 20 aayadood; Axmed bin Cabdiraxiim Al-Dahlawi wuxuu ku soo koobay 5 aayadood kitaabkiisa <bdi dir="rtl" class="ar-inline">«الفوز الكبير»</bdi>.</li></ul></div><div class="split-pane" dir="rtl"><div class="split-head"><h4>الناسخ والمنسوخ</h4><span class="badge">ص ٣١-٣٢</span></div><ul class="clean-list ar-body"><li>إجماع الأئمة على أنه لا يجوز لأحد أن يفسّر القرآن إلا بعد معرفة الناسخ والمنسوخ، وإجماع المسلمين على جواز النسخ ووقوعه خلافًا لليهود ولأبي مسلم الأصفهاني.</li><li>لا يقع النسخ إلا في الأوامر والنواهي، ولا يدخل في الأخبار ولا الوعد والوعيد؛ ودليله: ﴿يَمْحُو اللَّهُ مَا يَشَاءُ وَيُثْبِتُ﴾ و﴿مَا نَنْسَخْ مِنْ آيَةٍ أَوْ نُنْسِهَا...﴾.</li><li>قال الشافعي: حيث وقع نسخ القرآن بالسنة فمعها قرآن عاضد لها، وحيث وقع نسخ السنة بالقرآن فمعه سنّة عاضدة له.</li><li>تحرير العدد: رجّح السيوطي في الإتقان نقلاً عن ابن العربي ٢٠ آية، وحصره الدهلوي في الفوز الكبير في ٥ آيات.</li></ul></div></article><article class="card split-card"><div class="split-pane"><div class="split-head"><h4 dir="ltr">5. Aqsaam al-Qur&#x27;aan / Dhaaraha Qur&#x27;aanka (أقسام القرآن)</h4><span class="badge">ص ٣٣-٣٤</span></div><ul class="clean-list" dir="ltr"><li>Ibnu Qayyim Al-Jawziyyah (<bdi dir="rtl" class="ar-inline">«التبيان في أقسام القرآن»</bdi>): Dhaaraha Qur&#x27;aanka ku jira waxay ku socdaan Tiirarka Iimaanka (Tawxiidka, runnimada Qur&#x27;aanka, runnimada Rasuulka, Jazaaha/Wa&#x27;dka &amp; Wa&#x27;eedka, iyo xaalka aadanaha).</li><li>Saddexda shubho iyo jawaabahooda: 1–2) Dhaartu ma aha bahdilid ee waa caadada Carabta ee adkaynta hadalka; Abul-Qaasim Al-Qushayri wuxuu yiri Alle wuxuu xusay Shahaadada iyo Qasamka si xujadu u dhammaystiranto (tusaale <bdi dir="rtl" class="ar-inline">«قُلْ إِي وَرَبِّي إِنَّهُ لَحَقٌّ»</bdi>).</li><li>3) Shubhada 3aad (sidee Alle ugu dhaartaa makhluuqaadkiisa sida Tiinka &amp; Zaytuunka?): Callaamah Xamiiduddiin Al-Faraahi (<bdi dir="rtl" class="ar-inline">«الإمعان في أقسام القرآن»</bdi>) wuxuu yiri: dhaaraha makhluuqaadku waa calaamado iyo is-tidlaal (<bdi dir="rtl" class="ar-inline">«آيات دالة»</bdi> / <bdi dir="rtl" class="ar-inline">«للاستشهاد والاستدلال»</bdi>), wayna ka duwan yihiin (<bdi dir="rtl" class="ar-inline">«مُباين للأقسام التعظيمية»</bdi>) dhaaraha weyneynta.</li><li>Ereyada muhiimka ah (OneNote): <bdi dir="rtl" class="ar-inline">«إِي»</bdi> = nacam (haah); <bdi dir="rtl" class="ar-inline">«عاضِد»</bdi> = xoojin; <bdi dir="rtl" class="ar-inline">«زَيْغ»</bdi> = qallooc; <bdi dir="rtl" class="ar-inline">«يَمْحُو»</bdi> = wuu tirtiraa/nasakhaa; <bdi dir="rtl" class="ar-inline">«مُبايِن»</bdi> = ka duwan / ka gaar ah (ee ma aha raacsan!).</li></ul></div><div class="split-pane" dir="rtl"><div class="split-head"><h4>أقسام القرآن ودفع الشبهات</h4><span class="badge">ص ٣٣-٣٤</span></div><ul class="clean-list ar-body"><li>ذكر ابن قيّم الجوزية في «التبيان» أن أقسام القرآن جارية على أصول الإيمان (التوحيد، صدق القرآن والرسول، الجزاء، حال الإنسان).</li><li>أجيب عن الشبهتين الأولى والثانية بعادة العرب في التوكيد، وبقول القشيري إن الله جمع بين الشهادة والقسم لكمال الحجة كقوله: ﴿قُلْ إِي وَرَبِّي إِنَّهُ لَحَقٌّ﴾.</li><li>دفع الشبهة الثالثة بقول العلامة حميد الدين الفراهي في «الإمعان»: «إن أقسام القرآن بالمخلوقات ليست إلا آيات دالة، وإنها نوع من القسم مباين للأقسام التعظيمية».</li></ul></div></article>
+      </div>
+    </section>
+
+    <section id="tab-arabic" class="panel">
+      <div class="summary-mode-bar">
+        <span class="badge gold">الملخص العلمي المعتمد على الكتاب والدرس</span>
+        <button class="ctrl-btn sm split-toggle-btn" type="button" onclick="toggleSplitSummary()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span>Side-by-Side AR | SO</span></button>
+      </div>
+      <article class="card" dir="rtl">
+        <div class="card-head">
+          <h3>الفكرة الكبرى للدرس</h3>
+          <button class="ctrl-btn sm" type="button" onclick="copyTextById('arOverviewText')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>نسخ</span></button>
+        </div>
+        <p class="ar-body" id="arOverviewText">يتناول الدرس الثاني من مادة علوم القرآن الكريم خمسة أبواب تأسيسية: المكي والمدني، وأسباب النزول، والمحكم والمتشابه، والناسخ والمنسوخ، وأقسام القرآن الكريم؛ مع تقرير الضوابط العلمية، ونقل أقوال الأئمة كالواحدي والزركشي وابن الحصّار والشافعي والسيوطي والدهلوي وابن القيم والقشيري والفراهي، ودفع الشبهات المثارة حول أقسام القرآن.</p>
+      </article>
+      <article class="card study-sec" dir="rtl" data-sec-idx="0"><div class="card-head"><h3>المكي والمدني</h3><div class="card-head-right"><span class="badge">ص ٢٦-٢٧</span></div></div><ul class="clean-list ar-body"><li>المكي من القرآن ما نزل قبل الهجرة، والمدني ما نزل بعدها؛ وقال يحيى بن سلام: «ما نزل بمكة وما نزل في طريق المدينة قبل أن يبلغ النبي صلى الله عليه وسلم المدينة، فهو من المكي، وما نزل على النبي صلى الله عليه وسلم في أسفاره بعد ما قدم المدينة فهو من المدني».</li><li>يُرجع في معرفة المكي والمدني إلى الآثار الواردة عن الصحابة والتابعين، ومنه أثر ابن مسعود في البخاري: «والله الذي لا إله غيره، ما أُنزِلت سورة من كتاب الله إلا أنا أعلم أين أُنزِلت، ولا أُنزِلت آية من كتاب الله إلا أنا أعلم فيم أُنزِلت».</li></ul></article><article class="card study-sec" dir="rtl" data-sec-idx="1"><div class="card-head"><h3>أسباب النزول وأهميتها</h3><div class="card-head-right"><span class="badge">ص ٢٧-٢٨</span></div></div><ul class="clean-list ar-body"><li>قال الواحدي: «لا يمكن معرفة تفسير الآية دون الوقوف على قصتها وبيان نزولها».</li><li>القاعدة الأصولية المتفق عليها: «إن العبرة بعموم اللفظ، لا بخصوص السبب»، كآية الظهار، واللعان، والكلالة، وحدّ القذف في رُماة عائشة رضي الله عنها.</li><li>نبّه الزركشي في البرهان أن قول الصحابي «نزلت هذه الآية في كذا» يحتمل بيان سبب النزول أو تضمّن الحكم وتطبيقه على شؤون أخرى.</li></ul></article><article class="card study-sec" dir="rtl" data-sec-idx="2"><div class="card-head"><h3>المحكم والمتشابه</h3><div class="card-head-right"><span class="badge">ص ٢٨-٣١</span></div></div><ul class="clean-list ar-body"><li>الاستدلال بقوله تعالى: ﴿هُوَ الَّذِي أَنْزَلَ عَلَيْكَ الْكِتَابَ مِنْهُ آيَاتٌ مُحْكَمَاتٌ هُنَّ أُمُّ الْكِتَابِ وَأُخَرُ مُتَشَابِهَاتٌ﴾ [آل عمران: ٧]، واستعمال القرآن كلمات وتعبيرات ألِفوها.</li><li>تفسير ابن عباس: المحكمات ناسخه وحلاله وحرامه وحدوده وفرائضه؛ والمتشابهات منسوخه ومقدّمه ومؤخره وأمثاله وأقسامه.</li><li>بيان ابن الحصّار أن المحكمات أُمّ الكتاب لأن المتشابهات تردّ إليها، بخلاف أهل الزيغ الذين يتبعون المتشابه ابتغاء الفتنة (مع حديث عائشة: «فاحذروهم»).</li><li>معاني المحكم: مقابل المتشابه، وبمعنى الإتقان ﴿كِتَابٌ أُحْكِمَتْ آيَاتُهُ﴾ فالقرآن كله محكم، ومقابل المنسوخ.</li></ul></article><article class="card study-sec" dir="rtl" data-sec-idx="3"><div class="card-head"><h3>الناسخ والمنسوخ</h3><div class="card-head-right"><span class="badge">ص ٣١-٣٢</span></div></div><ul class="clean-list ar-body"><li>إجماع الأئمة على أنه لا يجوز لأحد أن يفسّر القرآن إلا بعد معرفة الناسخ والمنسوخ، وإجماع المسلمين على جواز النسخ ووقوعه خلافًا لليهود ولأبي مسلم الأصفهاني.</li><li>لا يقع النسخ إلا في الأوامر والنواهي، ولا يدخل في الأخبار ولا الوعد والوعيد؛ ودليله: ﴿يَمْحُو اللَّهُ مَا يَشَاءُ وَيُثْبِتُ﴾ و﴿مَا نَنْسَخْ مِنْ آيَةٍ أَوْ نُنْسِهَا...﴾.</li><li>قال الشافعي: حيث وقع نسخ القرآن بالسنة فمعها قرآن عاضد لها، وحيث وقع نسخ السنة بالقرآن فمعه سنّة عاضدة له.</li><li>تحرير العدد: رجّح السيوطي في الإتقان نقلاً عن ابن العربي ٢٠ آية، وحصره الدهلوي في الفوز الكبير في ٥ آيات.</li></ul></article><article class="card study-sec" dir="rtl" data-sec-idx="4"><div class="card-head"><h3>أقسام القرآن ودفع الشبهات</h3><div class="card-head-right"><span class="badge">ص ٣٣-٣٤</span></div></div><ul class="clean-list ar-body"><li>ذكر ابن قيّم الجوزية في «التبيان» أن أقسام القرآن جارية على أصول الإيمان (التوحيد، صدق القرآن والرسول، الجزاء، حال الإنسان).</li><li>أجيب عن الشبهتين الأولى والثانية بعادة العرب في التوكيد، وبقول القشيري إن الله جمع بين الشهادة والقسم لكمال الحجة كقوله: ﴿قُلْ إِي وَرَبِّي إِنَّهُ لَحَقٌّ﴾.</li><li>دفع الشبهة الثالثة بقول العلامة حميد الدين الفراهي في «الإمعان»: «إن أقسام القرآن بالمخلوقات ليست إلا آيات دالة، وإنها نوع من القسم مباين للأقسام التعظيمية».</li></ul></article>
+    </section>
+
+    <section id="tab-vocab" class="panel">
+      <div class="card">
+        <div class="fc-toolbar">
+          <div>
+            <h3 style="margin:0;">Active-Recall Flashcards (البطاقات التعليمية)</h3>
+            <div style="font-size:0.84rem;color:var(--muted);margin-top:2px;">Space to flip · Arrows to move · Rate recall to track mastery</div>
+          </div>
+          <span class="badge mint" id="fcProgress">0 / 8</span>
+        </div>
+        <div class="fc-toolbar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="ctrl-btn sm active" data-fcfilter="all" type="button" onclick="setFcFilter('all', this)">All (8)</button>
+            <button class="ctrl-btn sm" data-fcfilter="due" type="button" onclick="setFcFilter('due', this)">Needs Review</button>
+            <button class="ctrl-btn sm" type="button" onclick="shuffleFlashcards()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span>Shuffle</span></button>
+            <button class="ctrl-btn sm" id="btnFcDir" type="button" onclick="toggleFcDir()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><span>AR → SO</span></button>
+          </div>
+          <span class="badge gold" id="fcMasteredBadge">Mastered: 0</span>
+        </div>
+        <div class="fc-progress-track"><div class="fc-progress-fill" id="fcMasteryBar"></div></div>
+        <div class="fc-stage" id="fcStage" tabindex="0" role="button" aria-label="Flashcard stage. Press Space or click to flip." onclick="flipCard()">
+          <span class="fc-dir-pill" id="fcDirPill">العربية ← المفهوم والشرح</span>
+          <div class="fc-front ar-body" dir="rtl" id="fcFront">Tap to start</div>
+          <div class="fc-back" id="fcBack">
+            <div class="ar-body" dir="rtl" id="fcBackAr" style="color:var(--mint);font-weight:700;"></div>
+            <div dir="ltr" id="fcBackSo" style="color:var(--text);margin-top:8px;font-size:0.98rem;"></div>
+          </div>
+        </div>
+        <div class="fc-controls">
+          <button class="ctrl-btn" type="button" onclick="fcMove(-1)">← Prev</button>
+          <button class="ctrl-btn" type="button" onclick="flipCard()">Flip Card</button>
+          <button class="ctrl-btn" type="button" onclick="fcMove(1)">Next →</button>
+        </div>
+        <div class="fc-rate-row" id="fcRateRow">
+          <button class="ctrl-btn sm btn-review" type="button" onclick="rateCard('review')">Needs Review (Dib u eeg)</button>
+          <button class="ctrl-btn sm btn-mastered" type="button" onclick="rateCard('mastered')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Mastered (Xifdiyay)</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>OneNote-Style Vocabulary Table (المفردات)</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="ctrl-btn sm" id="btnBlurSo" type="button" onclick="toggleVocabBlur('so', this)">Hide Somali (Test)</button>
+            <button class="ctrl-btn sm" id="btnBlurAr" type="button" onclick="toggleVocabBlur('ar', this)">Hide Arabic (Test)</button>
+          </div>
+        </div>
+        <div class="search-box" style="margin-bottom:12px;">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="search-input" id="vocabSearch" type="search" placeholder="Search Arabic word, Somali meaning, or Kitab page..." oninput="filterVocab(this.value)">
+        </div>
+        <div class="table-wrap">
+          <table id="vocabTable">
+            <thead><tr><th>المصطلح / الكلمة</th><th>Macnaha Soomaaliga</th><th>الشرح / السياق</th><th>Page</th></tr></thead>
+            <tbody><tr><td class="ar-cell blur-target-ar" dir="rtl" onclick="this.classList.toggle('unblur')">أَلِفُوها</td><td class="blur-target-so" dir="ltr" onclick="this.classList.toggle('unblur')"><strong>Ay yaqaaneen / ay la qabsadeen (kalamadaha ay yaqaaneen)</strong></td><td class="ar-cell" dir="rtl">اعتادوها وعرفوها في لغتهم (من قوله: كلمات وتعبيرات ألِفوها)</td><td><span class="badge">ص ٢٨</span></td></tr><tr><td class="ar-cell blur-target-ar" dir="rtl" onclick="this.classList.toggle('unblur')">زَيْغ</td><td class="blur-target-so" dir="ltr" onclick="this.classList.toggle('unblur')"><strong>Qallooc / ka leexasho xaqa</strong></td><td class="ar-cell" dir="rtl">ميل وانحراف عن الحق (فأما الذين في قلوبهم زيغ)</td><td><span class="badge">ص ٢٩-٣٠</span></td></tr><tr><td class="ar-cell blur-target-ar" dir="rtl" onclick="this.classList.toggle('unblur')">يَمْحُو</td><td class="blur-target-so" dir="ltr" onclick="this.classList.toggle('unblur')"><strong>Wuu tirtiraa / wuu nasakhaa</strong></td><td class="ar-cell" dir="rtl">يزيل ما يشاء من الأحكام فينسخه ببدل أو بغير بدل</td><td><span class="badge">ص ٣١</span></td></tr><tr><td class="ar-cell blur-target-ar" dir="rtl" onclick="this.classList.toggle('unblur')">عاضِد</td><td class="blur-target-so" dir="ltr" onclick="this.classList.toggle('unblur')"><strong>Xoojiya / garab taagan</strong></td><td class="ar-cell" dir="rtl">مُقوٍّ ومُؤيّد (كقول الشافعي: فمعها قرآن عاضد لها)</td><td><span class="badge">ص ٣٢</span></td></tr><tr><td class="ar-cell blur-target-ar" dir="rtl" onclick="this.classList.toggle('unblur')">أَقْسام</td><td class="blur-target-so" dir="ltr" onclick="this.classList.toggle('unblur')"><strong>Dhaaraha (jamac قَسَم)</strong></td><td class="ar-cell" dir="rtl">جمع قَسَم وهو الحلف لتأكيد الكلام وإقامة الحجة</td><td><span class="badge">ص ٣٣</span></td></tr><tr><td class="ar-cell blur-target-ar" dir="rtl" onclick="this.classList.toggle('unblur')">إِي</td><td class="blur-target-so" dir="ltr" onclick="this.classList.toggle('unblur')"><strong>Nacam / Haah (sida <bdi dir="rtl" class="ar-inline">«قُلْ إِي وَرَبِّي»</bdi>)</strong></td><td class="ar-cell" dir="rtl">حرف جواب بمعنى نعم، لا يقع إلا قبل القسم</td><td><span class="badge">ص ٣٤</span></td></tr><tr><td class="ar-cell blur-target-ar" dir="rtl" onclick="this.classList.toggle('unblur')">مُبايِن</td><td class="blur-target-so" dir="ltr" onclick="this.classList.toggle('unblur')"><strong>Mid ka duwan / ka gaar ah (oo ka soocan)</strong></td><td class="ar-cell" dir="rtl">مفارق ومخالف؛ فأقسام القرآن بالمخلوقات مباينة للأقسام التعظيمية</td><td><span class="badge">ص ٣٤</span></td></tr><tr><td class="ar-cell blur-target-ar" dir="rtl" onclick="this.classList.toggle('unblur')">رُماة عائشة</td><td class="blur-target-so" dir="ltr" onclick="this.classList.toggle('unblur')"><strong>Kuwii been-abuurka ku tuuray Caa&#x27;isha (خلاف الإفك)</strong></td><td class="ar-cell" dir="rtl">الذين رموا أم المؤمنين عائشة رضي الله عنها بالإفك ونزل فيهم حدّ القذف</td><td><span class="badge">ص ٢٧</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-quiz" class="panel">
+      <div class="score-bar">
+        <div>
+          <strong>Quiz Score:</strong> <span id="quizScore">0</span> / <span id="quizTotal">15</span>
+          <span class="badge mint" id="quizAccBadge" style="margin-inline-start:8px;">0% accuracy</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="ctrl-btn sm active" data-qfilter="all" onclick="setQuizFilter('all', this)" type="button">All (15)</button>
+          <button class="ctrl-btn sm" data-qfilter="telegram" onclick="setQuizFilter('telegram', this)" type="button">Official تمارين</button>
+          <button class="ctrl-btn sm" data-qfilter="ai_exam_prep" onclick="setQuizFilter('ai_exam_prep', this)" type="button">Exam-Prep</button>
+          <button class="ctrl-btn sm" data-qfilter="unanswered" onclick="setQuizFilter('unanswered', this)" type="button">Unanswered</button>
+          <button class="ctrl-btn sm" data-qfilter="missed" onclick="setQuizFilter('missed', this)" type="button">Retry Missed</button>
+          <button class="ctrl-btn sm" id="btnQuizFocus" onclick="toggleQuizFocus()" type="button">Exam Focus (1-by-1)</button>
+          <button class="ctrl-btn sm" type="button" onclick="resetQuizzes()">Reset</button>
+        </div>
+      </div>
+      <div id="quizContainer" aria-live="polite"></div>
+    </section>
+
+    <section id="tab-transcript" class="panel">
+      <div class="card" style="padding:14px 16px;">
+        <div class="mm-toolbar" style="margin-bottom:0;">
+          <div class="search-box" style="flex:1 1 240px;">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="search-input" id="segSearch" type="search" placeholder="Search transcript (Arabic or Somali)..." oninput="filterTranscript()">
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="ctrl-btn sm active" data-segmode="both" type="button" onclick="setSegMode('both', this)">AR + SO</button>
+            <button class="ctrl-btn sm" data-segmode="ar" type="button" onclick="setSegMode('ar', this)">Arabic Only</button>
+            <button class="ctrl-btn sm" data-segmode="so" type="button" onclick="setSegMode('so', this)">Somali Only</button>
+            <button class="ctrl-btn sm" id="btnSegBm" type="button" onclick="toggleSegBookmarkFilter(this)">Bookmarked</button>
+          </div>
+        </div>
+      </div>
+      <div id="transcriptList"><article class="card seg-card" data-seg="0"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=0s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 00:00"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>00:00</span></a><span class="ar-pill" dir="rtl">المكي والمدني - التعريف المعتمد</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="0" onclick="toggleBookmark(0)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">القول الراجح أن المكي من القرآن ما نزل قبل الهجرة، والمدني ما نزل بعدها.</p><p class="so-seg seg-so" dir="ltr">Sheekhu wuxuu ka bilaabay qowlka raajixa ah ee Makki iyo Madani: Makki waa wixii soo degay Hijrada ka hor, Madaniguna waa wixii soo degay Hijrada ka dib.</p></article><article class="card seg-card" data-seg="1"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=90s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 01:30"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>01:30</span></a><span class="ar-pill" dir="rtl">قول يحيى بن سلام في ضابط المكي والمدني</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="1" onclick="toggleBookmark(1)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">قال يحيى بن سلام: «ما نزل بمكة وما نزل في طريق المدينة قبل أن يبلغ النبي صلى الله عليه وسلم المدينة، فهو من المكي، وما نزل على النبي صلى الله عليه وسلم في أسفاره بعد ما قدم المدينة فهو من المدني».</p><p class="so-seg seg-so" dir="ltr">Wuxuu soo qaatay qowlka Yaxya bin Salaam oo caddeynaya in wixii Makkah ama jidka Madiina ku soo degay intaan Nabigu ﷺ Madiina gaarin uu Makki yahay, safarrada Hijrada ka dibna ay Madani yihiin.</p></article><article class="card seg-card" data-seg="2"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=195s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 03:15"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>03:15</span></a><span class="ar-pill" dir="rtl">تطبيق ضابط الهجرة على فتح مكة</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="2" onclick="toggleBookmark(2)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">وما نزل بعد الهجرة ولو كان بمكة (كنزول آيات في فتح مكة) فهو من المدني.</p><p class="so-seg seg-so" dir="ltr">Wixii soo degay Nabiga ﷺ oo Madiina u hijrooday ka dib — xataa iyadoo lagu jiro Fatxu Makkah — waa Madani.</p></article><article class="card seg-card" data-seg="3"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=300s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 05:00"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>05:00</span></a><span class="ar-pill" dir="rtl">كيفية معرفة المكي والمدني</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="3" onclick="toggleBookmark(3)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">ويرجع في معرفة المكي والمدني إلى الآثار الواردة عن الصحابة والتابعين.</p><p class="so-seg seg-so" dir="ltr">Ogaanshaha Makki iyo Madani waxaa loo noqdaa aathaarta ka soo aroortay Saxaabada iyo Taabiciinta.</p></article><article class="card seg-card" data-seg="4"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=430s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 07:10"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>07:10</span></a><span class="ar-pill" dir="rtl">أثر ابن مسعود رضي الله عنه في معرفة النزول</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="4" onclick="toggleBookmark(4)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">أخرج البخاري في صحيحه عن ابن مسعود أنه قال: «والله الذي لا إله غيره، ما أُنزِلت سورة من كتاب الله إلا أنا أعلم أين أُنزِلت، ولا أُنزِلت آية من كتاب الله إلا أنا أعلم فيم أُنزِلت».</p><p class="so-seg seg-so" dir="ltr">Xadiiska Bukhaari ee Ibnu Mascuud oo ku dhaartay in aanay suurad ama aayad soo degin illaa wuxuu ogaa halka iyo sababta ay ku soo degtay.</p></article><article class="card seg-card" data-seg="5"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=570s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 09:30"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>09:30</span></a><span class="ar-pill" dir="rtl">أهمية علم أسباب النزول</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="5" onclick="toggleBookmark(5)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">إن لسبب النزول أهمية كبيرة في تفسير القرآن، قال الواحدي: «لا يمكن معرفة تفسير الآية دون الوقوف على قصتها وبيان نزولها».</p><p class="so-seg seg-so" dir="ltr">Mabxathka Asbaabul Nuzuulka: Imaam Al-Waaxidi wuxuu yiri <bdi dir="rtl" class="ar-inline">«لا يمكن معرفة تفسير الآية دون الوقوف على قصتها وبيان نزولها»</bdi>.</p></article><article class="card seg-card" data-seg="6"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=720s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 12:00"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>12:00</span></a><span class="ar-pill" dir="rtl">فائدة معرفة أسباب النزول ودفع اللبس</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="6" onclick="toggleBookmark(6)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">فمعرفة سبب النزول تساعد على فهم معنى الآية، وإزالة اللبس والإشكال.</p><p class="so-seg seg-so" dir="ltr">Ogaanshaha sababta nuzuulku waxay ka caawisaa mufassirka fahamka saxda ah iyo ka bixidda mugdiga ama shubhada.</p></article><article class="card seg-card" data-seg="7"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=860s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 14:20"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>14:20</span></a><span class="ar-pill" dir="rtl">قاعدة العبرة بعموم اللفظ لا بخصوص السبب</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="7" onclick="toggleBookmark(7)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">اتفق العلماء على أن الآيات لا تختص بأسباب نزولها بل تتعدى إلى غير أسبابها، وهذا ما يعبّر عنه علماء الأصول بقولهم: «إن العبرة بعموم اللفظ، لا بخصوص السبب».</p><p class="so-seg seg-so" dir="ltr">Culimadu waxay isku raaceen in aayaduhu aanay ku koobnayn sababtii ay u soo degeen; qaaciddadu waa <bdi dir="rtl" class="ar-inline">«إن العبرة بعموم اللفظ، لا بخصوص السبب»</bdi>.</p></article><article class="card seg-card" data-seg="8"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=1005s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 16:45"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>16:45</span></a><span class="ar-pill" dir="rtl">أمثلة على شمول اللفظ العام</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="8" onclick="toggleBookmark(8)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">كنزول آية الظهار في امرأة أوس بن الصامت، وآية اللعان في هلال بن أميّة أو عويمر العجلاني، وآية الكلالة في جابر بن عبد الله.</p><p class="so-seg seg-so" dir="ltr">Tusaalooyin: Aayadda Dhihaarka (xaaska Aws bin Al-Saamit), aayadda Licaanka (Hilaal bin Umayyah ama Cuwaymir), iyo aayadda Kalaalaha (Jaabir).</p></article><article class="card seg-card" data-seg="9"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=1140s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 19:00"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>19:00</span></a><span class="ar-pill" dir="rtl">مثال حدّ القذف ورُماة عائشة</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="9" onclick="toggleBookmark(9)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">وحدّ القذف في رُماة عائشة رضي الله عنها فإنها عُدّيت إلى غيرهم.</p><p class="so-seg seg-so" dir="ltr">Sidoo kale xadka Qadhafka ee ku soo degay kuwii caayay Caa&#x27;isha <bdi dir="rtl" class="ar-inline">«رُماة عائشة»</bdi> wuxuu noqday xukun guud oo ummadda oo dhan u yaal.</p></article><article class="card seg-card" data-seg="10"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=1275s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 21:15"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>21:15</span></a><span class="ar-pill" dir="rtl">احتمالان في قول الصحابي (نزلت هذه الآية في كذا)</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="10" onclick="toggleBookmark(10)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">قولهم «نزلت هذه الآية في كذا» يحتمل أمرين: الأول أنهم يريدون قصتها وبيان سبب نزولها، والثاني أنهم يريدون تطبيق الآية على بعض الشؤون وإن لم تكن السبب.</p><p class="so-seg seg-so" dir="ltr">Hadalka Saxaabiga oo ah <bdi dir="rtl" class="ar-inline">«نزلت هذه الآية في كذا»</bdi> wuxuu u kala baxaa laba: inuu sababtii nuzuulka ka warramayo ama inuu xukunka aayadda ku dabbaqayo arrin la mid ah.</p></article><article class="card seg-card" data-seg="11"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=1420s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 23:40"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>23:40</span></a><span class="ar-pill" dir="rtl">نقل الزركشي في البرهان</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="11" onclick="toggleBookmark(11)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">قال الزركشي: «قد عُرف من عادة الصحابة والتابعين أن أحدهم إذا قال: نزلت هذه الآية في كذا فإنه يريد بذلك أنها تتضمّن هذا الحكم، لا أن هذا كان السبب في نزولها».</p><p class="so-seg seg-so" dir="ltr">Imaam Al-Zarkashi wuxuu ku caddeeyay Al-Burhaan in Saxaabada iyo Taabiciintu marka ay yiraahdaan <bdi dir="rtl" class="ar-inline">«نزلت في كذا»</bdi> ay inta badan u jeedaan in aayaddu xukunkaas daboolayso.</p></article><article class="card seg-card" data-seg="12"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=1560s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 26:00"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>26:00</span></a><span class="ar-pill" dir="rtl">المحكم والمتشابه - المدخل</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="12" onclick="toggleBookmark(12)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">المحكم والمتشابه: إن في القرآن أشياء لا يدركها الناس بعقولهم ولا يحيطون بها علمًا، واستعمل القرآن لبيانها كلمات وتعبيرات ألِفوها.</p><p class="so-seg seg-so" dir="ltr">Mabxathka Muxkamka iyo Mutashaabihka: Qur&#x27;aanka waxaa ku jira arrimo aan caqliga bani&#x27;aadamku koobi karin, Alle-na wuxuu ku cabbiray ereyo ay dadku yaqaaneen (<bdi dir="rtl" class="ar-inline">«كلمات وتعبيرات ألِفوها»</bdi>).</p></article><article class="card seg-card" data-seg="13"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=1690s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 28:10"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>28:10</span></a><span class="ar-pill" dir="rtl">الاستدلال بآية آل عمران</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="13" onclick="toggleBookmark(13)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">قال تعالى: ﴿هُوَ الَّذِي أَنْزَلَ عَلَيْكَ الْكِتَابَ مِنْهُ آيَاتٌ مُحْكَمَاتٌ هُنَّ أُمُّ الْكِتَابِ وَأُخَرُ مُتَشَابِهَاتٌ﴾ [آل عمران: ٧].</p><p class="so-seg seg-so" dir="ltr">Aayadda Suuratu Aali-Cimraan (7) ee Qur&#x27;aanka u qaybisay aayado Muxkam ah iyo aayado Mutashaabih ah.</p></article><article class="card seg-card" data-seg="14"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=1830s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 30:30"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>30:30</span></a><span class="ar-pill" dir="rtl">تفسير ابن عباس للمحكم والمتشابه</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="14" onclick="toggleBookmark(14)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">أخرج ابن أبي حاتم عن ابن عباس قال: «المحكمات: ناسخه، وحلاله، وحرامه، وحدوده، وفرائضه، وما يؤمن به ويعمل به؛ والمتشابهات: منسوخه، ومقدّمه ومؤخره، وأمثاله، وأقسامه، وما يؤمن به ولا يعمل به».</p><p class="so-seg seg-so" dir="ltr">Tafsiirka Ibnu Cabbaas ee kala saaraya Muxkamaadka (xalaal, xaraam, xuduud, naasikh) iyo Mutashaabihaadka (mansuukh, amthaal, aqsaam).</p></article><article class="card seg-card" data-seg="15"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=1980s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 33:00"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>33:00</span></a><span class="ar-pill" dir="rtl">بيان ابن الحصّار في تقديم المحكمات</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="15" onclick="toggleBookmark(15)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">وقال ابن الحصّار: «قسّم الله آيات القرآن إلى محكم ومتشابه، وأخبر عن المحكمات أنها أم الكتاب، لأن إليها تردّ المتشابهات...».</p><p class="so-seg seg-so" dir="ltr">Ibnu Al-Xassaar (<bdi dir="rtl" class="ar-inline">«ابن الحصّار»</bdi>) wuxuu sharaxay sababta Muxkamaadka loogu magacaabay <bdi dir="rtl" class="ar-inline">«أم الكتاب»</bdi>: waayo iyaga ayaa asalka ah oo Mutashaabihka loo celiyaa.</p></article><article class="card seg-card" data-seg="16"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=2120s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 35:20"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>35:20</span></a><span class="ar-pill" dir="rtl">موقف أهل الزيغ والراسخين</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="16" onclick="toggleBookmark(16)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">فأما الذين في قلوبهم زيغ فيتبعون ما تشابه منه ابتغاء الفتنة، وأما الراسخون فيردّونه إلى المحكم.</p><p class="so-seg seg-so" dir="ltr">Kuwa qalbiyadooda qallooc (<bdi dir="rtl" class="ar-inline">«زيغ»</bdi>) ku jiro waxay daba kacaan Mutashaabihka si ay fitno u raadiyaan, halka culimada sugani u celiyaan Muxkamka.</p></article><article class="card seg-card" data-seg="17"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=2265s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 37:45"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>37:45</span></a><span class="ar-pill" dir="rtl">حديث عائشة في التحذير من متبعي المتشابه</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="17" onclick="toggleBookmark(17)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">عن عائشة رضي الله عنها قالت: تلا رسول الله ﷺ هذه الآية وقال: «فإذا رأيت الذين يتبعون ما تشابه منه، فأولئك الذين سمّى الله، فاحذروهم».</p><p class="so-seg seg-so" dir="ltr">Xadiiska Caa&#x27;isha: Nabigu ﷺ markuu akhriyay aayadda wuxuu yiri: <bdi dir="rtl" class="ar-inline">«فإذا رأيت الذين يتبعون ما تشابه منه، فأولئك الذين سمّى الله، فاحذروهم»</bdi> — ka digtoonaada kuwa Mutashaabihka raacraaca!</p></article><article class="card seg-card" data-seg="18"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=2415s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 40:15"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>40:15</span></a><span class="ar-pill" dir="rtl">المعاني الثلاثة للمحكم</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="18" onclick="toggleBookmark(18)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">للمحكم معانٍ: مقابل المتشابه، وفي معنى الإتقان وعدم تطرّق النقص إليه كقوله ﴿كِتَابٌ أُحْكِمَتْ آيَاتُهُ﴾، ومقابل المنسوخ.</p><p class="so-seg seg-so" dir="ltr">Saddexda adeegsi ee ereyga <bdi dir="rtl" class="ar-inline">«المحكم»</bdi>: 1) Lidka Mutashaabih, 2) Itqaanka &amp; sugnaanta hadalka (markaasoo Qur&#x27;aanka oo dhan yahay Muxkam), 3) Lidka Mansuukh.</p></article><article class="card seg-card" data-seg="19"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=2550s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 42:30"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>42:30</span></a><span class="ar-pill" dir="rtl">الناسخ والمنسوخ - الإجماع</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="19" onclick="toggleBookmark(19)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">أجمع الأئمة على أنه لا يجوز لأحد أن يفسّر القرآن إلا بعد أن يعرف منه الناسخ والمنسوخ، وأجمع المسلمون على جواز النسخ خلافًا لليهود، ووقوعه خلافًا لأبي مسلم الأصفهاني.</p><p class="so-seg seg-so" dir="ltr">Naasikha iyo Mansuukha: Ijmaaca culimada waa inaanay bannaanayn tafsiir la&#x27;aantiis; Muslimiintuna way isku raaceen jiritaankiisa (khilaaf Yahuud &amp; Abii Muslim Al-Asfahaani).</p></article><article class="card seg-card" data-seg="20"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=2685s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 44:45"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>44:45</span></a><span class="ar-pill" dir="rtl">مجال النسخ وكلام الشافعي</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="20" onclick="toggleBookmark(20)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">لا يقع النسخ إلا في الأوامر والنواهي، أما الأخبار والوعد والوعيد فلا يدخل النسخ فيها؛ وقال الشافعي: حيث وقع نسخ القرآن بالسنة فمعها قرآن عاضد لها.</p><p class="so-seg seg-so" dir="ltr">Naskhu wuxuu galaa Amarrada iyo Nahyiga oo keliya, ma galo Wararka &amp; Ballanqaadyada. Imaam Shaaficina wuxuu caddeeyay xiriirka Qur&#x27;aanka iyo Sunnada.</p></article><article class="card seg-card" data-seg="21"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=2820s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 47:00"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>47:00</span></a><span class="ar-pill" dir="rtl">أدلة وقوع النسخ في القرآن</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="21" onclick="toggleBookmark(21)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">الدليل قوله تعالى: ﴿يَمْحُو اللَّهُ مَا يَشَاءُ وَيُثْبِتُ﴾ [الرعد: ٣٩] وقوله: ﴿مَا نَنْسَخْ مِنْ آيَةٍ أَوْ نُنْسِهَا نَأْتِ بِخَيْرٍ مِنْهَا أَوْ مِثْلِهَا﴾ [البقرة: ١٠٦].</p><p class="so-seg seg-so" dir="ltr">Daliillada Qur&#x27;aanka ee Naskha (Suuradda Al-Racd: 39 iyo Al-Baqarah: 106), iyo sharaxaadda mufassiriinta (Makki bin Abii Taalib / Ibnu Cabbaas).</p></article><article class="card seg-card" data-seg="22"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=2955s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 49:15"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>49:15</span></a><span class="ar-pill" dir="rtl">ترجيح السيوطي والدهلوي في عدد الآيات المنسوخة</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="22" onclick="toggleBookmark(22)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">الذي رجّحه السيوطي في الإتقان نقلاً عن ابن العربي أن الآيات المنسوخة عددها عشرون، وتعقّب عليها الدهلوي في «الفوز الكبير» وأنكر النسخ إلا في خمس آيات.</p><p class="so-seg seg-so" dir="ltr">Tirada aayadaha la nasakhay: Al-Suyuuti wuxuu Al-Itqaan ku xoojiyay 20 aayadood; Al-Dahlawina wuxuu Al-Fawz al-Kabiir ku soo koobay 5 aayadood oo keliya.</p></article><article class="card seg-card" data-seg="23"><div class="seg-head"><div class="seg-head-left"><a class="badge ts-link" href="https://www.youtube.com/watch?v=r2_C60Eazcc&amp;t=3070s" target="_blank" rel="noopener noreferrer" title="Open in YouTube at 51:10"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>51:10</span></a><span class="ar-pill" dir="rtl">أقسام القرآن ودفع الشبهات الثلاث</span></div><button class="ctrl-btn sm seg-bm-btn" type="button" data-seg="23" onclick="toggleBookmark(23)">Bookmark</button></div><p class="ar-body seg-ar" dir="rtl">أقسام القرآن على أصول الإيمان (التبيان لابن القيم)، وجمع الله بين الشهادة والقسم لكمال الحجة (القشيري)، وأقسام القرآن بالمخلوقات آيات دالة مباينة للأقسام التعظيمية (الفراهي).</p><p class="so-seg seg-so" dir="ltr">Dhaaraha Qur&#x27;aanka waxay ku socdaan tiirarka iimaanka; saddexda shubho waxaa lagu buriyay hadalka Al-Qushayri iyo Al-Faraahi (<bdi dir="rtl" class="ar-inline">«مباين للأقسام التعظيمية»</bdi>).</p></article></div>
+    </section>
+    </main>
+  </div>
+
+  <nav class="mobile-dock" aria-label="Mobile study navigation">
+    <button class="dock-btn active" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>Map</span></button>
+    <button class="dock-btn" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Somali</span></button>
+    <button class="dock-btn" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>عربي</span></button>
+    <button class="dock-btn" data-tab="vocab" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="16" height="13" rx="2"/><path d="M7 3h13a2 2 0 0 1 2 2v10"/></svg><span>Cards</span></button>
+    <button class="dock-btn" data-tab="quiz" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Quiz</span></button>
+    <button class="dock-btn" data-tab="transcript" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>Audio</span></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const LESSON_ID = "L02";
+    const MIND_MAP = {"label_ar": "الدرس الثاني: خمسة أصول في علوم القرآن", "label_so": "Casharka 2aad: Shanta Tiir ee Culuumta Qur'aanka", "kind": "root", "summary_so": "Darsiga 2aad wuxuu dhisaa shan tiir oo furaha fahamka tafsiirka ah: waqtiga soo degista (Makki/Madani), sababta soo degista (Asbaab al-Nuzuul), kala saarista cad iyo qarsoon (Muxkam/Mutashaabih), xukun-beddelka (Naasikh/Mansuukh), iyo xikmadda dhaaraha Qur'aanka (Aqsaam).", "children": [{"label_ar": "١. المكي والمدني", "label_so": "1. Al-Makki wal-Madani", "kind": "main_idea", "badge": "محور", "summary_so": "Qaybinta aayadaha Qur'aanka ee ku salaysan waqtiga Hijrada (ka hor ama ka dib), iyadoon loo eegin goobta.", "children": [{"label_ar": "التعريف الراجح: المكي قبل الهجرة والمدني بعدها", "label_so": "Qeexitaanka raajixa ah: Hijrada ka hor (Makki) vs Hijrada ka dib (Madani)", "kind": "definition", "badge": "تعريف", "children": [{"label_ar": "قال يحيى بن سلام: ما نزل بمكة وطريق المدينة قبل بلوغها مكي، وبعدها مدني ولو بفتح مكة", "label_so": "Yaxya bin Salaam: Jidka Madiina ka hor intaan la gaarin waa Makki; safarrada & Fatxu Makkah waa Madani", "kind": "scholar_quote", "badge": "قول عالم"}]}, {"label_ar": "مصدر المعرفة: الآثار عن الصحابة والتابعين", "label_so": "Meelaha laga ogaado: Aathaarta Saxaabada iyo Taabiciinta", "kind": "evidence", "badge": "دليل", "children": [{"label_ar": "أثر ابن مسعود (البخاري): «...إلا أنا أعلم أين أُنزِلت وفيم أُنزِلت»", "label_so": "Ibnu Mascuud: Suurad iyo aayad walba waan ogahay halka & sababta ay ku soo degtay", "kind": "scholar_quote", "badge": "قول عالم"}]}]}, {"label_ar": "٢. أسباب النزول", "label_so": "2. Asbaab al-Nuzuul", "kind": "main_idea", "badge": "محور", "summary_so": "Ogaanshaha qissada ama dhacdada aayaddu ku soo degtay si looga baxo jahawareerka, iyadoo la ilaalinayo guud ahaanta xukunka.", "children": [{"label_ar": "قال الواحدي: «لا يمكن معرفة تفسير الآية دون الوقوف على قصتها وبيان نزولها»", "label_so": "Al-Waaxidi: Tafsiirka aayadda lama fahmo qissadeeda la'aanteed", "kind": "scholar_quote", "badge": "قول عالم"}, {"label_ar": "قاعدة: «إن العبرة بعموم اللفظ، لا بخصوص السبب»", "label_so": "Qaacido: Xukunku wuxuu ku xiran yahay guud ahaanta lafza, ee ma aha sababta gaarka ah", "kind": "rule", "badge": "قاعدة", "children": [{"label_ar": "أمثلة: آية الظهار (أوس بن الصامت)، اللعان (هلال بن أمية)، الكلالة (جابر)، حد القذف (رُماة عائشة)", "label_so": "Tusaalooyin: Dhihaar, Licaan, Kalaalah, iyo Qadhaf (Rumaatu Caa'ishah)", "kind": "example", "badge": "مثال"}]}, {"label_ar": "تنبيه الزركشي: قولهم «نزلت هذه الآية في كذا»", "label_so": "Kala saaris (Al-Zarkashi): Labada macne ee «نزلت في كذا»", "kind": "consideration", "badge": "تنبيه/خلاف", "children": [{"label_ar": "إما بيان سبب النزول، أو تضمّن الحكم وتطبيقه على شؤون أخرى", "label_so": "1) Sababta soo degista tooska ah, ama 2) In aayaddu xukunkaas daboolayso", "kind": "consideration", "badge": "ضابط"}]}]}, {"label_ar": "٣. المحكم والمتشابه", "label_so": "3. Al-Muxkam wal-Mutashaabih", "kind": "main_idea", "badge": "محور", "summary_so": "Kala saarista aayadaha macnahoodu cad yahay (Ummul-Kitaab) iyo kuwa u baahan in loo celiyo Muxkamka.", "children": [{"label_ar": "الدليل: ﴿مِنْهُ آيَاتٌ مُحْكَمَاتٌ هُنَّ أُمُّ الْكِتَابِ وَأُخَرُ مُتَشَابِهَاتٌ﴾ [آل عمران: ٧]", "label_so": "Aayadda Aali-Cimraan: 7 — Aayado Muxkam ah iyo kuwo Mutashaabih ah", "kind": "evidence", "badge": "دليل"}, {"label_ar": "تفصيل ابن عباس وابن الحصّار", "label_so": "Sharaxaadda Ibnu Cabbaas iyo Ibnu Al-Xassaar", "kind": "scholar_quote", "badge": "قول عالم", "children": [{"label_ar": "ابن عباس: المحكم (الناسخ، الحلال، الحرام، الحدود) / المتشابه (المنسوخ، الأمثال)", "label_so": "Ibnu Cabbaas: Muxkam (xalaal/xaraam/xuduud) vs Mutashaabih (mansuukh/amthaal)", "kind": "scholar_quote", "badge": "قول عالم"}, {"label_ar": "ابن الحصّار: سُمّيت المحكمات أم الكتاب لأن المتشابهات تردّ إليها؛ وأهل الزيغ يطلبون الفتنة", "label_so": "Ibnu Al-Xassaar: Muxkamaadku waa asalka; kuwa qalbiga ka qalloocan baa raaca Mutashaabihka", "kind": "scholar_quote", "badge": "قول عالم"}]}, {"label_ar": "تنبيه: معاني «المحكم» في الاستعمال القرآني", "label_so": "Saddexda macne ee ereyga Al-Muxkam (dabin imtixaan!)", "kind": "consideration", "badge": "تنبيه/خلاف", "children": [{"label_ar": "١. مقابل المتشابه  ٢. الإتقان وعدم النقص ﴿كِتَابٌ أُحْكِمَتْ آيَاتُهُ﴾  ٣. مقابل المنسوخ", "label_so": "1) Lidka Mutashaabih, 2) Itqaan & sugnaan (Qur'aanka oo dhan), 3) Lidka Mansuukh", "kind": "definition", "badge": "تعريف"}]}]}, {"label_ar": "٤. الناسخ والمنسوخ", "label_so": "4. Al-Naasikh wal-Mansuukh", "kind": "main_idea", "badge": "محور", "summary_so": "Shardi la isku raacsan yahay oo mufassirka ku waajib ah: Naskhu wuxuu galaa axkaamta oo keliya, ee ma galo wararka.", "children": [{"label_ar": "الإجماع: شرط المفسر، وجوازه ووقوعه (خلافًا لليهود وأبي مسلم الأصفهاني)", "label_so": "Ijmaac: Shardi u ah mufassirka; bannaan yahayna (khilaaf Yahuud & Abii Muslim)", "kind": "rule", "badge": "قاعدة"}, {"label_ar": "مجال النسخ: يقع في الأوامر والنواهي لا في الأخبار والوعد والوعيد", "label_so": "Meelaha uu galo: Axkaamta oo keliya; Axbaarta & ballanqaadyada ma galo", "kind": "consideration", "badge": "ضابط", "children": [{"label_ar": "مكي بن أبي طالب في الإيضاح عن ابن عباس في ﴿يَمْحُو اللَّهُ مَا يَشَاءُ وَيُثْبِتُ﴾", "label_so": "Makki bin Abii Taalib / Ibnu Cabbaas: Alle wuxuu tirtiraa wuxuu doono oo xukun ah", "kind": "evidence", "badge": "دليل"}, {"label_ar": "الشافعي: حيث نسخ القرآن بالسنة فمعها قرآن عاضد، وعكسه سنة عاضدة", "label_so": "Imaam Shaafici: Sunnadu markay Qur'aan nasakhdo Qur'aan xoojiya ayaa la socda", "kind": "scholar_quote", "badge": "قول عالم"}]}, {"label_ar": "عدد الآيات المنسوخة (خلاف العلماء)", "label_so": "Tirada aayadaha la nasakhay", "kind": "consideration", "badge": "تنبيه/خلاف", "children": [{"label_ar": "من وسّع: ٥٠٠ | السيوطي في الإتقان (عن ابن العربي): ٢٠ | الدهلوي في الفوز الكبير: ٥", "label_so": "Qaar: 500 | Al-Suyuuti (Al-Itqaan): 20 | Al-Dahlawi (Al-Fawz al-Kabiir): 5", "kind": "division", "badge": "أعداد"}]}]}, {"label_ar": "٥. أقسام القرآن ودفع الشبهات", "label_so": "5. Aqsaam al-Qur'aan (Dhaaraha)", "kind": "main_idea", "badge": "محور", "summary_so": "Dhaaraha Qur'aanku waxay ku socdaan tiirarka iimaanka, waana dhaaro is-tidlaal ah oo ka duwan dhaaraha dadka.", "children": [{"label_ar": "ابن قيم الجوزية (التبيان): الأقسام على أصول الإيمان", "label_so": "Ibnul Qayyim: Dhaaruhu waxay adkeeyaan Tawxiidka, Risaalada, Jazaaha & xaalka dadka", "kind": "scholar_quote", "badge": "قول عالم"}, {"label_ar": "الشبهات الثلاث والرد عليها", "label_so": "Saddexda shubho iyo jawaabahooda", "kind": "consideration", "badge": "تنبيه/خلاف", "children": [{"label_ar": "١-٢: لغة العرب في التوكيد، والقشيري: كمال الحجة بالشهادة والقسم ﴿قُلْ إِي وَرَبِّي﴾", "label_so": "1–2) Caadada Carabta & Al-Qushayri: Dhammaystirka xujada (Shahaado + Qasam)", "kind": "scholar_quote", "badge": "قول عالم"}, {"label_ar": "٣: الفراهي (الإمعان): القسم بالمخلوقات للاستدلال وهو مباين للأقسام التعظيمية", "label_so": "3) Al-Faraahi: Dhaarta makhluuqaadku waa is-tidlaal, wayna ka duwan tahay tan weyneynta", "kind": "scholar_quote", "badge": "قول عالم"}]}]}]};
+    const FLASHCARDS = [{"front_ar": "ما هو الترجيح المعتمد في تعريف المكي والمدني؟", "back_ar": "المكي ما نزل قبل الهجرة، والمدني ما نزل بعد الهجرة مطلقًا (ولو نزل في أسفاره أو بمكة بعد الهجرة).", "back_so": "Makki waa wixii soo degay Hijrada ka hor; Madanina waa wixii soo degay Hijrada ka dib xataa haddii Makkah lagu soo dego.", "tag": "تعريفات"}, {"front_ar": "من القائل: «لا يمكن معرفة تفسير الآية دون الوقوف على قصتها وبيان نزولها»؟", "back_ar": "الإمام الواحدي رحمه الله.", "back_so": "Imaam Al-Waaxidi.", "tag": "أقوال العلماء"}, {"front_ar": "ما احتمال قول الصحابي أو التابعي: «نزلت هذه الآية في كذا» (عند الزركشي)؟", "back_ar": "يحتمل أمرين: إما بيان سبب النزول، أو أن الآية تتضمن هذا الحكم وتنطبق عليه.", "back_so": "Laba mid: inuu sababtii soo degista sheegayo, ama in aayaddu xukunkaas daboolayso.", "tag": "قواعد وضوابط"}, {"front_ar": "لماذا سمّى الله المحكمات «أُمَّ الْكِتَابِ» (كما بيّن ابن الحصّار)؟", "back_ar": "لأن المتشابهات تُردّ إليها وتُعتمد في فهم مراد الله من خلقه.", "back_so": "Sababtoo ah waa asalka ay aayadaha Mutashaabihka ahi u soo noqdaan.", "tag": "أقوال العلماء"}, {"front_ar": "ما المعاني الثلاثة لاستعمال لفظ «المحكم»؟", "back_ar": "١. مقابل المتشابه  ٢. الإتقان وعدم النقص (فالقرآن كله محكم)  ٣. مقابل المنسوخ.", "back_so": "1) Lidka Mutashaabih, 2) Itqaan & sugnaan, 3) Lidka Mansuukh.", "tag": "تعريفات"}, {"front_ar": "لماذا لا يدخل النسخ في الأخبار والوعد والوعيد؟", "back_ar": "لأن النسخ يقع في الأوامر والنواهي فقط، أما الأخبار فنسخها يستلزم الكذب وهو محال.", "back_so": "Naskhu wuxuu galaa amarrada & nahyiga oo keliya; axbaarta haddii la nasakho waxay keeni lahayd been, taasina waa mustaxiil.", "tag": "قواعد وضوابط"}, {"front_ar": "كم عدد الآيات المنسوخة عند السيوطي وعند الدهلوي؟", "back_ar": "عند السيوطي في «الإتقان» (عن ابن العربي): ٢٠ آية؛ وعند الدهلوي في «الفوز الكبير»: ٥ آيات فقط.", "back_so": "Al-Suyuuti: 20 aayadood; Al-Dahlawi: 5 aayadood oo keliya.", "tag": "أقوال العلماء"}, {"front_ar": "كيف ردّ العلامة حميد الدين الفراهي على شبهة القسم بالمخلوقات؟", "back_ar": "بأن أقسام القرآن بالمخلوقات آيات دالة للاستدلال والاستشهاد، وهي نوع مباين للأقسام التعظيمية.", "back_so": "Dhaarta makhluuqaadku waa calaamado is-tidlaal ah, wayna ka duwan tahay (مباين) dhaaraha weyneynta.", "tag": "أقوال العلماء"}];
+    const QUIZZES = [{"question_ar": "المكي ما نزل بعد الهجرة والمدني ما نزل قبلها:", "options": ["عبارة صحيحة", "عبارة خاطئة"], "correct_index": 1, "question_type": "صح/خطأ", "explanation_ar": "عبارة خاطئة؛ الصواب أن المكي ما نزل قبل الهجرة والمدني ما نزل بعدها.", "explanation_so": "Waa khalad: Makki waa Hijrada ka hor, Madanina waa Hijrada ka dib.", "source": "telegram"}, {"question_ar": "يُرجع في معرفة المكي والمدني إلى:", "options": ["الآثار الواردة عن الصحابة", "الآثار الواردة عن التابعين", "كلاهما صحيح"], "correct_index": 2, "question_type": "تصنيف", "explanation_ar": "يُرجع إلى الآثار عن الصحابة والتابعين معًا.", "explanation_so": "Labadaba waa loo noqdaa: Saxaabada iyo Taabiciinta.", "source": "telegram"}, {"question_ar": "من القائل: \"لا يمكن معرفة تفسير الآية دون الوقوف على قصّتها وبيان نزولها\"؟", "options": ["الإمام الواحدي", "الإمام الطبري", "الإمام ابن كثير"], "correct_index": 0, "question_type": "من القائل", "explanation_ar": "الإمام الواحدي رحمه الله.", "explanation_so": "Waxaa yiri Imaam Al-Waaxidi.", "source": "telegram"}, {"question_ar": "قسّم الله ..... إلى محكم ومتشابه.", "options": ["آيات القرآن", "سور القرآن"], "correct_index": 0, "question_type": "املأ الفراغ", "explanation_ar": "التقسيم خاص بآيات القرآن الكريم: ﴿مِنْهُ آيَاتٌ مُحْكَمَاتٌ... وَأُخَرُ مُتَشَابِهَاتٌ﴾.", "explanation_so": "Qaybintani waa aayadaha Qur'aanka, ma aha suuradaha.", "source": "telegram"}, {"question_ar": "المحكمات هي أم الكتاب وهي التي يردّ إليها المتشابه:", "options": ["عبارة صحيحة", "عبارة خاطئة"], "correct_index": 0, "question_type": "صح/خطأ", "explanation_ar": "عبارة صحيحة (كما بيّن ابن الحصّار).", "explanation_so": "Sax: Muxkamaadku waa asalka Kitaabka ee Mutashaabihka loo celiyo.", "source": "telegram"}, {"question_ar": "وقد يستعمل ..... في معنى الإتقان، وعدم تطرق النقص والاختلاف فيه.", "options": ["المحكم", "المتشابه"], "correct_index": 0, "question_type": "املأ الفراغ", "explanation_ar": "المحكم قد يُستعمل بهذا المعنى العام (فالقرآن كله محكم بهذا الاعتبار).", "explanation_so": "Ereyga 'Al-Muxkam' ayaa loo adeegsadaa macnaha itqaanka.", "source": "telegram"}, {"question_ar": "أجمع الأئمة على أنه لا يجوز لأحد أن يفسّر القرآن إلا بعد أن يعرف:", "options": ["الناسخ والمنسوخ", "المكي والمدني", "سبب نزول الآيات"], "correct_index": 0, "question_type": "إجماع", "explanation_ar": "الناسخ والمنسوخ من شروط المفسّر المجمع عليها (ص ٣١).", "explanation_so": "Naasikha iyo Mansuukha waa shuruud ay culimadu isku raaceen.", "source": "telegram"}, {"question_ar": "أجمع المسلمون على جواز النسخ وأنه واقع في القرآن:", "options": ["عبارة صحيحة", "عبارة خاطئة"], "correct_index": 0, "question_type": "صح/خطأ", "explanation_ar": "عبارة صحيحة؛ خلافًا لليهود وأبي مسلم الأصفهاني.", "explanation_so": "Sax: Muslimiintu way isku raaceen in Naskh bannaan yahay oo Qur'aanka ka dhacay.", "source": "telegram"}, {"question_ar": "لا يدخل النسخ فيها:", "options": ["الأخبار", "الوعد والوعيد", "كلاهما صحيح", "كلاهما خطأ"], "correct_index": 2, "question_type": "تصنيف", "explanation_ar": "لا يدخل النسخ في الأخبار ولا في الوعد والوعيد، وإنما يقع في الأوامر والنواهي.", "explanation_so": "Labaduba Naskh ma galaan: Wararka iyo Ballanqaadka/Digniinta.", "source": "telegram"}, {"question_ar": "الذي رجّحه السّيوطي في الإتقان أن عدد الآيات المنسوخة:", "options": ["خمسمائة", "عشرون", "ثلاثون", "لم تذكر الإجابة الصحيحة"], "correct_index": 1, "question_type": "أعداد", "explanation_ar": "رجّح السيوطي في الإتقان نقلاً عن ابن العربي أنها عشرون آية.", "explanation_so": "Suyuudi wuxuu ku xoojiyay Al-Itqaan inay yihiin 20 aayadood.", "source": "telegram"}, {"question_ar": "من القائل: \"إن أقسام القرآن بالمخلوقات ليست إلا آيات دالة، وإنها نوع من القسم مباين للأقسام التعظيمية\"؟", "options": ["أبو القاسم القشيري", "ابن قيم الجوزية", "حميد الدين الفراهي", "السيوطي"], "correct_index": 2, "question_type": "من القائل", "explanation_ar": "القائل هو العلامة حميد الدين الفراهي في كتابه «الإمعان في أقسام القرآن» (ص ٣٤).", "explanation_so": "Waxaa yiri Callaamah Xamiiduddiin Al-Faraahi kitaabkiisa «الإمعان في أقسام القرآن».", "source": "ai_exam_prep"}, {"question_ar": "من القائل: \"قد عُرف من عادة الصحابة والتابعين أن أحدهم إذا قال: نزلت هذه الآية في كذا فإنه يريد بذلك أنها تتضمّن هذا الحكم\"؟", "options": ["الواحدي", "الزركشي", "ابن الحصّار", "مكي بن أبي طالب"], "correct_index": 1, "question_type": "من القائل", "explanation_ar": "الإمام الزركشي في «البرهان في علوم القرآن» (ص ٢٨).", "explanation_so": "Waxaa yiri Imaam Al-Zarkashi kitaabkiisa «البرهان».", "source": "ai_exam_prep"}, {"question_ar": "ما المراد بالقاعدة التفسيرية «العبرة بعموم اللفظ لا بخصوص السبب»؟", "options": ["أن الحكم خاص بالشخص الذي نزلت فيه الآية فقط", "أن العبرة باللفظ العام وتعميم الحكم ولا يقتصر على سبب النزول", "أن سبب النزول ينسخ اللفظ العام"], "correct_index": 1, "question_type": "قاعدة", "explanation_ar": "اللفظ العام يشمل كل من ينطبق عليه الحكم كآية الظهار واللعان وحدّ القذف.", "explanation_so": "Qaaciddadani waxay faraysaa in lafza guud ee aayadda lagu dhaqmo ee aan lagu koobin shakhsiga ay u soo degtay.", "source": "ai_exam_prep"}, {"question_ar": "الإمام الذي أنكر النسخ إلا في خمس آيات في كتابه «الفوز الكبير» هو:", "options": ["السيوطي", "ابن العربي", "الدهلوي", "الشافعي"], "correct_index": 2, "question_type": "أعلام", "explanation_ar": "الإمام أحمد بن عبد الرحيم الدهلوي في «الفوز الكبير» (ص ٣٢).", "explanation_so": "Waa Imaam Axmed bin Cabdiraxiim Al-Dahlawi.", "source": "ai_exam_prep"}, {"question_ar": "قولهم في قوله تعالى ﴿قُلْ إِي وَرَبِّي﴾: «إي» حرف جواب بمعنى «لا»:", "options": ["عبارة صحيحة", "عبارة خاطئة"], "correct_index": 1, "question_type": "صح/خطأ", "explanation_ar": "عبارة خاطئة؛ «إي» حرف جواب بمعنى «نعم» ويقترن بالقسم.", "explanation_so": "Khalad: «إي» macnaheedu waa «نعم» (haah/nacam).", "source": "ai_exam_prep"}];
+    const TOTAL_SECTIONS = 5;
+
+    const KEY_QUIZ = "zaad_quiz_" + LESSON_ID;
+    const KEY_FC = "zaad_fc_" + LESSON_ID;
+    const KEY_SEC = "zaad_sec_" + LESSON_ID;
+    const KEY_BM = "zaad_bm_" + LESSON_ID;
+
+    function loadJSON(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch { return fallback; }
+    }
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._tid);
+      showToast._tid = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    /* ===== Theme & Arabic Scale ===== */
+    const ICON_SUN = "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg>";
+    const ICON_MOON = "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>";
+    const ICON_FS = "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"15 3 21 3 21 9\"/><polyline points=\"9 21 3 21 3 15\"/><line x1=\"21\" y1=\"3\" x2=\"14\" y2=\"10\"/><line x1=\"3\" y1=\"21\" x2=\"10\" y2=\"14\"/></svg>";
+    const ICON_EXIT_FS = "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"4 14 10 14 10 20\"/><polyline points=\"20 10 14 10 14 4\"/><line x1=\"14\" y1=\"10\" x2=\"21\" y2=\"3\"/><line x1=\"3\" y1=\"21\" x2=\"10\" y2=\"14\"/></svg>";
+    function syncThemeBtn() {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      const btn = document.getElementById("themeBtn");
+      btn.innerHTML = (isDark ? ICON_SUN : ICON_MOON) + "<span>" + (isDark ? "Light Mode" : "Dark Mode") + "</span>";
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    }
+    syncThemeBtn();
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("zaad_theme", next); } catch {}
+      syncThemeBtn();
+    });
+
+    function stepArabicScale(delta) {
+      const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ar-scale") || "1");
+      const next = Math.min(1.35, Math.max(0.85, Math.round((cur + delta) * 100) / 100));
+      document.documentElement.style.setProperty("--ar-scale", String(next));
+      try { localStorage.setItem("zaad_ar_scale", String(next)); } catch {}
+      if (document.getElementById("tab-mindmap").classList.contains("active")) {
+        requestAnimationFrame(() => { layoutMindMap(); });
+      }
+    }
+
+    /* ===== Tab Navigation (Desktop + Mobile Dock + Keyboard 1-6) ===== */
+    function switchTab(tabName) {
+      document.querySelectorAll("[data-tab]").forEach(b => {
+        const active = b.dataset.tab === tabName;
+        b.classList.toggle("active", active);
+        if (b.getAttribute("role") === "tab") b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      const panel = document.getElementById("tab-" + tabName);
+      if (panel) panel.classList.add("active");
+      if (tabName === "mindmap") {
+        requestAnimationFrame(() => { layoutMindMap(); mmFit(); });
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    /* ===== Hero Mastery Telemetry ===== */
+    let quizAnswers = loadJSON(KEY_QUIZ, {});
+    let fcRatings = loadJSON(KEY_FC, {});
+    let secDone = loadJSON(KEY_SEC, {});
+    let segBookmarks = loadJSON(KEY_BM, {});
+
+    function updateMasteryUI() {
+      let qCorrect = 0;
+      QUIZZES.forEach((q, i) => { if (quizAnswers[i] === q.correct_index) qCorrect += 1; });
+      let fcMastered = 0;
+      FLASHCARDS.forEach((_, i) => { if (fcRatings[i] === "mastered") fcMastered += 1; });
+      let secCount = Object.values(secDone).filter(Boolean).length;
+
+      document.getElementById("statQuiz").textContent = `${qCorrect}/${QUIZZES.length}`;
+      document.getElementById("statFc").textContent = `${fcMastered}/${FLASHCARDS.length}`;
+      document.getElementById("statSec").textContent = `${secCount}/${TOTAL_SECTIONS}`;
+
+      const totalUnits = Math.max(1, QUIZZES.length + FLASHCARDS.length + TOTAL_SECTIONS);
+      const pct = Math.round(((qCorrect + fcMastered + secCount) / totalUnits) * 100);
+      document.getElementById("heroProgFill").style.width = pct + "%";
+    }
+
+    /* ===== Summary Mastery & Split Mode ===== */
+    function syncSectionsUI() {
+      document.querySelectorAll(".sec-done-btn").forEach(btn => {
+        const idx = btn.dataset.sec;
+        const done = !!secDone[idx];
+        btn.classList.toggle("done", done);
+        btn.setAttribute("aria-pressed", done ? "true" : "false");
+        const card = btn.closest(".study-sec");
+        if (card) card.classList.toggle("sec-mastered", done);
+      });
+      updateMasteryUI();
+    }
+    function toggleSecDone(idx) {
+      secDone[idx] = !secDone[idx];
+      saveJSON(KEY_SEC, secDone);
+      syncSectionsUI();
+    }
+    syncSectionsUI();
+
+    let splitMode = false;
+    function toggleSplitSummary() {
+      splitMode = !splitMode;
+      if (splitMode) switchTab("somali");
+      document.getElementById("soSingleWrap").classList.toggle("hide", splitMode);
+      document.getElementById("soSplitWrap").classList.toggle("show", splitMode);
+      document.getElementById("btnSplitSo").classList.toggle("active", splitMode);
+    }
+    function copyTakeaways() {
+      const el = document.getElementById("takeawaysCard");
+      if (!el) return;
+      const lines = Array.from(el.querySelectorAll("li")).map(li => "• " + li.textContent.trim()).join("\n");
+      navigator.clipboard?.writeText(lines).then(() => showToast("Exam takeaways copied")).catch(() => showToast("Copy failed"));
+    }
+    function copyTextById(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      navigator.clipboard?.writeText(el.textContent.trim()).then(() => showToast("Copied to clipboard")).catch(() => showToast("Copy failed"));
+    }
+
+    /* ===== Graphic Branching Mind Map (Mind-Elixir Pro) ===== */
+    const BRANCH_COLORS = ["#38D399", "#60A5FA", "#EAB34D", "#B197FC", "#FB7185", "#38BDF8", "#FB923C"];
+    let mmLayoutMode = "both";
+    let mmFocusedBranchId = null;
+    let mmSelectedId = null;
+    let mmKindFilter = null;
+    let mmSearchQuery = "";
+    let mmScale = 1, mmTx = 0, mmTy = 0;
+
+    function assignNodeIds(node, prefix = "n") {
+      node._id = prefix;
+      if (node._collapsed === undefined) node._collapsed = false;
+      (node.children || []).forEach((c, idx) => assignNodeIds(c, prefix + "_" + idx));
+    }
+    assignNodeIds(MIND_MAP);
+
+    function setMindmapMode(mode) {
+      const gw = document.getElementById("mmGraphicWrap");
+      const ow = document.getElementById("mmOutlineWrap");
+      const gc = document.getElementById("mmGraphicControls");
+      document.getElementById("btnGraphicView").classList.toggle("active", mode === "graphic");
+      document.getElementById("btnOutlineView").classList.toggle("active", mode === "outline");
+      if (mode === "outline") {
+        gw.classList.add("hide"); ow.classList.add("show"); gc.style.display = "none";
+      } else {
+        gw.classList.remove("hide"); ow.classList.remove("show"); gc.style.display = "flex";
+        requestAnimationFrame(() => { layoutMindMap(); mmFit(); });
+      }
+    }
+
+    function mmToggleLayout() {
+      mmLayoutMode = mmLayoutMode === "both" ? "rtl" : "both";
+      document.getElementById("btnLayout").textContent = mmLayoutMode === "both" ? "Both Sides ↔" : "RTL Tree ←";
+      layoutMindMap();
+      mmFit();
+    }
+
+    function mmExpandAll(expand) {
+      function walk(n, d) {
+        if (d >= 1) n._collapsed = !expand && d >= 2 && (n.children || []).length > 0;
+        if (expand) n._collapsed = false;
+        (n.children || []).forEach(c => walk(c, d + 1));
+      }
+      walk(MIND_MAP, 0);
+      document.querySelectorAll("#mmOutlineWrap details.mm-branch").forEach(det => { det.open = expand; });
+      layoutMindMap();
+      mmFit();
+    }
+
+    function mmFocusBranch(node) {
+      if (!node || (MIND_MAP.children || []).length <= 1) return;
+      mmFocusedBranchId = node._id;
+      document.getElementById("btnUnfocus").style.display = "inline-flex";
+      const pill = document.getElementById("mmFocusPill");
+      document.getElementById("mmFocusLabel").textContent = node.label_so || node.label_ar || "Focused Branch";
+      pill.classList.add("show");
+      layoutMindMap();
+      mmFit();
+    }
+
+    function mmClearFocus() {
+      mmFocusedBranchId = null;
+      document.getElementById("btnUnfocus").style.display = "none";
+      document.getElementById("mmFocusPill").classList.remove("show");
+      layoutMindMap();
+      mmFit();
+    }
+
+    let mmInFs = false;
+    let mmLastFsExitAt = 0;
+
+    function syncFullscreenUI() {
+      const wrap = document.getElementById("mmGraphicWrap");
+      const isFs = Boolean(document.fullscreenElement === wrap || wrap.classList.contains("mm-fullscreen"));
+      if (mmInFs && !isFs) mmLastFsExitAt = Date.now();
+      mmInFs = isFs;
+      const btn = document.getElementById("btnFullscreen");
+      const hudBtn = document.getElementById("mmHudFsBtn");
+      if (btn) {
+        btn.innerHTML = (isFs ? ICON_EXIT_FS : ICON_FS) + `<span>${isFs ? "Exit Fullscreen" : "Fullscreen"}</span>`;
+        btn.setAttribute("aria-pressed", isFs ? "true" : "false");
+        btn.classList.toggle("active", isFs);
+      }
+      if (hudBtn) {
+        hudBtn.innerHTML = isFs ? ICON_EXIT_FS : ICON_FS;
+        hudBtn.setAttribute("aria-label", isFs ? "Exit fullscreen mind map" : "Enter fullscreen mind map");
+      }
+      requestAnimationFrame(() => { mmFit(); });
+    }
+
+    function mmToggleFullscreen() {
+      const wrap = document.getElementById("mmGraphicWrap");
+      if (document.fullscreenElement === wrap) {
+        mmLastFsExitAt = Date.now();
+        document.exitFullscreen().catch(() => {});
+        wrap.classList.remove("mm-fullscreen");
+        syncFullscreenUI();
+        return;
+      }
+      if (wrap.classList.contains("mm-fullscreen")) {
+        mmLastFsExitAt = Date.now();
+        wrap.classList.remove("mm-fullscreen");
+        syncFullscreenUI();
+        return;
+      }
+      if (wrap.requestFullscreen) {
+        wrap.requestFullscreen().then(syncFullscreenUI).catch(() => {
+          wrap.classList.add("mm-fullscreen");
+          syncFullscreenUI();
+        });
+      } else {
+        wrap.classList.add("mm-fullscreen");
+        syncFullscreenUI();
+      }
+    }
+    document.addEventListener("fullscreenchange", syncFullscreenUI);
+
+    function toggleKindFilter(kind, btn) {
+      mmKindFilter = mmKindFilter === kind ? null : kind;
+      document.querySelectorAll(".mm-legend-btn").forEach(b => b.classList.remove("active"));
+      if (mmKindFilter && btn) btn.classList.add("active");
+      applyMindFilters();
+    }
+
+    function filterMindMap(val) {
+      mmSearchQuery = (val || "").trim().toLowerCase();
+      if (mmSearchQuery) {
+        // Expand collapsed nodes so matches are visible
+        function expandAll(n) { n._collapsed = false; (n.children || []).forEach(expandAll); }
+        expandAll(MIND_MAP);
+        layoutMindMap();
+      }
+      applyMindFilters();
+      // Filter outline cards too
+      document.querySelectorAll("#mmOutlineWrap .mm-branch").forEach(br => {
+        const match = !mmSearchQuery || br.textContent.toLowerCase().includes(mmSearchQuery);
+        br.style.display = match ? "" : "none";
+      });
+    }
+
+    function applyMindFilters() {
+      const nodes = document.querySelectorAll(".mm-node");
+      const active = Boolean(mmSearchQuery || mmKindFilter);
+      let matchCount = 0;
+      let firstMatch = null;
+      nodes.forEach(el => {
+        el.classList.remove("dimmed", "matched");
+        if (!active) return;
+        const textOk = !mmSearchQuery || el.dataset.search.includes(mmSearchQuery);
+        const kindOk = !mmKindFilter || el.dataset.kind === mmKindFilter;
+        if (textOk && kindOk) {
+          el.classList.add("matched");
+          matchCount += 1;
+          if (!firstMatch) firstMatch = el;
+        } else if (el.dataset.id !== "n") {
+          el.classList.add("dimmed");
+        }
+      });
+      const badge = document.getElementById("mmSearchCount");
+      if (active) {
+        badge.style.display = "inline-flex";
+        badge.textContent = `${matchCount} match${matchCount === 1 ? "" : "es"}`;
+        if (firstMatch && mmSearchQuery) centerOnNodeEl(firstMatch);
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    function centerOnNodeEl(el) {
+      const vp = document.getElementById("mmViewport");
+      const x = parseFloat(el.style.left || "0") + el.offsetWidth / 2;
+      const y = parseFloat(el.style.top || "0") + el.offsetHeight / 2;
+      mmTx = vp.clientWidth / 2 - x * mmScale;
+      mmTy = vp.clientHeight / 2 - y * mmScale;
+      applyTransform();
+    }
+
+    function applyTransform() {
+      document.getElementById("mmWorld").style.transform = `translate(${mmTx}px, ${mmTy}px) scale(${mmScale})`;
+      const pctEl = document.getElementById("mmZoomPct");
+      if (pctEl) pctEl.textContent = Math.round(mmScale * 100) + "%";
+    }
+
+    function mmResetZoom() {
+      const vp = document.getElementById("mmViewport");
+      const world = document.getElementById("mmWorld");
+      const w = parseFloat(world.dataset.w || "900");
+      const h = parseFloat(world.dataset.h || "560");
+      mmScale = 1;
+      mmTx = (vp.clientWidth - w) / 2;
+      mmTy = (vp.clientHeight - h) / 2;
+      applyTransform();
+    }
+
+    function mmZoom(factor, cxOverride, cyOverride) {
+      const vp = document.getElementById("mmViewport");
+      const cx = cxOverride ?? vp.clientWidth / 2;
+      const cy = cyOverride ?? vp.clientHeight / 2;
+      const next = Math.min(2.6, Math.max(0.25, mmScale * factor));
+      const ratio = next / mmScale;
+      mmTx = cx - (cx - mmTx) * ratio;
+      mmTy = cy - (cy - mmTy) * ratio;
+      mmScale = next;
+      applyTransform();
+    }
+
+    function mmFit() {
+      const vp = document.getElementById("mmViewport");
+      const world = document.getElementById("mmWorld");
+      const w = parseFloat(world.dataset.w || "900");
+      const h = parseFloat(world.dataset.h || "560");
+      if (!vp.clientWidth || !w || !h) return;
+      const pad = 28;
+      mmScale = Math.min(1.04, Math.min((vp.clientWidth - pad) / w, (vp.clientHeight - pad) / h));
+      mmTx = (vp.clientWidth - w * mmScale) / 2;
+      mmTy = (vp.clientHeight - h * mmScale) / 2;
+      applyTransform();
+    }
+
+    function selectMindNode(node, path, depth) {
+      mmSelectedId = node._id;
+      document.querySelectorAll(".mm-node.selected").forEach(el => el.classList.remove("selected"));
+      const el = document.querySelector(`.mm-node[data-id="${node._id}"]`);
+      if (el) el.classList.add("selected");
+      document.getElementById("mmInspPath").textContent = path.join(" › ");
+      document.getElementById("mmInspAr").textContent = node.label_ar || "";
+      document.getElementById("mmInspSo").textContent = node.label_so || "";
+      document.getElementById("mmInspSummary").textContent = node.summary_so || "";
+      const act = document.getElementById("mmInspActions");
+      act.innerHTML = "";
+      if (depth === 1 && (MIND_MAP.children || []).length > 1) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ctrl-btn sm";
+        if (mmFocusedBranchId === node._id) {
+          b.textContent = "Exit Focus";
+          b.onclick = mmClearFocus;
+        } else {
+          b.textContent = "Focus Branch";
+          b.onclick = () => mmFocusBranch(node);
+        }
+        act.appendChild(b);
+      }
+    }
+
+    function layoutMindMap() {
+      const world = document.getElementById("mmWorld");
+      const svg = document.getElementById("mmWires");
+      world.querySelectorAll(".mm-node").forEach(n => n.remove());
+      svg.innerHTML = "";
+
+      const rootChildren = (MIND_MAP.children || []).filter(
+        c => !mmFocusedBranchId || c._id === mmFocusedBranchId
+      );
+
+      const nodeMap = new Map();
+      function createDom(node, depth, color, path) {
+        const kids = node.children || [];
+        const div = document.createElement("div");
+        div.className = "mm-node" + (depth === 0 ? " root-node" : depth === 1 ? " lvl1" : "");
+        div.dataset.id = node._id;
+        div.dataset.kind = node.kind || "division";
+        div.dataset.search = `${node.label_ar || ""} ${node.label_so || ""} ${node.summary_so || ""}`.toLowerCase();
+        div.tabIndex = 0;
+        div.setAttribute("role", "button");
+        div.setAttribute("aria-label", `${node.badge ? node.badge + ": " : ""}${node.label_ar || ""} — ${node.label_so || ""}`);
+        if (kids.length > 0 && depth >= 1) {
+          div.setAttribute("aria-expanded", node._collapsed ? "false" : "true");
+        }
+        if (depth >= 1) div.style.borderColor = color;
+        if (mmSelectedId === node._id) div.classList.add("selected");
+
+        const head = document.createElement("div");
+        head.className = "mm-node-head";
+        if (node.badge) {
+          const tag = document.createElement("span");
+          tag.className = "mm-tag kind-" + (node.kind || "division");
+          tag.textContent = node.badge;
+          head.appendChild(tag);
+        }
+        const rightCtrls = document.createElement("div");
+        rightCtrls.style.display = "flex";
+        rightCtrls.style.gap = "4px";
+        if (depth === 1 && !mmFocusedBranchId && (MIND_MAP.children || []).length > 1) {
+          const fbtn = document.createElement("button");
+          fbtn.type = "button";
+          fbtn.className = "mm-focus-btn";
+          fbtn.title = "Focus on this branch (or double-click node)";
+          fbtn.textContent = "Focus";
+          fbtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            mmFocusBranch(node);
+          });
+          rightCtrls.appendChild(fbtn);
+        }
+        if (depth >= 1 && kids.length > 0) {
+          const tbtn = document.createElement("button");
+          tbtn.type = "button";
+          tbtn.className = "mm-toggle";
+          tbtn.setAttribute("aria-label", node._collapsed ? "Expand branch" : "Collapse branch");
+          tbtn.textContent = node._collapsed ? `+${kids.length}` : "−";
+          tbtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            node._collapsed = !node._collapsed;
+            layoutMindMap();
+          });
+          rightCtrls.appendChild(tbtn);
+        }
+        if (rightCtrls.childNodes.length) head.appendChild(rightCtrls);
+        if (head.childNodes.length) div.appendChild(head);
+
+        const arDiv = document.createElement("div");
+        arDiv.className = "mm-node-ar";
+        arDiv.dir = "rtl";
+        arDiv.textContent = node.label_ar || "";
+        div.appendChild(arDiv);
+
+        if (node.label_so) {
+          const soDiv = document.createElement("div");
+          soDiv.className = "mm-node-so";
+          soDiv.dir = "ltr";
+          soDiv.textContent = node.label_so;
+          div.appendChild(soDiv);
+        }
+
+        div.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectMindNode(node, path, depth);
+        });
+        div.addEventListener("dblclick", (e) => {
+          e.stopPropagation();
+          if (depth === 1 && (MIND_MAP.children || []).length > 1) {
+            if (mmFocusedBranchId === node._id) mmClearFocus();
+            else mmFocusBranch(node);
+          } else if (depth >= 2 && kids.length > 0) {
+            node._collapsed = !node._collapsed;
+            layoutMindMap();
+          } else if (depth === 0) {
+            mmFit();
+          }
+        });
+        div.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            selectMindNode(node, path, depth);
+          } else if (e.code === "Space" && depth >= 1 && kids.length > 0) {
+            e.preventDefault();
+            node._collapsed = !node._collapsed;
+            layoutMindMap();
+          } else if ((e.key === "f" || e.key === "F") && depth === 1) {
+            e.preventDefault();
+            if (mmFocusedBranchId === node._id) mmClearFocus();
+            else mmFocusBranch(node);
+          }
+        });
+
+        world.appendChild(div);
+        nodeMap.set(node._id, { node, div, w: div.offsetWidth, h: div.offsetHeight, color, depth });
+        if (!node._collapsed) {
+          const nextKids = depth === 0 ? rootChildren : kids;
+          nextKids.forEach((c, idx) => {
+            const bColor = depth === 0 ? BRANCH_COLORS[idx % BRANCH_COLORS.length] : color;
+            createDom(c, depth + 1, bColor, path.concat([c.label_ar || c.label_so || ""]));
+          });
+        }
+      }
+      createDom(MIND_MAP, 0, "#38D399", [MIND_MAP.label_ar || "Root"]);
+
+      const GAP_Y = 15, GAP_X = 54;
+      function subtreeHeight(node, isRootChild = false) {
+        const info = nodeMap.get(node._id);
+        if (!info) return 0;
+        const kids = isRootChild ? rootChildren : (node._collapsed ? [] : (node.children || []));
+        if (!kids.length) { info.subH = info.h; return info.h; }
+        let total = 0;
+        kids.forEach((c, i) => {
+          total += subtreeHeight(c, false) + (i > 0 ? GAP_Y : 0);
+        });
+        info.subH = Math.max(info.h, total);
+        return info.subH;
+      }
+
+      const rightBranches = [];
+      const leftBranches = [];
+      if (mmLayoutMode === "rtl" || rootChildren.length === 1) {
+        rootChildren.forEach(c => leftBranches.push(c));
+      } else {
+        const mid = Math.ceil(rootChildren.length / 2);
+        rootChildren.forEach((c, i) => (i < mid ? rightBranches : leftBranches).push(c));
+      }
+
+      const rightH = rightBranches.reduce((acc, c, i) => acc + subtreeHeight(c, false) + (i > 0 ? GAP_Y * 1.4 : 0), 0);
+      const leftH = leftBranches.reduce((acc, c, i) => acc + subtreeHeight(c, false) + (i > 0 ? GAP_Y * 1.4 : 0), 0);
+      const rootInfo = nodeMap.get(MIND_MAP._id);
+
+      const edges = [];
+      function placeSubtree(node, xEdge, cy, dir) {
+        const info = nodeMap.get(node._id);
+        info.x = dir > 0 ? xEdge : xEdge - info.w;
+        info.y = cy - info.h / 2;
+        const kids = node._collapsed ? [] : (node.children || []);
+        if (!kids.length) return;
+        const totalH = kids.reduce((acc, c, i) => acc + nodeMap.get(c._id).subH + (i > 0 ? GAP_Y : 0), 0);
+        let cursorY = cy - totalH / 2;
+        const childEdgeX = dir > 0 ? (info.x + info.w + GAP_X) : (info.x - GAP_X);
+        kids.forEach(c => {
+          const cInfo = nodeMap.get(c._id);
+          const cCy = cursorY + cInfo.subH / 2;
+          placeSubtree(c, childEdgeX, cCy, dir);
+          edges.push({
+            x1: dir > 0 ? info.x + info.w : info.x,
+            y1: cy,
+            x2: dir > 0 ? cInfo.x : cInfo.x + cInfo.w,
+            y2: cCy,
+            color: cInfo.color,
+            width: info.depth === 0 ? 3 : 2,
+          });
+          cursorY += cInfo.subH + GAP_Y;
+        });
+      }
+
+      rootInfo.x = 0;
+      rootInfo.y = -rootInfo.h / 2;
+
+      let rCursor = -rightH / 2;
+      rightBranches.forEach(b => {
+        const bInfo = nodeMap.get(b._id);
+        const bCy = rCursor + bInfo.subH / 2;
+        placeSubtree(b, rootInfo.x + rootInfo.w + GAP_X * 1.25, bCy, 1);
+        edges.push({ x1: rootInfo.x + rootInfo.w, y1: 0, x2: bInfo.x, y2: bCy, color: bInfo.color, width: 3.2 });
+        rCursor += bInfo.subH + GAP_Y * 1.4;
+      });
+
+      let lCursor = -leftH / 2;
+      leftBranches.forEach(b => {
+        const bInfo = nodeMap.get(b._id);
+        const bCy = lCursor + bInfo.subH / 2;
+        placeSubtree(b, rootInfo.x - GAP_X * 1.25, bCy, -1);
+        edges.push({ x1: rootInfo.x, y1: 0, x2: bInfo.x + bInfo.w, y2: bCy, color: bInfo.color, width: 3.2 });
+        lCursor += bInfo.subH + GAP_Y * 1.4;
+      });
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      nodeMap.forEach(info => {
+        minX = Math.min(minX, info.x);
+        minY = Math.min(minY, info.y);
+        maxX = Math.max(maxX, info.x + info.w);
+        maxY = Math.max(maxY, info.y + info.h);
+      });
+      const PAD = 34;
+      const shiftX = PAD - minX;
+      const shiftY = PAD - minY;
+      const totalW = (maxX - minX) + PAD * 2;
+      const totalH = (maxY - minY) + PAD * 2;
+
+      world.style.width = totalW + "px";
+      world.style.height = totalH + "px";
+      world.dataset.w = String(totalW);
+      world.dataset.h = String(totalH);
+      svg.setAttribute("width", String(totalW));
+      svg.setAttribute("height", String(totalH));
+
+      nodeMap.forEach(info => {
+        info.div.style.left = (info.x + shiftX) + "px";
+        info.div.style.top = (info.y + shiftY) + "px";
+      });
+
+      edges.forEach(e => {
+        const x1 = e.x1 + shiftX, y1 = e.y1 + shiftY;
+        const x2 = e.x2 + shiftX, y2 = e.y2 + shiftY;
+        const dx = (x2 - x1) * 0.52;
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", e.color);
+        path.setAttribute("stroke-width", String(e.width));
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("opacity", "0.86");
+        svg.appendChild(path);
+      });
+
+      if (mmSearchQuery || mmKindFilter) applyMindFilters();
+    }
+
+    function mmExportSVG() {
+      const world = document.getElementById("mmWorld");
+      const w = parseFloat(world.dataset.w || "1000");
+      const h = parseFloat(world.dataset.h || "600");
+      const isLight = document.documentElement.dataset.theme === "light";
+      const bg = isLight ? "#F7F4EC" : "#0B121D";
+      const cardFill = isLight ? "#FFFFFF" : "#172436";
+      const inkMain = isLight ? "#16212C" : "#F3EFE6";
+      const inkMuted = isLight ? "#4E5E6E" : "#9FB2C7";
+      const wires = document.getElementById("mmWires").innerHTML;
+      const escXml = s => (s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const nodes = Array.from(world.querySelectorAll(".mm-node")).map(el => {
+        const x = parseFloat(el.style.left), y = parseFloat(el.style.top);
+        const bw = el.offsetWidth, bh = el.offsetHeight;
+        const border = el.style.borderColor || "#38D399";
+        const ar = (el.querySelector(".mm-node-ar") || {}).textContent || "";
+        const so = (el.querySelector(".mm-node-so") || {}).textContent || "";
+        return `<g transform="translate(${x},${y})">` +
+          `<rect width="${bw}" height="${bh}" rx="12" fill="${cardFill}" stroke="${border}" stroke-width="1.6"/>` +
+          `<text x="${bw/2}" y="${so ? bh/2 - 4 : bh/2 + 5}" text-anchor="middle" fill="${inkMain}" font-size="13" font-weight="700" font-family="IBM Plex Sans Arabic,Amiri,Segoe UI,sans-serif">${escXml(ar.slice(0, 56))}</text>` +
+          (so ? `<text x="${bw/2}" y="${bh - 10}" text-anchor="middle" fill="${inkMuted}" font-size="10.5" font-family="Plus Jakarta Sans,Segoe UI,sans-serif">${escXml(so.slice(0, 54))}</text>` : "") +
+          `</g>`;
+      }).join("");
+      const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:${bg}">${wires}${nodes}</svg>`;
+      const blob = new Blob([svgStr], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${LESSON_ID}-mindmap.svg`;
+      a.click();
+      showToast("SVG Mind Map exported");
+    }
+
+    // Pan, Wheel Zoom & 2-Finger Touch Pinch-Zoom
+    (function setupPanZoom() {
+      const vp = document.getElementById("mmViewport");
+      const activePointers = new Map();
+      let dragging = false, sx = 0, sy = 0, stx = 0, sty = 0, lastPinchDist = null;
+
+      vp.addEventListener("pointerdown", e => {
+        if (e.target.closest(".mm-node") || e.target.closest("button")) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        vp.setPointerCapture(e.pointerId);
+        if (activePointers.size === 1) {
+          dragging = true; sx = e.clientX; sy = e.clientY; stx = mmTx; sty = mmTy;
+          vp.classList.add("panning");
+        } else if (activePointers.size === 2) {
+          dragging = false;
+          const pts = Array.from(activePointers.values());
+          lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        }
+      });
+      vp.addEventListener("pointermove", e => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 2 && lastPinchDist) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          const rect = vp.getBoundingClientRect();
+          const cx = ((pts[0].x + pts[1].x) / 2) - rect.left;
+          const cy = ((pts[0].y + pts[1].y) / 2) - rect.top;
+          if (dist > 0) mmZoom(dist / lastPinchDist, cx, cy);
+          lastPinchDist = dist;
+        } else if (dragging && activePointers.size === 1) {
+          mmTx = stx + (e.clientX - sx);
+          mmTy = sty + (e.clientY - sy);
+          applyTransform();
+        }
+      });
+      function endPtr(e) {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) lastPinchDist = null;
+        if (activePointers.size === 0) { dragging = false; vp.classList.remove("panning"); }
+      }
+      vp.addEventListener("pointerup", endPtr);
+      vp.addEventListener("pointercancel", endPtr);
+      vp.addEventListener("wheel", e => {
+        e.preventDefault();
+        const rect = vp.getBoundingClientRect();
+        let dy = e.deltaY;
+        if (e.deltaMode === 1) dy *= 28;
+        else if (e.deltaMode === 2) dy *= 200;
+        const factor = Math.min(1.06, Math.max(0.94, Math.exp(-dy * 0.00042)));
+        mmZoom(factor, e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+      vp.addEventListener("dblclick", e => {
+        if (!e.target.closest(".mm-node") && !e.target.closest("button")) mmFit();
+      });
+    })();
+
+    requestAnimationFrame(() => { layoutMindMap(); mmFit(); });
+    window.addEventListener("resize", () => { if (document.getElementById("tab-mindmap").classList.contains("active")) mmFit(); });
+
+    /* ===== Active-Recall Flashcards & Vocab ===== */
+    let fcOrder = FLASHCARDS.map((_, i) => i);
+    let fcFilter = "all";
+    let fcReverse = false;
+    let fcPos = 0;
+
+    function getFilteredCards() {
+      if (fcFilter === "due") return fcOrder.filter(i => fcRatings[i] !== "mastered");
+      return fcOrder;
+    }
+    function updateFcStats() {
+      const mastered = FLASHCARDS.filter((_, i) => fcRatings[i] === "mastered").length;
+      document.getElementById("fcMasteredBadge").textContent = `Mastered: ${mastered} / ${FLASHCARDS.length}`;
+      const pct = FLASHCARDS.length ? Math.round((mastered / FLASHCARDS.length) * 100) : 0;
+      document.getElementById("fcMasteryBar").style.width = pct + "%";
+      updateMasteryUI();
+    }
+    function renderCard() {
+      const stage = document.getElementById("fcStage");
+      stage.classList.remove("flipped");
+      const list = getFilteredCards();
+      const frontEl = document.getElementById("fcFront");
+      const backArEl = document.getElementById("fcBackAr");
+      const backSoEl = document.getElementById("fcBackSo");
+      const dirPill = document.getElementById("fcDirPill");
+      if (!list.length) {
+        document.getElementById("fcProgress").textContent = "0 / 0";
+        frontEl.dir = "ltr";
+        frontEl.textContent = fcFilter === "due" ? "All flashcards mastered! Switch to All to review again." : "No flashcards yet.";
+        backArEl.textContent = "";
+        backSoEl.textContent = "";
+        updateFcStats();
+        return;
+      }
+      if (fcPos >= list.length) fcPos = 0;
+      const realIdx = list[fcPos];
+      const card = FLASHCARDS[realIdx];
+      document.getElementById("fcProgress").textContent = `${fcPos + 1} / ${list.length}`;
+      if (!fcReverse) {
+        dirPill.textContent = "العربية ← الشرح + Soomaali";
+        frontEl.dir = "rtl";
+        frontEl.className = "fc-front ar-body";
+        frontEl.textContent = card.front_ar || "";
+        backArEl.textContent = card.back_ar || "";
+        backSoEl.textContent = card.back_so || "";
+      } else {
+        dirPill.textContent = "Soomaali → المصطلح العربي";
+        frontEl.dir = "ltr";
+        frontEl.className = "fc-front";
+        frontEl.textContent = card.back_so || card.back_ar || "";
+        backArEl.textContent = card.front_ar || "";
+        backSoEl.textContent = card.back_ar || "";
+      }
+      updateFcStats();
+    }
+    function flipCard() { document.getElementById("fcStage").classList.toggle("flipped"); }
+    function fcMove(delta) {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      fcPos = (fcPos + delta + list.length) % list.length;
+      renderCard();
+    }
+    function setFcFilter(mode, btn) {
+      fcFilter = mode;
+      fcPos = 0;
+      document.querySelectorAll("[data-fcfilter]").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderCard();
+    }
+    function shuffleFlashcards() {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      fcPos = 0;
+      renderCard();
+      showToast("Flashcards shuffled");
+    }
+    function toggleFcDir() {
+      fcReverse = !fcReverse;
+      document.getElementById("btnFcDir").innerHTML = "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/></svg>" + `<span>${fcReverse ? "SO → AR" : "AR → SO"}</span>`;
+      renderCard();
+    }
+    function rateCard(status) {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const realIdx = list[fcPos];
+      fcRatings[realIdx] = status;
+      saveJSON(KEY_FC, fcRatings);
+      showToast(status === "mastered" ? "Marked Mastered" : "Saved for Review");
+      fcMove(1);
+    }
+    renderCard();
+
+    function filterVocab(q) {
+      const term = q.toLowerCase();
+      document.querySelectorAll("#vocabTable tbody tr").forEach(tr => {
+        tr.style.display = tr.textContent.toLowerCase().includes(term) ? "" : "none";
+      });
+    }
+    function toggleVocabBlur(col, btn) {
+      const tbl = document.getElementById("vocabTable");
+      const cls = col === "so" ? "blur-so" : "blur-ar";
+      tbl.classList.toggle(cls);
+      btn.classList.toggle("active", tbl.classList.contains(cls));
+      tbl.querySelectorAll(".unblur").forEach(el => el.classList.remove("unblur"));
+    }
+
+    /* ===== Quizzes: Exam Simulator (Focus 1-by-1 + Filters) ===== */
+    let quizFilter = "all";
+    let quizFocusMode = false;
+    let quizFocusPos = 0;
+
+    function setQuizFilter(mode, btn) {
+      quizFilter = mode;
+      quizFocusPos = 0;
+      document.querySelectorAll("[data-qfilter]").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderQuizzes();
+    }
+    function toggleQuizFocus() {
+      quizFocusMode = !quizFocusMode;
+      quizFocusPos = 0;
+      document.getElementById("btnQuizFocus").classList.toggle("active", quizFocusMode);
+      renderQuizzes();
+    }
+    function resetQuizzes() {
+      quizAnswers = {};
+      saveJSON(KEY_QUIZ, quizAnswers);
+      quizFocusPos = 0;
+      renderQuizzes();
+      showToast("Quiz answers reset");
+    }
+    function updateQuizScoreUI() {
+      let totalCorrect = 0, answered = 0;
+      QUIZZES.forEach((q, qi) => {
+        if (quizAnswers[qi] !== undefined) {
+          answered += 1;
+          if (quizAnswers[qi] === q.correct_index) totalCorrect += 1;
+        }
+      });
+      document.getElementById("quizScore").textContent = String(totalCorrect);
+      const pct = answered ? Math.round((totalCorrect / answered) * 100) : 0;
+      document.getElementById("quizAccBadge").textContent = `${pct}% accuracy (${answered}/${QUIZZES.length})`;
+      updateMasteryUI();
+    }
+
+    function renderQuizzes() {
+      const box = document.getElementById("quizContainer");
+      box.innerHTML = "";
+      updateQuizScoreUI();
+
+      const indexed = QUIZZES.map((q, qi) => ({ q, qi })).filter(({ q, qi }) => {
+        if (quizFilter === "all") return true;
+        if (quizFilter === "missed") return quizAnswers[qi] !== undefined && quizAnswers[qi] !== q.correct_index;
+        if (quizFilter === "unanswered") return quizAnswers[qi] === undefined;
+        return (q.source || "telegram") === quizFilter;
+      });
+
+      if (!indexed.length) {
+        box.innerHTML = '<div class="card"><p dir="ltr">No questions match this filter yet.</p></div>';
+        return;
+      }
+
+      if (quizFocusPos >= indexed.length) quizFocusPos = 0;
+      const toRender = quizFocusMode ? [indexed[quizFocusPos]] : indexed;
+
+      toRender.forEach(({ q, qi }) => {
+        const card = document.createElement("div");
+        card.className = "quiz-card";
+        const metaRow = document.createElement("div");
+        metaRow.className = "quiz-meta";
+        const srcBadge = document.createElement("span");
+        srcBadge.className = "badge " + ((q.source || "telegram") === "telegram" ? "mint" : "gold");
+        srcBadge.textContent = (q.source || "telegram") === "telegram" ? "Official تمارين" : "Exam-Prep";
+        metaRow.appendChild(srcBadge);
+        if (q.question_type) {
+          const tBadge = document.createElement("span");
+          tBadge.className = "badge";
+          tBadge.textContent = q.question_type;
+          metaRow.appendChild(tBadge);
+        }
+        if (quizFocusMode) {
+          const posBadge = document.createElement("span");
+          posBadge.className = "badge";
+          posBadge.textContent = `Question ${quizFocusPos + 1} of ${indexed.length}`;
+          metaRow.appendChild(posBadge);
+        }
+        card.appendChild(metaRow);
+
+        const qEl = document.createElement("div");
+        qEl.className = "quiz-q";
+        qEl.dir = "rtl";
+        qEl.textContent = `${qi + 1}. ${q.question_ar}`;
+        card.appendChild(qEl);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "quiz-opts";
+        const expDiv = document.createElement("div");
+        expDiv.className = "quiz-exp";
+
+        function showState(chosenIdx) {
+          const buttons = optsDiv.querySelectorAll(".opt-btn");
+          buttons.forEach((b, idx) => {
+            b.classList.remove("correct", "wrong");
+            const mark = b.querySelector(".opt-mark");
+            if (mark) mark.textContent = "";
+            if (idx === q.correct_index) {
+              b.classList.add("correct");
+              if (mark) mark.textContent = "✓";
+            } else if (idx === chosenIdx) {
+              b.classList.add("wrong");
+              if (mark) mark.textContent = "✕";
+            }
+          });
+          const arExp = q.explanation_ar ? `<div dir="rtl" class="ar-body">${q.explanation_ar}</div>` : "";
+          const soExp = q.explanation_so ? `<div dir="ltr" style="color:var(--muted);margin-top:6px;">${q.explanation_so}</div>` : "";
+          if (arExp || soExp) {
+            expDiv.innerHTML = arExp + soExp;
+            expDiv.classList.add("show");
+          }
+        }
+
+        (q.options || []).forEach((opt, oi) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.dir = "rtl";
+          const txtSpan = document.createElement("span");
+          txtSpan.textContent = opt;
+          const markSpan = document.createElement("span");
+          markSpan.className = "opt-mark";
+          btn.appendChild(txtSpan);
+          btn.appendChild(markSpan);
+          btn.addEventListener("click", () => {
+            if (quizAnswers[qi] !== undefined && quizFilter !== "missed") return;
+            quizAnswers[qi] = oi;
+            saveJSON(KEY_QUIZ, quizAnswers);
+            showState(oi);
+            updateQuizScoreUI();
+          });
+          optsDiv.appendChild(btn);
+        });
+        card.appendChild(optsDiv);
+        card.appendChild(expDiv);
+        if (quizAnswers[qi] !== undefined && quizFilter !== "missed") {
+          showState(quizAnswers[qi]);
+        }
+        if (quizFocusMode) {
+          const fnav = document.createElement("div");
+          fnav.className = "quiz-focus-nav";
+          const prevB = document.createElement("button");
+          prevB.type = "button"; prevB.className = "ctrl-btn sm"; prevB.textContent = "← Previous";
+          prevB.onclick = () => { quizFocusPos = (quizFocusPos - 1 + indexed.length) % indexed.length; renderQuizzes(); };
+          const nextB = document.createElement("button");
+          nextB.type = "button"; nextB.className = "ctrl-btn sm"; nextB.textContent = "Next →";
+          nextB.onclick = () => { quizFocusPos = (quizFocusPos + 1) % indexed.length; renderQuizzes(); };
+          fnav.appendChild(prevB);
+          fnav.appendChild(nextB);
+          card.appendChild(fnav);
+        }
+        box.appendChild(card);
+      });
+    }
+    renderQuizzes();
+
+    /* ===== Transcript Search, Language Filter & Bookmarks ===== */
+    let segBmOnly = false;
+    function syncTranscriptUI() {
+      document.querySelectorAll(".seg-card").forEach(card => {
+        const idx = card.dataset.seg;
+        const isBm = !!segBookmarks[idx];
+        card.classList.toggle("bookmarked", isBm);
+        const btn = card.querySelector(".seg-bm-btn");
+        if (btn) {
+          btn.classList.toggle("active", isBm);
+          btn.textContent = isBm ? "Bookmarked ✓" : "Bookmark";
+        }
+      });
+      filterTranscript();
+    }
+    function toggleBookmark(idx) {
+      segBookmarks[idx] = !segBookmarks[idx];
+      saveJSON(KEY_BM, segBookmarks);
+      syncTranscriptUI();
+    }
+    function setSegMode(mode, btn) {
+      const list = document.getElementById("transcriptList");
+      list.classList.remove("seg-mode-ar", "seg-mode-so");
+      if (mode === "ar") list.classList.add("seg-mode-ar");
+      if (mode === "so") list.classList.add("seg-mode-so");
+      document.querySelectorAll("[data-segmode]").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+    function toggleSegBookmarkFilter(btn) {
+      segBmOnly = !segBmOnly;
+      btn.classList.toggle("active", segBmOnly);
+      filterTranscript();
+    }
+    function filterTranscript() {
+      const q = (document.getElementById("segSearch").value || "").toLowerCase();
+      document.querySelectorAll(".seg-card").forEach(card => {
+        const textOk = !q || card.textContent.toLowerCase().includes(q);
+        const bmOk = !segBmOnly || !!segBookmarks[card.dataset.seg];
+        card.style.display = (textOk && bmOk) ? "" : "none";
+      });
+    }
+    syncTranscriptUI();
+
+    /* ===== Global Keyboard Shortcuts ===== */
+    document.addEventListener("keydown", e => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") {
+        if (e.key === "Escape") e.target.blur();
+        return;
+      }
+      const tabMap = { "1": "mindmap", "2": "somali", "3": "arabic", "4": "vocab", "5": "quiz", "6": "transcript" };
+      if (tabMap[e.key]) { switchTab(tabMap[e.key]); return; }
+      if (e.key === "/") {
+        e.preventDefault();
+        const activePanel = document.querySelector(".panel.active");
+        const inp = activePanel && activePanel.querySelector("input[type='search']");
+        if (inp) inp.focus();
+      }
+      if (document.getElementById("tab-mindmap").classList.contains("active")) {
+        if (e.key === "Escape") {
+          const wrap = document.getElementById("mmGraphicWrap");
+          if (document.fullscreenElement === wrap || wrap.classList.contains("mm-fullscreen") || mmInFs) {
+            mmToggleFullscreen();
+            return;
+          }
+          if (Date.now() - mmLastFsExitAt < 600) return;
+          if (mmFocusedBranchId) { mmClearFocus(); return; }
+        }
+        if ((e.key === "f" || e.key === "F") && !e.target.closest(".mm-node")) {
+          mmToggleFullscreen(); return;
+        }
+        if (e.key === "+" || e.key === "=") { mmZoom(1.16); return; }
+        if (e.key === "-") { mmZoom(0.86); return; }
+        if (e.key === "0") { mmFit(); return; }
+      }
+      if (document.getElementById("tab-vocab").classList.contains("active")) {
+        if (e.code === "Space") { e.preventDefault(); flipCard(); }
+        if (e.key === "ArrowRight") fcMove(1);
+        if (e.key === "ArrowLeft") fcMove(-1);
+      }
+      if (document.getElementById("tab-quiz").classList.contains("active") && quizFocusMode) {
+        const n = parseInt(e.key, 10);
+        if (n >= 1 && n <= 6) {
+          const opts = document.querySelectorAll("#quizContainer .opt-btn");
+          if (opts[n - 1]) opts[n - 1].click();
+        }
+      }
+    });
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("../sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>

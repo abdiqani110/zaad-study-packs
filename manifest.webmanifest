@@ -1,0 +1,18 @@
+{
+  "name": "Zaad Al-Mufassiriin — Study Packs",
+  "short_name": "Zaad Packs",
+  "description": "Bilingual Arabic & Somali Tafsir Study Packs, Mind Maps, Flashcards & Tamaariin Quizzes.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F4EC",
+  "theme_color": "#0B6E52",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

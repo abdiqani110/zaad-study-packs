@@ -1,0 +1,34 @@
+📚 **L04: مدخل إلى علم التفسير: تعريفه وأهميته وحكمه وفضله وشروطه**
+🎙️ Sheikh Maxamed Sheekh Cumar Dirir
+
+### الملخص العربي
+افتتح الشيخ محمد بن الشيخ عمر درر شرح كتاب «مدخل إلى علم التفسير» للدكتور صالح الثنيان، مبينًا معالم هذا العلم ومصطلحاته الأساسية. تناول الدرس تعريف التفسير لغةً واصطلاحًا، والفروق الدقيقة بينه وبين ألفاظ: التأويل، والاستنباط، والتدبر، والترجمة. ثم فصّل في معاني التأويل الثلاثة وحكمه من حيث القبول والرد. وانتقل لبيان أهمية التفسير ووجه الحاجة إليه من خلال ستة أوجه شرعية وعقلية، وحكم تعلمه كفرض كفاية على الأمة وفرض عين على الأفراد فيما يقيمون به دينهم. واختتم الدرس بإبراز فضل التفسير مستشهدًا بكلام العلامة السعدي، وبسط الشروط العلمية الخمسة التي يحتاجها من تصدى لتفسير كتاب الله عز وجل.
+
+▪️ **معنى التفسير والألفاظ المقاربة له**
+  - التفسير لغةً: مأخوذ من الفَسْر؛ وهو الإيضاح والإبانة والكشف. واصطلاحًا: بيان معاني القرآن الكريم.
+  - للتأويل ثلاثة معانٍ: الأول: مرادف للتفسير، الثاني: ما يؤول إليه الكلام (عين الحقيقة المخبر بها أو الفعل المأمور به)، الثالث: صرف اللفظ عن المعنى الراجح إلى المرجوح لدليل، وينقسم إلى مقبول إن صح الدليل ومردود إن خلا منه.
+▪️ **أهمية التفسير وحكم تعلمه**
+  - أهمية التفسير تتجلى في تعلقه بأشرف كتاب، وبأمر الله لنبيه ببيانه، وبذم الله لمن يتلوه دون فهم وتدبر، ولاستحالة العمل به دون فقه معانيه، ولأثره البالغ في خشوع الصلاة.
+  - حكم تعلم التفسير: فرض كفاية على الأمة بحيث لا يجوز خلوها من عالم به، وواجب عيني على كل مكلف فيما لا تصح عبادته وعقيدته إلا به، كمعرفة سورة الفاتحة.
+▪️ **فضل التفسير وشروطه العلمية**
+  - فضل التفسير: قرر الإمام السعدي أنه «أجلّ العلوم على الإطلاق وأفضلها وأوجبها وأحبها إلى الله»، ولو بذل فيه العبد نفائس عمره لم يكن كثيرًا.
+  - العلوم التي يشترط للمفسر إتقانها خمسة: اللغة العربية بفروعها، أصول العقيدة والفقه، الحديث النبوي والآثار، علوم القرآن، وأصول الفقه.
+
+---
+
+### Fahamka Guud (Af-Soomaali) — Hordhaca Cilmiga Tafsiirka: Qeexitaankiisa, Ahmiyaddiisa, Xukunkiisa, Fadligiisa iyo Shuruudihiisa
+Darsigan furitaanka u ah silsiladda 'Usuulu Tafsiir' wuxuu Sheekh Maxamed Sheekh Cumar Dirir ku bilaabay dulmar kooban oo ku saabsan buugga qaaliga ah ee uu qoray Dr. Saalax Al-Thunayaan, kaas oo ka kooban ku dhawaad 20 baab oo xambaarsan nuxurka cilmiga tafsiirka. Sheekhu wuxuu si qotodheer u kala saaray ereybixinnada salka u ah fankan: Tafsiir, Ta'wiil, Istinbaad, Tadabbur, iyo Tarjumo. Wuxuu caddeeyay in ta'wiilku leeyahay saddex weji oo kala ah: inuu la macne yahay tafsiirka; inuu yahay waxa hadalku ku dambaynayo (dhaqangalinta amarka ama rumowga warka); iyo wejiga saddexaad oo ah ka leexinta ereyga macnihiisa muuqda loona leexiyo mid qarsoon sabab daliil ah darted—kaas oo haddii daliil saxiix ah loo helo noqonaya mid la aqbalo (maqbuul), haddii kale noqonaya mid la diido (marduud).
+
+✅ Tafsiirku waa caddaynta macnaha; halka Ta'wiilku leeyahay saddex macne (tafsiir, natiijada hadalka, iyo ka leexinta macnaha muuqda daliil darted).
+✅ Ta'wiilku haddii uu daliil sax ah leeyahay waa 'Maqbuul' (sida ta'wiilkii Ibnu Cabbaas), haddii kalena waa 'Marduud' (sida leexinta qolyaha baadhilka ah).
+✅ Barashada Tafsiirku waa 'Fardu Kifaayah' ummadda guud ahaan, halka inta cibaadada lagu saxo ay tahay 'Fardu Cayn' qof kasta gaar ahaan (sida Suuratul Faatixah).
+✅ Sheekh Al-Sacdi wuxuu ku tilmaamay tafsiirka inuu yahay: 'Ajal-lul Culuum' (cilmiga ugu sharafta badan guud ahaan) iyo 'Aslul Usuul' (asalka cilmiyada oo dhan).
+✅ Mufassirku kuma fillaan karo aqoonta guud; wuxuu u baahan yahay 5 cilmi oo asaasi ah: Luqad Carabi, Caqiido & Fiqhi, Xadiis & Athar, Culuumul Qur'aan, iyo Usuulul Fiqh.
+
+---
+
+### أسئلة للمراجعة السريعة
+1. التفسير لغة:
+2. من معاني التأويل:
+3. الاستنباط:
+4. مما يدل على أهمية التفسير:
