@@ -25,7 +25,7 @@ Darsigan labaad ee maaddada Culuumta Qur'aanka, wuxuu Sheekh Maxamed Sheekh Cuma
 ✅ Tarjiixda Makki iyo Madani waxay ku xiran tahay waqtiga Hijrada (ka hor = Makki; ka dib = Madani), xataa haddii Makkah lagu soo dego Hijrada ka dib.
 ✅ Qaaciddada «العبرة بعموم اللفظ لا بخصوص السبب» waxay ka hortagtaa in aayadaha guud lagu koobo shakhsiyaadkii ay ku soo degeen.
 ✅ Muxkamaadku waa «أم الكتاب» ee Mutashaabihka loo celiyo; Al-Muxkamna wuxuu leeyahay 3 adeegsi (lidka Mutashaabih, Itqaan, lidka Mansuukh).
-✅ Naskhu wuxuu galaa AWAAMIRTA iyo NAHYIGA oo keliya; Axbaarta iyo Ballanqaadyada ma galo. Tirada: Suyuuti 20, Al-Dahlawi 5.
+✅ Naskhu wuxuu galaa AWAAMIRTA iyo NAHYIGA oo keliya; Axbaarta iyo Ballanqaadyada ma galo. «لا يُنسخ القرآن إلا بقرآن»; xikmaddiisa waxaa ka mid ah «التيسير». Tirada: 500 / As-Suyuuti 20 / Ad-Dahlawi 5.
 ✅ Dhaaraha makhluuqaadka ee Qur'aanka ku jira waa kuwo Is-tidlaal ah oo «مباين للأقسام التعظيمية» (Al-Faraahi).
 
 ---

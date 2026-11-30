@@ -20,7 +20,7 @@
 ---
 
 ### Fahamka Guud (Af-Soomaali) — Hordhaca Cilmiga Tafsiirka (Qaybta 2aad)
-Darsigani (oo dhan 1 saac iyo 14 daqiiqo) wuxuu dhammaystirayaa kitaabka labaad ee barnaamijka «المدخل إلى علم التفسير» ee Dr. Saalix Al-Thunyaan (bogagga 4 ilaa 11). Qaybtii hore (~40-ka daqiiqo ee aad daawatay) waxay xoogga saaraysaa kala saaridda aadaabta iyo wasaa'ilka mufassirka, marxaladaha soo-bixidda cilmiga tafsiirka, afarta saxaabi ee magaalooyinka iyo ardaydooda, iyo shanta ilood ee tafsiirka.
+Darsigani (oo dhan 1 saac iyo 14 daqiiqo) wuxuu dhammaystirayaa kitaabka labaad ee barnaamijka «المدخل إلى علم التفسير» ee Dr. Saalix Al-Thunyaan (bogagga 4 ilaa 11). Qaybta hore ee darsigu waxay xoogga saaraysaa kala saaridda aadaabta iyo wasaa'ilka mufassirka, marxaladaha soo-bixidda cilmiga tafsiirka, afarta saxaabi ee magaalooyinka iyo ardaydooda, iyo shanta ilood ee tafsiirka.
 
 ✅ Cilmiga tafsiirku wuxuu marxaladdii 1aad ahaa mid laabta lagu hayo oo sidii Xadiiska loo weriyo; si madax-bannaan looma qorin ilaa qarnigii 3aad ee Hijriga (Tafsiirka Dabari 310H).
 ✅ Kala baro 4-ta Saxaabi iyo magaalooyinkooda: Makka (Ibnu Cabbaas), Madiina (Ubay bin Kacab), Kuufa (Ibnu Mascuud), Basra (Anas bin Maalik).
