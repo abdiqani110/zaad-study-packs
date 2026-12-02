@@ -22,10 +22,11 @@
 ### Fahamka Guud (Af-Soomaali) — Hordhaca Cilmiga Tafsiirka (Qaybta 2aad)
 Darsigani (oo dhan 1 saac iyo 14 daqiiqo) wuxuu dhammaystirayaa kitaabka labaad ee barnaamijka «المدخل إلى علم التفسير» ee Dr. Saalix Al-Thunyaan (bogagga 4 ilaa 11). Qaybta hore ee darsigu waxay xoogga saaraysaa kala saaridda aadaabta iyo wasaa'ilka mufassirka, marxaladaha soo-bixidda cilmiga tafsiirka, afarta saxaabi ee magaalooyinka iyo ardaydooda, iyo shanta ilood ee tafsiirka.
 
+✅ Ilaha tafsiirka waa 4 (Qur'aan, Sunno, Salaf, Luqad) + kaddib ijtihaad; «أصح الطرق» waa 4 kale (Qur'aan, Sunno, Saxaabo, Taabiciin).
+✅ Khalad kitaabka: «لأبي حيان الرازي» → ابن أبي حاتم الرازي (ت ٣٢٧).
 ✅ Cilmiga tafsiirku wuxuu marxaladdii 1aad ahaa mid laabta lagu hayo oo sidii Xadiiska loo weriyo; si madax-bannaan looma qorin ilaa qarnigii 3aad ee Hijriga (Tafsiirka Dabari 310H).
 ✅ Kala baro 4-ta Saxaabi iyo magaalooyinkooda: Makka (Ibnu Cabbaas), Madiina (Ubay bin Kacab), Kuufa (Ibnu Mascuud), Basra (Anas bin Maalik).
 ✅ Dabin imtixaan: «البحر المحيط» ee Abuu Xayaan waa «التفسير المقارن» (ص ٧، ١٠); khilaafka tafsiirku waa 2 nooc (Tanawwuc & Tadaad), sababuhuna waa 5.
-✅ Xeerarka muhiimka ah: «الجملة الاسمية» = sugnaan («الثبوت»), «الفعلية» = dhacdo cusub («الحدوث»); marka tarjiix la samaynayana tafsiirka Nabiga ﷺ iyo siyaaqa ayaa ugu horreeya.
 
 ---
 

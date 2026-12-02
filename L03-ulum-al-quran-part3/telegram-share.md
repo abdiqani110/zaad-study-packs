@@ -5,7 +5,7 @@
 يتناول الدرس الثالث والأخير من كتاب «علوم القرآن» ثلاثة مباحث ختامية: إعجاز القرآن الكريم ومراتب التحدي وإبطال مذهب الصَّرفة، ثم بديع تناسق الآيات والسور، وتُختتم السلسلة بخاتمة في وجوب الاستغناء بالقرآن الكريم عن العلوم الوضعية والفلسفات المستوردة.
 
 ▪️ **إعجاز القرآن الكريم ومراتب التحدي**
-  - تدرج التحدي في القرآن الكريم: بالقرآن كله، ثم بعشر سور مفتريات، ثم بسورة واحدة، فعجزوا مع كثرة الخطباء والبلغاء وتوافر الدواعي.
+  - تدرّج التحدي ثلاث مراتب: بحديث مثله [الطور: ٣٤]، ثم بعشر سور مفتريات [هود: ١٣]، ثم بسورة واحدة [يونس: ٣٨، البقرة: ٢٣]؛ فلما عجزوا مع كثرة الخطباء والبلغاء وتوافر الدواعي «نادى عليهم بإظهار العجز» بقوله: ﴿قُلْ لَئِنِ اجْتَمَعَتِ الْإِنْسُ وَالْجِنُّ...﴾ [الإسراء: ٨٨].
   - تقرير ابن عطية في مقدمة «المحرر الوجيز» أن التحدي وقع بنظمه، وصحة معانيه، وتوالي فصاحة ألفاظه، لإحاطة الله بالكلام كله وقصور البشر.
 ▪️ **تناسق الآيات والسور**
   - القرآن متّسق اتساقًا كاملاً في آياته وسوره، فكل آية تنسجم مع ما قبلها وما بعدها، وكل سورة ترتبط بما قبلها وما بعدها.
@@ -19,9 +19,10 @@
 ### Fahamka Guud (Af-Soomaali) — Mucjisada Qur'aanka, Isku xirnaanta Aayadaha iyo Suuradaha, iyo Ku filnaanshaha Qur'aanka
 Casharkan saddexaad ee 'Culuumul Qur'aan' (ee lagu soo afjaray kitaabka 1aad) wuxuu Sheekh Maxamed Sheekh Cumar Dirir ku sharxayaa saddex mabxath oo waaweyn:
 
+✅ Loollanku wuxuu ahaa saddex heer (dhan → 10 suuradood → 1 suurad); Al-Israa 88 waa ku dhawaaqidda daalkooda ee kaddib.
 ✅ Mucjisada Qur'aanku waa nidaamkiisa, saxnaanta macnihiisa, iyo fasaaxadda joogtada ah (Ibnu Cadiyah) — ma aha aragtida baadilka ah ee «الصَّرْفة».
-✅ Tanaasuqa (isku xirnaanta) aayadaha iyo suuradaha waa waajib mufassirku fahmo (tusaale: Sheekh Shahbaaz Al-Islaaxii).
-✅ Qur'aanka waa in looga kaaftoomo falsafadaha iyo kutubta kale («يستغني به عن غيره من الكتب»).
+✅ Tanaasuqa aayadaha iyo suuradaha waa cilmi qurux badan oo mufassirku u baahan yahay, laakiin waa in aan lagu kalliifin (من دون تكلف).
+✅ Qur'aanka waa in lagu kaaftoomo («يستغني به عن غيره من الكتب»), lagana dhigin mid la jaanqaada mantiqa Aristotle ama cilmiga isbeddela.
 
 ---
 
