@@ -1,5 +1,5 @@
-const CACHE_NAME = "zaad-packs-v1-287b3903";
-const PRECACHE_URLS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./L01-ulum-al-quran-part1/index.html", "./L02-ulum-al-quran-part2/index.html", "./L03-ulum-al-quran-part3/index.html", "./L04-madkhal-tafsir-part1/index.html", "./L05-madkhal-tafsir-part2/index.html", "./L06-tafsir-fatiha/index.html", "./L07-tafsir-baqara-1-39/index.html"];
+const CACHE_NAME = "zaad-packs-v1-50342706";
+const PRECACHE_URLS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./L01-ulum-al-quran-part1/index.html", "./L02-ulum-al-quran-part2/index.html", "./L03-ulum-al-quran-part3/index.html", "./L04-madkhal-tafsir-part1/index.html", "./L05-madkhal-tafsir-part2/index.html", "./L06-tafsir-fatiha/index.html", "./L07-tafsir-baqara-1-39/index.html", "./L08-tafsir-baqara-40-74/index.html"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
