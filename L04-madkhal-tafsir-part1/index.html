@@ -274,6 +274,45 @@
     .prog-stats { display: flex; gap: 12px; flex-wrap: wrap; }
     .prog-stats strong { color: var(--text); }
 
+    .ayah-links { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); }
+    .ayah-links > summary { cursor: pointer; list-style: none; min-height: 44px; padding: 8px 14px; display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--mint); }
+    .ayah-links > summary::-webkit-details-marker { display: none; }
+    .ayah-links > summary::before { content: "+"; display: inline-flex; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--mint); align-items: center; justify-content: center; font-size: 0.9rem; }
+    .ayah-links[open] > summary::before { content: "−"; }
+    .al-sum-ar { font-family: "IBM Plex Sans Arabic", sans-serif; }
+    .al-count { margin-inline-start: auto; font-size: 0.75rem; background: rgba(56, 211, 153, 0.14); border-radius: 999px; padding: 2px 9px; }
+    .al-list { list-style: none; margin: 0; padding: 0 14px 10px; }
+    .al-item { padding: 12px 0; border-top: 1px solid var(--line); }
+    .al-ref { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-family: "IBM Plex Sans Arabic", sans-serif; }
+    .al-ref-name { font-weight: 700; color: var(--gold); }
+    .al-explains { font-size: 0.78rem; color: var(--muted); }
+    .al-ayah { font-family: "Amiri", serif; font-size: calc(1.22rem * var(--ar-scale)); line-height: 2; margin: 6px 0; }
+    .al-why { margin: 0 0 8px; font-size: 0.92rem; }
+    .al-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .al-src { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; }
+    .al-src-sheikh { color: var(--mint); border-color: rgba(56, 211, 153, 0.4); }
+    .al-src-adwa { color: var(--gold); border-color: rgba(234, 179, 77, 0.4); }
+    .al-src-ibnkathir { color: var(--blue); border-color: rgba(96, 165, 250, 0.4); }
+    a.al-time:hover { color: var(--mint); }
+    .al-lesson { margin-inline-start: auto; font-size: 0.8rem; font-weight: 700; color: var(--mint); text-decoration: none; }
+
+    .done-row { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 0 0 14px; position: relative; z-index: 1; }
+    .done-btn {
+      min-height: 46px; padding: 8px 16px 8px 10px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px; font-family: inherit; font-weight: 700; font-size: 0.95rem;
+      border: 1.5px dashed var(--mint); background: transparent; color: var(--text);
+    }
+    .done-btn:hover { background: rgba(56, 211, 153, 0.08); }
+    .done-box { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--mint); display: inline-flex; align-items: center; justify-content: center; color: transparent; }
+    .done-btn[aria-pressed="true"] { border-style: solid; background: rgba(56, 211, 153, 0.14); color: var(--mint); }
+    .done-btn[aria-pressed="true"] .done-box { background: var(--mint); color: #062b1f; }
+    .done-ar { font-family: "IBM Plex Sans Arabic", sans-serif; font-weight: 600; opacity: 0.85; }
+    .done-status { font-size: 0.86rem; color: var(--muted); }
+    .done-status .late { color: var(--gold); font-weight: 700; }
+    .done-status .ontime { color: var(--mint); font-weight: 700; }
+    .done-edit { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+    .done-edit input { min-height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); color: var(--text); font-family: inherit; padding: 4px 8px; }
+
     /* Navigation Tabs (Desktop) & Bottom Dock (Mobile) */
     .tabs {
       display: flex;
@@ -377,7 +416,7 @@
       .split-toggle-btn { display: none !important; }
     }
 
-    /* Mind Map (Mind-Elixir Pro) */
+    /* Big-picture outline (Sawirka Guud) */
     .mm-toolbar {
       display: flex;
       gap: 8px;
@@ -455,189 +494,12 @@
     .kind-division, .kind-main_idea { color: var(--blue); }
     .kind-example { color: var(--orange); }
 
-    .mm-viewport {
-      position: relative;
-      width: 100%;
-      height: clamp(460px, 66vh, 680px);
-      background:
-        radial-gradient(circle at 50% 45%, rgba(56, 211, 153, 0.06), transparent 65%),
-        radial-gradient(var(--line) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px;
-      background-color: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      overflow: hidden;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-      box-shadow: var(--shadow);
-    }
-    .mm-viewport.panning { cursor: grabbing; }
-    .mm-hud {
-      position: absolute;
-      inset-block-end: 12px;
-      inset-inline-end: 12px;
-      z-index: 15;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      opacity: 0.96;
-    }
-    .mm-hud button {
-      min-width: 36px;
-      min-height: 36px;
-      padding: 0 9px;
-      border: 0;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-    .mm-hud button:hover { background: var(--raised); color: var(--mint); }
-    .mm-hud-sep { width: 1px; height: 20px; background: var(--line); }
-    .mm-focus-pill {
-      position: absolute;
-      inset-block-start: 12px;
-      inset-inline-start: 12px;
-      z-index: 15;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1.5px solid var(--mint);
-      box-shadow: var(--shadow-sm);
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .mm-focus-pill.show { display: inline-flex; }
-    .mm-focus-pill button {
-      border: 0;
-      background: var(--mint);
-      color: var(--on-mint);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .mm-graphic-wrap.mm-fullscreen,
-    .mm-graphic-wrap:fullscreen {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: var(--bg);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100vw;
-      height: 100vh;
-    }
-    .mm-graphic-wrap.mm-fullscreen .mm-viewport,
-    .mm-graphic-wrap:fullscreen .mm-viewport {
-      flex: 1 1 auto;
-      height: auto;
-      min-height: 300px;
-    }
-    .mm-graphic-wrap.mm-fullscreen .mm-inspector,
-    .mm-graphic-wrap:fullscreen .mm-inspector {
-      margin-top: 0;
-      flex-shrink: 0;
-    }
-    .mm-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-    .mm-wires { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
-    .mm-node {
-      position: absolute;
-      border-radius: 14px;
-      padding: 10px 13px;
-      background: var(--raised);
-      border: 1.5px solid var(--line);
-      box-shadow: var(--shadow-sm);
-      max-width: 300px;
-      min-width: 150px;
-      cursor: pointer;
-      transition: box-shadow 150ms ease, border-color 150ms ease, opacity 180ms ease;
-    }
-    .mm-node:hover, .mm-node.selected {
-      border-color: var(--mint);
-      box-shadow: 0 0 0 2.5px rgba(56, 211, 153, 0.34);
-    }
-    .mm-node.dimmed { opacity: 0.24; }
-    .mm-node.matched {
-      box-shadow: 0 0 0 3px rgba(234, 179, 77, 0.55);
-      border-color: var(--gold) !important;
-    }
-    .mm-node.root-node {
-      background: linear-gradient(145deg, #102B27, #13253C);
-      border: 2px solid var(--mint);
-      max-width: 325px;
-      text-align: center;
-      padding: 15px 20px;
-    }
-    html[data-theme="light"] .mm-node.root-node {
-      background: linear-gradient(145deg, #E5F4EE, #E7EFFA);
-    }
-    .mm-node.lvl1 { font-weight: 700; border-width: 2px; }
-    .mm-node-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
-    .mm-node-ar {
-      font-size: calc(1.06rem * var(--ar-scale));
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--text);
-    }
-    .mm-node.root-node .mm-node-ar { font-size: calc(1.24rem * var(--ar-scale)); }
-    .mm-node-so { font-size: 0.8rem; color: var(--muted); line-height: 1.38; margin-top: 3px; }
-    .mm-toggle, .mm-focus-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 26px;
-      height: 24px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0 7px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .mm-focus-btn { color: var(--muted); }
-    .mm-focus-btn:hover, .mm-toggle:hover { color: var(--mint); border-color: var(--mint); }
-
-    .mm-inspector {
-      margin-top: 10px;
-      padding: 14px 18px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .mm-inspector-path { font-size: 0.79rem; color: var(--muted); margin-bottom: 5px; }
-
     /* Outline fallback */
+    .mm-intro { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; }
+    #mmOutlineWrap .mm-hit { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+    #mmOutlineWrap .mm-dim { opacity: 0.38; }
     .mm-outline-wrap { display: none; }
     .mm-outline-wrap.show { display: block; }
-    .mm-graphic-wrap.hide { display: none; }
     .mm-root-card {
       background: var(--surface);
       border: 1.5px solid var(--mint);
@@ -923,7 +785,7 @@
 
     @media print {
       body { background: #fff !important; color: #111 !important; }
-      .topbar, .tabs, .mobile-dock, .mm-toolbar, .mm-search-row, .mm-graphic-wrap, .mm-inspector, .fc-controls, .fc-rate-row, .sec-done-btn, .ctrl-btn, .search-input, .search-box, .score-bar { display: none !important; }
+      .topbar, .tabs, .mobile-dock, .mm-toolbar, .mm-search-row, .mm-legend, .done-btn, .done-edit, .fc-controls, .fc-rate-row, .sec-done-btn, .ctrl-btn, .search-input, .search-box, .score-bar { display: none !important; }
       .panel { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
       .mm-outline-wrap { display: block !important; }
       .card, .quiz-card { box-shadow: none !important; border-color: #ccc !important; background: #fff !important; color: #111 !important; }
@@ -951,12 +813,22 @@
       <div class="meta-row">
         <span class="badge mint">L04</span>
         <span class="badge">المدخل إلى علم التفسير</span>
-        <span class="badge gold">Kitab: <bdi dir="rtl">مدخل إلى علم التفسير (ص ٢-٣)</bdi></span>
+        <span class="badge">Kitab: <bdi dir="rtl">مدخل إلى علم التفسير (ص ٢-٣)</bdi></span>
         <span class="badge">18:53</span>
-        <span class="badge">2023-12-08</span>
+        <span class="badge gold" title="Jadwalka rasmiga ah · الموعد الرسمي"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Talaado · Toddobaadka 1 · 24 Nof</span><bdi dir="rtl">· الثلاثاء · الأسبوع ١</bdi></span>
       </div>
       <h1 class="ar-title" dir="rtl">مدخل إلى علم التفسير: تعريفه وأهميته وحكمه وفضله وشروطه</h1>
       <p class="subtitle" dir="ltr">Hordhaca Cilmiga Tafsiirka: Qeexitaankiisa, Ahmiyaddiisa, Xukunkiisa, Fadligiisa iyo Shuruudihiisa · Sheikh Maxamed Sheekh Cumar Dirir</p>
+      <div class="done-row" id="doneRow">
+        <button class="done-btn" id="doneBtn" type="button" aria-pressed="false" onclick="toggleLessonDone()">
+          <span class="done-box" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="done-lbl"><span id="doneLblSo">Calaamadee: Waa qaatay</span> <bdi dir="rtl" class="done-ar" id="doneLblAr">أتممتُ الدرس</bdi></span>
+        </button>
+        <span class="done-status" id="doneStatus" aria-live="polite"></span>
+        <label class="done-edit" id="doneEdit" hidden><span>Taariikhda · التاريخ</span>
+          <input type="date" id="doneDate" onchange="changeDoneDate(this.value)">
+        </label>
+      </div>
       <div class="hero-progress">
         <div class="prog-track" aria-hidden="true"><div class="prog-fill" id="heroProgFill"></div></div>
         <div class="prog-stats" id="heroProgStats">
@@ -968,7 +840,7 @@
     </header>
 
     <nav class="tabs" role="tablist" aria-label="Study sections">
-      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-mindmap" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>1. Mind Map</span></button>
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-mindmap" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>1. Sawirka Guud</span></button>
       <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-somali" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>2. Somali Summary</span></button>
       <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-arabic" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>3. الملخص العربي</span></button>
       <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-vocab" data-tab="vocab" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="16" height="13" rx="2"/><path d="M7 3h13a2 2 0 0 1 2 2v10"/></svg><span>4. Vocab &amp; Cards (11/11)</span></button>
@@ -978,25 +850,11 @@
 
     <main id="mainContent">
     <section id="tab-mindmap" class="panel active" role="tabpanel">
-      <div class="mm-toolbar">
-        <div class="mm-toolbar-group">
-          <button class="ctrl-btn active" id="btnGraphicView" type="button" onclick="setMindmapMode('graphic')">Graphic Branches</button>
-          <button class="ctrl-btn" id="btnOutlineView" type="button" onclick="setMindmapMode('outline')">Outline Cards</button>
-          <button class="ctrl-btn" type="button" onclick="mmToggleLayout()" id="btnLayout">Both Sides ↔</button>
-          <button class="ctrl-btn" type="button" onclick="mmClearFocus()" id="btnUnfocus" style="display:none;">Exit Focus</button>
-        </div>
-        <div class="mm-toolbar-group" id="mmGraphicControls">
-          <button class="ctrl-btn sm" type="button" onclick="mmExpandAll(true)">Expand All</button>
-          <button class="ctrl-btn sm" type="button" onclick="mmExpandAll(false)">Collapse Sub</button>
-          <button class="ctrl-btn sm" type="button" onclick="mmExportSVG()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>SVG</span></button>
-          <button class="ctrl-btn sm" id="btnFullscreen" type="button" onclick="mmToggleFullscreen()" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>Fullscreen</span></button>
-        </div>
-      </div>
-
+      <p class="mm-intro" dir="ltr">Sawirka guud ee casharka: qaybaha waaweyn iyo waxa ku hoos jira. Taabo qayb si aad u furto ama u xirto. · <bdi dir="rtl">الصورة الكبرى للدرس</bdi></p>
       <div class="mm-search-row">
         <div class="search-box">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input class="search-input" id="mmSearch" type="search" placeholder="Search Mind Map nodes (Arabic or Somali)..." oninput="filterMindMap(this.value)">
+          <input class="search-input" id="mmSearch" type="search" placeholder="Raadi · ابحث (Arabic or Somali)..." oninput="filterMindMap(this.value)">
         </div>
         <span class="badge" id="mmSearchCount" style="display:none;"></span>
       </div>
@@ -1011,36 +869,7 @@
         <button type="button" class="mm-tag mm-legend-btn kind-example" onclick="toggleKindFilter('example', this)">مثال / Example</button>
       </div>
 
-      <div id="mmGraphicWrap" class="mm-graphic-wrap">
-        <div class="mm-viewport" id="mmViewport" role="region" aria-label="Interactive Lesson Mind Map Canvas">
-          <div class="mm-focus-pill" id="mmFocusPill">
-            <span id="mmFocusLabel">Branch Focus</span>
-            <button type="button" onclick="mmClearFocus()">Exit Focus</button>
-          </div>
-          <div class="mm-world" id="mmWorld">
-            <svg class="mm-wires" id="mmWires"></svg>
-          </div>
-          <div class="mm-hud" role="toolbar" aria-label="Mind map zoom and view controls">
-            <button type="button" onclick="mmZoom(0.90)" aria-label="Zoom out" title="Zoom out (−)">−</button>
-            <button type="button" id="mmZoomPct" onclick="mmResetZoom()" aria-label="Reset zoom to 100 percent" title="Reset zoom to 100%">100%</button>
-            <button type="button" onclick="mmZoom(1.11)" aria-label="Zoom in" title="Zoom in (+)">+</button>
-            <span class="mm-hud-sep" aria-hidden="true"></span>
-            <button type="button" onclick="mmFit()" aria-label="Fit entire mind map" title="Fit to screen">Fit</button>
-            <button type="button" id="mmHudFsBtn" onclick="mmToggleFullscreen()" aria-label="Toggle fullscreen mind map" title="Fullscreen (F)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
-          </div>
-        </div>
-        <div class="mm-inspector" id="mmInspector" aria-live="polite">
-          <div style="flex:1 1 320px;">
-            <div class="mm-inspector-path" id="mmInspPath">Click or Tab to a node to inspect · Double-click a main branch to focus · Mouse wheel or pinch to zoom.</div>
-            <div class="ar-body" dir="rtl" id="mmInspAr" style="font-weight:700;"></div>
-            <div dir="ltr" id="mmInspSo" style="color:var(--blue);font-size:0.97rem;font-weight:600;margin-top:2px;"></div>
-            <div dir="ltr" id="mmInspSummary" style="color:var(--muted);font-size:0.92rem;margin-top:4px;"></div>
-          </div>
-          <div id="mmInspActions" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-        </div>
-      </div>
-
-      <div id="mmOutlineWrap" class="mm-outline-wrap">
+      <div id="mmOutlineWrap" class="mm-outline-wrap show">
         <div class="mm-outline-root"><div class="mm-root-card"><div class="ar-title" dir="rtl">مدخل إلى علم التفسير</div><div class="so-sub" dir="ltr">Hordhaca Cilmiga Tafsiirka</div><p class="so-sub" dir="ltr" style="margin-top:8px;">Darsigan koowaad wuxuu si qotodheer u furayaa cilmiga tafsiirka, isagoo kala saaraya ereybixinnada la xiriira, caddaynaya ahmiyaddiisa, xukunka barashadiisa, fadligiisa weyn ee uu Sheekh Cabdiraxmaan Al-Sacdi xusay, iyo cilmiyada lagama-maarmaanka u ah qofka mufassirka noqonaya.</p></div><div class="mm-outline-grid"><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٠. مدخل: كتاب «مدخل إلى علم التفسير» للدكتور صالح الثنيان — عشرة أبواب في نحو ١١ صفحة</span></div><span class="mm-so" dir="ltr">0. Hordhac: kitaabka 2aad wuxuu leeyahay toban baab (≈11 bog); kitaabka 1aad + kan = 20 baab</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="division"><div class="mm-leaf-top"><span class="mm-tag kind-division">أبواب</span><span class="mm-leaf-ar" dir="rtl">معنى التفسير والألفاظ المشابهة، أهميته وحكمه وفضله وشروطه، آدابه ووسائله، مصادره، أنواعه، الاختلاف فيه، مناهجه، أشهر المؤلفات، قواعد التفسير وقواعد الترجيح</span></div><span class="mm-leaf-so" dir="ltr">Baababka kitaabka sida Sheekhu u akhriyay</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">معنى التفسير والألفاظ المشابهة له</span></div><span class="mm-so" dir="ltr">Macnaha Tafsiirka iyo Ereyada la Xiriira</span></summary><div class="mm-branch-body"><p class="mm-summary" dir="ltr">Qeexitaanka tafsiirka ee xagga luqadda iyo shareecada iyo kala saaridda afarta erey ee Qur&#x27;aanka ku soo arooray.</p><ul class="mm-leaves"><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">التفسير لغةً واصطلاحًا</span></div><span class="mm-leaf-so" dir="ltr">Tafsiirka luqad iyo istilaax ahaan</span><div class="mm-leaf-note" dir="ltr">Luqad ahaan waa caddayn iyo daahfur; istilaax ahaanna waa caddaynta macnaha hadalka Alle.</div><ul class="mm-subleaves"><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">لغةً: من الفَسْر، بمعنى: الإيضاح والإبانة والكشف</span></div><span class="mm-leaf-so" dir="ltr">Luqad: &#x27;Al-Fasr&#x27; oo ah caddayn, muujin iyo daahfur</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">اصطلاحًا: بيان معاني القرآن الكريم</span></div><span class="mm-leaf-so" dir="ltr">Istilaax: Caddaynta macnayaasha Qur&#x27;aanka Kariimka ah</span></li></ul></li><li class="mm-leaf" data-kind="division"><div class="mm-leaf-top"><span class="mm-tag kind-division">أقسام</span><span class="mm-leaf-ar" dir="rtl">معاني التأويل الثلاثة</span></div><span class="mm-leaf-so" dir="ltr">Saddexda Macne ee Ta&#x27;wiilka</span><div class="mm-leaf-note" dir="ltr">Ta&#x27;wiilku wuxuu leeyahay saddex macne oo mid kasta xaalad gaar ah loo adeegsado.</div><ul class="mm-subleaves"><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">المعنى الأول: بمعنى التفسير وبيان المعنى</span></div><span class="mm-leaf-so" dir="ltr">Macnaha 1aad: Macnaha Tafsiirka laftiisa</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">المعنى الثاني: ما يؤول إليه الكلام (حقيقة ما أُخبر به أو وقوع الطلب)</span></div><span class="mm-leaf-so" dir="ltr">Macnaha 2aad: Waxa hadalku u dambaynayo (ficilka amarka ama dhicitaanka warka)</span></li><li class="mm-leaf" data-kind="division"><div class="mm-leaf-top"><span class="mm-tag kind-division">أقسام</span><span class="mm-leaf-ar" dir="rtl">المعنى الثالث: صرف اللفظ عن المعنى الراجح إلى المرجوح لدليل يقترن به</span></div><span class="mm-leaf-so" dir="ltr">Macnaha 3aad: Ka leexinta ereyga macnaha muuqda loona leexiyo mid qarsoon daliil dartiis</span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">مثال</span><span class="mm-leaf-ar" dir="rtl">مقبول: إن كان بدليل صحيح (كتأويل ابن عباس لسورة النصر بقرب أجل النبي ﷺ)</span></div><span class="mm-leaf-so" dir="ltr">Maqbuul: daliil sax ah ayuu leeyahay — Cumar wuxuu odayaasha Badr iyo Ibnu Cabbaas ku imtixaamay <bdi dir="rtl" class="ar-inline">﴿إِذَا جَاءَ نَصْرُ اللَّهِ﴾</bdi>; Ibnu Cabbaas wuxuu ku fasiray ajalka Nabiga ﷺ, Cumarna wuu ku raacay</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تنبيه</span><span class="mm-leaf-ar" dir="rtl">مردود: إن كان بغير دليل صحيح — مثال الشيخ: تأويل بعض الرافضة ﴿إِنَّ اللَّهَ يَأْمُرُكُمْ أَنْ تَذْبَحُوا بَقَرَةً﴾ بعائشة رضي الله عنها</span></div><span class="mm-leaf-so" dir="ltr">Marduud: ta&#x27;wiil aan daliil lahayn — tusaale: Raafidada qaarkood waxay <bdi dir="rtl" class="ar-inline">«البقرة»</bdi> ku fasireen Caa&#x27;isha (raalli ha ahaatee); waa ta&#x27;wiil baadil ah</span></li></ul></li></ul></li><li class="mm-leaf" data-kind="division"><div class="mm-leaf-top"><span class="mm-tag kind-division">أقسام</span><span class="mm-leaf-ar" dir="rtl">الاستنباط والتدبر (+ الترجمة: زيادة الشيخ)</span></div><span class="mm-leaf-so" dir="ltr">Istinbaadka, Tadabburka iyo Tarjumada</span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">الاستنباط: استخراج ما خفي من معاني القرآن ودلالاته</span></div><span class="mm-leaf-so" dir="ltr">Istinbaad: Soo saarista macnayaasha iyo xikmadaha qarsoon</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">التدبر: تأمل آيات القرآن والتفكر فيها والاعتبار بها — ﴿كِتَابٌ أَنْزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِيَدَّبَّرُوا آيَاتِهِ﴾ ﴿أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ﴾</span></div><span class="mm-leaf-so" dir="ltr">Tadabbur: U fiirsiga aayadaha, ka fekerkooda iyo ku cibro-qaadashadooda</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تعريف</span><span class="mm-leaf-ar" dir="rtl">الترجمة (من شرح الشيخ، ليست في الكتاب): تفسير القرآن بلغة أخرى</span></div><span class="mm-leaf-so" dir="ltr">Tarjumada: Ku fasiridda Qur&#x27;aanka af kale oo aan Carabi ahayn</span></li></ul></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">أهمية التفسير ووجه الحاجة إليه</span></div><span class="mm-so" dir="ltr">Ahmiyadda Tafsiirka iyo Baahida Loo Qabo</span></summary><div class="mm-branch-body"><p class="mm-summary" dir="ltr">Sababaha cilmiga tafsiirku u yahay midka ugu sarreeya ee bulshada iyo qofkaba u baahan yihiin.</p><ul class="mm-leaves"><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">قاعدة</span><span class="mm-leaf-ar" dir="rtl">أنه يبين كلام الله عز وجل، وهو من أشرف العلوم لتعلقه بكتاب الله</span></div><span class="mm-leaf-so" dir="ltr">Inuu caddaynayo hadalka Alle, uuna yahay cilmiga ugu sharafta badan</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">دليل</span><span class="mm-leaf-ar" dir="rtl">أمر الله نبيه ﷺ ببيانه للناس: ﴿وَأَنزَلْنَا إِلَيْكَ الذِّكْرَ لِتُبَيِّنَ لِلنَّاسِ مَا نُزِّلَ إِلَيْهِمْ﴾</span></div><span class="mm-leaf-so" dir="ltr">In Alle faray Nabigiisa ﷺ inuu dadka u caddeeyo: <bdi dir="rtl" class="ar-inline">﴿وَأَنزَلْنَا إِلَيْكَ الذِّكْرَ﴾</bdi></span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">دليل</span><span class="mm-leaf-ar" dir="rtl">ذم الله للذين يقرؤون القرآن دون فهم: ﴿وَمِنْهُمْ أُمِّيُّونَ لَا يَعْلَمُونَ الْكِتَابَ إِلَّا أَمَانِيَّ﴾</span></div><span class="mm-leaf-so" dir="ltr">In Alle canaantay kuwa Qur&#x27;aanka akhriya fahmo la&#x27;aan: <bdi dir="rtl" class="ar-inline">﴿وَمِنْهُمْ أُمِّيُّونَ...﴾</bdi></span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تنبيه</span><span class="mm-leaf-ar" dir="rtl">استحالة العمل بالقرآن إلا بعد فهمه، وإعانته على الخشوع والتدبر في الصلاة</span></div><span class="mm-leaf-so" dir="ltr">Suurtogal la&#x27;aanta ku dhaqanka Qur&#x27;aanka faham la&#x27;aan iyo caawinta khushuuca salaadda</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">حكم تعلُّم التفسير</span></div><span class="mm-so" dir="ltr">Xukunka Barashada Tafsiirka</span></summary><div class="mm-branch-body"><p class="mm-summary" dir="ltr">Farqiga u dhexeeya waajibaadka guud ee saaran ummadda iyo waajibaadka qofka keliya saaran.</p><ul class="mm-leaves"><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">قاعدة</span><span class="mm-leaf-ar" dir="rtl">فرض كفاية على الأمة: لا يجوز أن تخلو الأمة من عالم بالتفسير</span></div><span class="mm-leaf-so" dir="ltr">Fardu Kifaayah ummadda: Ma bannaana in ummaddu ka eber noqoto caalim mufassir ah</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">قاعدة</span><span class="mm-leaf-ar" dir="rtl">واجب عيني على الأفراد: تعلُّم ما يقيمون به فرائضهم ويعرفون به ربهم (كسورة الفاتحة)</span></div><span class="mm-leaf-so" dir="ltr">Waajib cayni ah qof kasta: Inta uu ku gudanayo faralladiisa ku baranayo Rabbigiis (gaar ahaan Faatixada)</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">فضل التفسير (كلام العلامة السعدي)</span></div><span class="mm-so" dir="ltr">Fadliga Tafsiirka (Hadalkii Sheekh Al-Sacdi)</span></summary><div class="mm-branch-body"><p class="mm-summary" dir="ltr">Nassiga dahabiga ah ee Sheekh Al-Sacdi ku sifeeyay fadliga tafsiirka inuu yahay asalka dhammaan cilmiyada.</p><ul class="mm-leaves"><li class="mm-leaf" data-kind="scholar_quote"><div class="mm-leaf-top"><span class="mm-tag kind-scholar_quote">قول عالم</span><span class="mm-leaf-ar" dir="rtl">قول السعدي: «علم التفسير أجلّ العلوم على الإطلاق، وأفضلها وأوجبها وأحبها إلى الله»</span></div><span class="mm-leaf-so" dir="ltr">Hadalka Sacdi: &#x27;Cilmiga tafsiirku waa ka ugu weyn cilmiyada oo dhan, uguna jecel xagga Alle&#x27;</span></li><li class="mm-leaf" data-kind="scholar_quote"><div class="mm-leaf-top"><span class="mm-tag kind-scholar_quote">قول عالم</span><span class="mm-leaf-ar" dir="rtl">لو أنفق العبد جواهر عمره في هذا الفن لم يكن كثيرًا في جنب ما هو أفضل المطالب</span></div><span class="mm-leaf-so" dir="ltr">Haddii uu adoonku jawharadda cimrigiisa u bixiyo fankan, ma badna marka la eego qiimaha uu leeyahay</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">حديث</span><span class="mm-leaf-ar" dir="rtl">زيادة الشيخ: قراءة القرآن عبادة لا تنقطع بالموت — «اقرأ وارتقِ... فإن منزلتك عند آخر آية تقرؤها»</span></div><span class="mm-leaf-so" dir="ltr">Sheekhu: akhriska Qur&#x27;aanku waa cibaado jannada ku sii socota; darajadaadu waa halka aayadda u dambaysa ee aad akhrido</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">شروط التفسير (العلوم التي يحتاجها المفسر)</span></div><span class="mm-so" dir="ltr">Shuruudaha Mufassirka (Cilmiyada uu u Baahan Yahay)</span></summary><div class="mm-branch-body"><p class="mm-summary" dir="ltr">Shanta cilmi ee qofka raba inuu Qur&#x27;aanka fasiro looga baahan yahay inuu si fiican u barto.</p><ul class="mm-leaves"><li class="mm-leaf" data-kind="division"><div class="mm-leaf-top"><span class="mm-tag kind-division">أقسام</span><span class="mm-leaf-ar" dir="rtl">1. اللغة العربية: المفردات، والاشتقاق، والنحو، والصرف، والبلاغة</span></div><span class="mm-leaf-so" dir="ltr">1. Luqadda Carabiga: Ereyada, Ishtiqaaqa, Naxwaha, Sarfiga, iyo Balaaghada — Sheekhu: naxwuhu wuxuu maamulaa dhammaadka erayga (rafc, nasb), sarfiguna bilowga iyo dhexda, balaaqaduna isku xirnaanta jumladaha</span></li><li class="mm-leaf" data-kind="division"><div class="mm-leaf-top"><span class="mm-tag kind-division">أقسام</span><span class="mm-leaf-ar" dir="rtl">2. أصول علم العقيدة وعلم الفقه</span></div><span class="mm-leaf-so" dir="ltr">2. Usuusha Cilmiga Caqiidada iyo Cilmiga Fiqiga</span></li><li class="mm-leaf" data-kind="division"><div class="mm-leaf-top"><span class="mm-tag kind-division">أقسام</span><span class="mm-leaf-ar" dir="rtl">3. الحديث النبوي وأقوال الصحابة والتابعين في التفسير</span></div><span class="mm-leaf-so" dir="ltr">3. Xadiiska Nabiga ﷺ iyo Hadallada Saxaabada iyo Taabiciyiinta</span></li><li class="mm-leaf" data-kind="division"><div class="mm-leaf-top"><span class="mm-tag kind-division">أقسام</span><span class="mm-leaf-ar" dir="rtl">4. علوم القرآن: أسباب النزول، الناسخ والمنسوخ، المكي والمدني، القراءات ذات الأثر</span></div><span class="mm-leaf-so" dir="ltr">4. Culuumul Qur&#x27;aan: Asbaabta Nuzuusha, Naasikh iyo Mansuukh, Makki iyo Madani, iyo Qiraa&#x27;aadka</span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="division"><div class="mm-leaf-top"><span class="mm-tag kind-division">زيادة</span><span class="mm-leaf-ar" dir="rtl">القراءات قسمان: الأصول (الإمالة، التسهيل... تتعلق بالأداء) والفَرْش (تغيّر الكلمات، وله أثر في التفسير)</span></div><span class="mm-leaf-so" dir="ltr">Sheekhu: qiraa&#x27;aadka usuulka (codka) iyo farshka (erayada is-beddela) — farshka ayaa saameeya tafsiirka</span></li></ul></li><li class="mm-leaf" data-kind="division"><div class="mm-leaf-top"><span class="mm-tag kind-division">أقسام</span><span class="mm-leaf-ar" dir="rtl">5. أصول الفقه: العام والخاص، المطلق والمقيد، المجمل والمبين، المنطوق والمفهوم</span></div><span class="mm-leaf-so" dir="ltr">5. Usuulul Fiqh: Caam iyo Khaas, Mudlaq iyo Muqayyad, Mujmal iyo Mubayyan, Manduuq iyo Mafhuum</span><ul class="mm-subleaves"><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">مثال</span><span class="mm-leaf-ar" dir="rtl">مثال الشيخ: ﴿أَقِيمُوا الصَّلَاةَ﴾ منطوقها الأمر بالإقامة، ومفهومها: لا تتركوا الصلاة</span></div><span class="mm-leaf-so" dir="ltr">Mantuuq = waxa lagu dhawaaqay (ooga salaadda); mafhuum = waxa laga hoos fahmo (ha ka tegina salaadda)</span></li></ul></li></ul></div></details></div></div>
       </div>
     </section>
@@ -1177,7 +1006,7 @@
   </div>
 
   <nav class="mobile-dock" aria-label="Mobile study navigation">
-    <button class="dock-btn active" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>Map</span></button>
+    <button class="dock-btn active" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>Guud</span></button>
     <button class="dock-btn" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Somali</span></button>
     <button class="dock-btn" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>عربي</span></button>
     <button class="dock-btn" data-tab="vocab" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="16" height="13" rx="2"/><path d="M7 3h13a2 2 0 0 1 2 2v10"/></svg><span>Cards</span></button>
@@ -1189,7 +1018,6 @@
 
   <script>
     const LESSON_ID = "L04";
-    const MIND_MAP = {"label_ar": "مدخل إلى علم التفسير", "label_so": "Hordhaca Cilmiga Tafsiirka", "kind": "root", "summary_so": "Darsigan koowaad wuxuu si qotodheer u furayaa cilmiga tafsiirka, isagoo kala saaraya ereybixinnada la xiriira, caddaynaya ahmiyaddiisa, xukunka barashadiisa, fadligiisa weyn ee uu Sheekh Cabdiraxmaan Al-Sacdi xusay, iyo cilmiyada lagama-maarmaanka u ah qofka mufassirka noqonaya.", "children": [{"label_ar": "٠. مدخل: كتاب «مدخل إلى علم التفسير» للدكتور صالح الثنيان — عشرة أبواب في نحو ١١ صفحة", "label_so": "0. Hordhac: kitaabka 2aad wuxuu leeyahay toban baab (≈11 bog); kitaabka 1aad + kan = 20 baab", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "معنى التفسير والألفاظ المشابهة، أهميته وحكمه وفضله وشروطه، آدابه ووسائله، مصادره، أنواعه، الاختلاف فيه، مناهجه، أشهر المؤلفات، قواعد التفسير وقواعد الترجيح", "label_so": "Baababka kitaabka sida Sheekhu u akhriyay", "kind": "division", "badge": "أبواب"}]}, {"label_ar": "معنى التفسير والألفاظ المشابهة له", "label_so": "Macnaha Tafsiirka iyo Ereyada la Xiriira", "kind": "main_idea", "badge": "محور", "summary_so": "Qeexitaanka tafsiirka ee xagga luqadda iyo shareecada iyo kala saaridda afarta erey ee Qur'aanka ku soo arooray.", "children": [{"label_ar": "التفسير لغةً واصطلاحًا", "label_so": "Tafsiirka luqad iyo istilaax ahaan", "kind": "definition", "badge": "تعريف", "summary_so": "Luqad ahaan waa caddayn iyo daahfur; istilaax ahaanna waa caddaynta macnaha hadalka Alle.", "children": [{"label_ar": "لغةً: من الفَسْر، بمعنى: الإيضاح والإبانة والكشف", "label_so": "Luqad: 'Al-Fasr' oo ah caddayn, muujin iyo daahfur", "kind": "definition", "badge": "تعريف"}, {"label_ar": "اصطلاحًا: بيان معاني القرآن الكريم", "label_so": "Istilaax: Caddaynta macnayaasha Qur'aanka Kariimka ah", "kind": "definition", "badge": "تعريف"}]}, {"label_ar": "معاني التأويل الثلاثة", "label_so": "Saddexda Macne ee Ta'wiilka", "kind": "division", "badge": "أقسام", "summary_so": "Ta'wiilku wuxuu leeyahay saddex macne oo mid kasta xaalad gaar ah loo adeegsado.", "children": [{"label_ar": "المعنى الأول: بمعنى التفسير وبيان المعنى", "label_so": "Macnaha 1aad: Macnaha Tafsiirka laftiisa", "kind": "definition", "badge": "تعريف"}, {"label_ar": "المعنى الثاني: ما يؤول إليه الكلام (حقيقة ما أُخبر به أو وقوع الطلب)", "label_so": "Macnaha 2aad: Waxa hadalku u dambaynayo (ficilka amarka ama dhicitaanka warka)", "kind": "definition", "badge": "تعريف"}, {"label_ar": "المعنى الثالث: صرف اللفظ عن المعنى الراجح إلى المرجوح لدليل يقترن به", "label_so": "Macnaha 3aad: Ka leexinta ereyga macnaha muuqda loona leexiyo mid qarsoon daliil dartiis", "kind": "division", "badge": "أقسام", "children": [{"label_ar": "مقبول: إن كان بدليل صحيح (كتأويل ابن عباس لسورة النصر بقرب أجل النبي ﷺ)", "label_so": "Maqbuul: daliil sax ah ayuu leeyahay — Cumar wuxuu odayaasha Badr iyo Ibnu Cabbaas ku imtixaamay ﴿إِذَا جَاءَ نَصْرُ اللَّهِ﴾; Ibnu Cabbaas wuxuu ku fasiray ajalka Nabiga ﷺ, Cumarna wuu ku raacay", "kind": "example", "badge": "مثال"}, {"label_ar": "مردود: إن كان بغير دليل صحيح — مثال الشيخ: تأويل بعض الرافضة ﴿إِنَّ اللَّهَ يَأْمُرُكُمْ أَنْ تَذْبَحُوا بَقَرَةً﴾ بعائشة رضي الله عنها", "label_so": "Marduud: ta'wiil aan daliil lahayn — tusaale: Raafidada qaarkood waxay «البقرة» ku fasireen Caa'isha (raalli ha ahaatee); waa ta'wiil baadil ah", "kind": "consideration", "badge": "تنبيه"}]}]}, {"label_ar": "الاستنباط والتدبر (+ الترجمة: زيادة الشيخ)", "label_so": "Istinbaadka, Tadabburka iyo Tarjumada", "kind": "division", "badge": "أقسام", "children": [{"label_ar": "الاستنباط: استخراج ما خفي من معاني القرآن ودلالاته", "label_so": "Istinbaad: Soo saarista macnayaasha iyo xikmadaha qarsoon", "kind": "definition", "badge": "تعريف"}, {"label_ar": "التدبر: تأمل آيات القرآن والتفكر فيها والاعتبار بها — ﴿كِتَابٌ أَنْزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِيَدَّبَّرُوا آيَاتِهِ﴾ ﴿أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ﴾", "label_so": "Tadabbur: U fiirsiga aayadaha, ka fekerkooda iyo ku cibro-qaadashadooda", "kind": "definition", "badge": "تعريف"}, {"label_ar": "الترجمة (من شرح الشيخ، ليست في الكتاب): تفسير القرآن بلغة أخرى", "label_so": "Tarjumada: Ku fasiridda Qur'aanka af kale oo aan Carabi ahayn", "kind": "consideration", "badge": "تعريف"}]}]}, {"label_ar": "أهمية التفسير ووجه الحاجة إليه", "label_so": "Ahmiyadda Tafsiirka iyo Baahida Loo Qabo", "kind": "main_idea", "badge": "محور", "summary_so": "Sababaha cilmiga tafsiirku u yahay midka ugu sarreeya ee bulshada iyo qofkaba u baahan yihiin.", "children": [{"label_ar": "أنه يبين كلام الله عز وجل، وهو من أشرف العلوم لتعلقه بكتاب الله", "label_so": "Inuu caddaynayo hadalka Alle, uuna yahay cilmiga ugu sharafta badan", "kind": "rule", "badge": "قاعدة"}, {"label_ar": "أمر الله نبيه ﷺ ببيانه للناس: ﴿وَأَنزَلْنَا إِلَيْكَ الذِّكْرَ لِتُبَيِّنَ لِلنَّاسِ مَا نُزِّلَ إِلَيْهِمْ﴾", "label_so": "In Alle faray Nabigiisa ﷺ inuu dadka u caddeeyo: ﴿وَأَنزَلْنَا إِلَيْكَ الذِّكْرَ﴾", "kind": "evidence", "badge": "دليل"}, {"label_ar": "ذم الله للذين يقرؤون القرآن دون فهم: ﴿وَمِنْهُمْ أُمِّيُّونَ لَا يَعْلَمُونَ الْكِتَابَ إِلَّا أَمَانِيَّ﴾", "label_so": "In Alle canaantay kuwa Qur'aanka akhriya fahmo la'aan: ﴿وَمِنْهُمْ أُمِّيُّونَ...﴾", "kind": "evidence", "badge": "دليل"}, {"label_ar": "استحالة العمل بالقرآن إلا بعد فهمه، وإعانته على الخشوع والتدبر في الصلاة", "label_so": "Suurtogal la'aanta ku dhaqanka Qur'aanka faham la'aan iyo caawinta khushuuca salaadda", "kind": "consideration", "badge": "تنبيه"}]}, {"label_ar": "حكم تعلُّم التفسير", "label_so": "Xukunka Barashada Tafsiirka", "kind": "main_idea", "badge": "محور", "summary_so": "Farqiga u dhexeeya waajibaadka guud ee saaran ummadda iyo waajibaadka qofka keliya saaran.", "children": [{"label_ar": "فرض كفاية على الأمة: لا يجوز أن تخلو الأمة من عالم بالتفسير", "label_so": "Fardu Kifaayah ummadda: Ma bannaana in ummaddu ka eber noqoto caalim mufassir ah", "kind": "rule", "badge": "قاعدة"}, {"label_ar": "واجب عيني على الأفراد: تعلُّم ما يقيمون به فرائضهم ويعرفون به ربهم (كسورة الفاتحة)", "label_so": "Waajib cayni ah qof kasta: Inta uu ku gudanayo faralladiisa ku baranayo Rabbigiis (gaar ahaan Faatixada)", "kind": "rule", "badge": "قاعدة"}]}, {"label_ar": "فضل التفسير (كلام العلامة السعدي)", "label_so": "Fadliga Tafsiirka (Hadalkii Sheekh Al-Sacdi)", "kind": "main_idea", "badge": "محور", "summary_so": "Nassiga dahabiga ah ee Sheekh Al-Sacdi ku sifeeyay fadliga tafsiirka inuu yahay asalka dhammaan cilmiyada.", "children": [{"label_ar": "قول السعدي: «علم التفسير أجلّ العلوم على الإطلاق، وأفضلها وأوجبها وأحبها إلى الله»", "label_so": "Hadalka Sacdi: 'Cilmiga tafsiirku waa ka ugu weyn cilmiyada oo dhan, uguna jecel xagga Alle'", "kind": "scholar_quote", "badge": "قول عالم"}, {"label_ar": "لو أنفق العبد جواهر عمره في هذا الفن لم يكن كثيرًا في جنب ما هو أفضل المطالب", "label_so": "Haddii uu adoonku jawharadda cimrigiisa u bixiyo fankan, ma badna marka la eego qiimaha uu leeyahay", "kind": "scholar_quote", "badge": "قول عالم"}, {"label_ar": "زيادة الشيخ: قراءة القرآن عبادة لا تنقطع بالموت — «اقرأ وارتقِ... فإن منزلتك عند آخر آية تقرؤها»", "label_so": "Sheekhu: akhriska Qur'aanku waa cibaado jannada ku sii socota; darajadaadu waa halka aayadda u dambaysa ee aad akhrido", "kind": "evidence", "badge": "حديث"}]}, {"label_ar": "شروط التفسير (العلوم التي يحتاجها المفسر)", "label_so": "Shuruudaha Mufassirka (Cilmiyada uu u Baahan Yahay)", "kind": "main_idea", "badge": "محور", "summary_so": "Shanta cilmi ee qofka raba inuu Qur'aanka fasiro looga baahan yahay inuu si fiican u barto.", "children": [{"label_ar": "1. اللغة العربية: المفردات، والاشتقاق، والنحو، والصرف، والبلاغة", "label_so": "1. Luqadda Carabiga: Ereyada, Ishtiqaaqa, Naxwaha, Sarfiga, iyo Balaaghada — Sheekhu: naxwuhu wuxuu maamulaa dhammaadka erayga (rafc, nasb), sarfiguna bilowga iyo dhexda, balaaqaduna isku xirnaanta jumladaha", "kind": "division", "badge": "أقسام"}, {"label_ar": "2. أصول علم العقيدة وعلم الفقه", "label_so": "2. Usuusha Cilmiga Caqiidada iyo Cilmiga Fiqiga", "kind": "division", "badge": "أقسام"}, {"label_ar": "3. الحديث النبوي وأقوال الصحابة والتابعين في التفسير", "label_so": "3. Xadiiska Nabiga ﷺ iyo Hadallada Saxaabada iyo Taabiciyiinta", "kind": "division", "badge": "أقسام"}, {"label_ar": "4. علوم القرآن: أسباب النزول، الناسخ والمنسوخ، المكي والمدني، القراءات ذات الأثر", "label_so": "4. Culuumul Qur'aan: Asbaabta Nuzuusha, Naasikh iyo Mansuukh, Makki iyo Madani, iyo Qiraa'aadka", "kind": "division", "badge": "أقسام", "children": [{"label_ar": "القراءات قسمان: الأصول (الإمالة، التسهيل... تتعلق بالأداء) والفَرْش (تغيّر الكلمات، وله أثر في التفسير)", "label_so": "Sheekhu: qiraa'aadka usuulka (codka) iyo farshka (erayada is-beddela) — farshka ayaa saameeya tafsiirka", "kind": "division", "badge": "زيادة"}]}, {"label_ar": "5. أصول الفقه: العام والخاص، المطلق والمقيد، المجمل والمبين، المنطوق والمفهوم", "label_so": "5. Usuulul Fiqh: Caam iyo Khaas, Mudlaq iyo Muqayyad, Mujmal iyo Mubayyan, Manduuq iyo Mafhuum", "kind": "division", "badge": "أقسام", "children": [{"label_ar": "مثال الشيخ: ﴿أَقِيمُوا الصَّلَاةَ﴾ منطوقها الأمر بالإقامة، ومفهومها: لا تتركوا الصلاة", "label_so": "Mantuuq = waxa lagu dhawaaqay (ooga salaadda); mafhuum = waxa laga hoos fahmo (ha ka tegina salaadda)", "kind": "example", "badge": "مثال"}]}]}]};
     const FLASHCARDS = [{"front_ar": "ما هو التفسير لغةً واصطلاحًا؟", "back_ar": "لغةً: من الفَسْر بمعنى الإيضاح والإبانة والكشف. واصطلاحًا: بيان معاني القرآن الكريم.", "back_so": "Luqad: Caddayn iyo daahfur. Istilaax: Caddaynta macnayaasha Qur'aanka Kariimka ah.", "tag": "تعريفات"}, {"front_ar": "ما هي المعاني الثلاثة لمصطلح «التأويل»؟", "back_ar": "١) التفسير وبيان المعنى. ٢) ما يؤول إليه الكلام (حقيقة الخبر أو امتثال الطلب). ٣) صرف اللفظ عن المعنى الراجح إلى المرجوح لدليل.", "back_so": "1) Tafsiirka. 2) Waxa hadalku ku dambaynayo. 3) Ka leexinta ereyga macnaha muuqda loona leexiyo mid qarsoon daliil dartiis.", "tag": "تعريفات"}, {"front_ar": "متى يكون التأويل بالمعنى الاصطلاحي مقبولاً ومتى يكون مردودًا؟", "back_ar": "مقبول إذا كان بدليل صحيح (كتأويل ابن عباس سورة النصر بأجل النبي ﷺ وموافقة عمر)، ومردود إذا خلا من الدليل (كتأويل بعض الرافضة البقرة بعائشة رضي الله عنها).", "back_so": "Maqbuul: daliil sax ah (Ibnu Cabbaas & Suuratu An-Nasr). Marduud: daliil la'aan (Raafidada: «البقرة» = Caa'isha).", "tag": "قواعد وضوابط"}, {"front_ar": "ما الفرق الدقيق بين «الاستنباط» و«التدبر»؟", "back_ar": "الاستنباط: استخراج ما خفي من معاني ودلالات وأحكام. أما التدبر: فهو تأمل الآيات والتفكر فيها والاعتبار بها للتأثر والعمل.", "back_so": "Istinbaadku waa soo saarista macnayaasha qarsoon; Tadabburkuna waa ka fekerka iyo ku cibro-qaadashada aayadaha.", "tag": "تعريفات"}, {"front_ar": "ما حكم تعلم التفسير على الأمة وعلى الأفراد؟", "back_ar": "على الأمة: فرض كفاية لا يجوز خلوها ممن يعلمه. وعلى الأفراد: واجب عيني بقدر ما يقيم به العبد فرائضه ويعرف به ربه (خاصة الفاتحة).", "back_so": "Ummadda: Fardu Kifaayah. Qofka gaarka ah: Fardu Cayn inta uu ku gudanayo faralladiisa (gaar ahaan Faatixada).", "tag": "قواعد وضوابط"}, {"front_ar": "«علم التفسير أجلّ العلوم على الإطلاق، وأفضلها وأوجبها وأحبها إلى الله» من القائل وفي أي كتاب؟", "back_ar": "العلامة عبد الرحمن بن ناصر السعدي (والكتاب لم يُسمِّ المصدر؛ والمشهور أنه في «القواعد الحِسان»).", "back_so": "Sheekh Cabdiraxmaan Al-Sacdi, kitaabkiisa 'Al-Qawaacid Al-Xisaan'.", "tag": "أقوال العلماء"}, {"front_ar": "اذكر العلوم الخمسة التي يحتاجها من أراد أن يفسر القرآن الكريم (شروط المفسر).", "back_ar": "١) اللغة العربية (مفردات ونحو وصرف وبلاغة). ٢) أصول العقيدة والفقه. ٣) الحديث النبوي والآثار. ٤) علوم القرآن. ٥) أصول الفقه.", "back_so": "1) Afka Carabiga. 2) Usuusha Caqiidada & Fiqiga. 3) Xadiiska & Atharta. 4) Culuumul Qur'aan. 5) Usuulul Fiqh.", "tag": "قواعد وضوابط"}, {"front_ar": "كم بابًا في كتاب «مدخل إلى علم التفسير»؟", "back_ar": "عشرة أبواب في نحو إحدى عشرة صفحة؛ ومع كتاب «علوم القرآن» تكون عشرين بابًا.", "back_so": "Toban baab (≈11 bog); labada kitaab = 20 baab.", "tag": "عام"}, {"front_ar": "ما المثال الذي ذكره الشيخ للتأويل المردود؟", "back_ar": "تأويل بعض الرافضة البقرة في ﴿إِنَّ اللَّهَ يَأْمُرُكُمْ أَنْ تَذْبَحُوا بَقَرَةً﴾ بعائشة رضي الله عنها.", "back_so": "Raafidada qaarkood waxay «البقرة» ku fasireen Caa'isha — ta'wiil baadil ah.", "tag": "أمثلة"}, {"front_ar": "ما الفرق بين المنطوق والمفهوم في ﴿أَقِيمُوا الصَّلَاةَ﴾ كما مثّل الشيخ؟", "back_ar": "المنطوق: الأمر بإقامة الصلاة. والمفهوم: النهي عن تركها.", "back_so": "Mantuuq: ooga salaadda. Mafhuum: ha ka tegina salaadda.", "tag": "أمثلة"}, {"front_ar": "ما قسما علم القراءات كما ذكر الشيخ؟ وأيهما أكثر أثرًا في التفسير؟", "back_ar": "الأصول (كالإمالة والتسهيل) والفرش (اختلاف الكلمات)؛ والفرش هو الأكثر أثرًا في التفسير.", "back_so": "Usuul (cod) iyo farsh (erayo); farshka ayaa tafsiirka saameeya.", "tag": "تقسيمات"}];
     const QUIZZES = [{"question_ar": "التفسير لغة:", "options": ["الاستنباط", "التدبر", "كلاهما خطأ"], "correct_index": 2, "question_type": "تعريف", "explanation_ar": "كلاهما خطأ؛ فالتفسير لغةً: من الفَسر بمعنى الإيضاح والإبانة والكشف، أما الاستنباط والتدبر فألفاظ أخرى لها معانيها الخاصة.", "explanation_so": "Labaduba waa khalad: Tafsiirku luqad ahaan wuxuu ka yimid 'Al-Fasr' oo macnihiisu yahay caddayn, muujin, iyo daahfur (الإيضاح والإبانة والكشف).", "source": "telegram"}, {"question_ar": "من معاني التأويل:", "options": ["ما يبدأ به الكلام", "صرف اللفظ عن المعنى المرجوح لدليل", "التفسير"], "correct_index": 2, "question_type": "تعريف", "explanation_ar": "من معاني التأويل الثلاثة: (١) بمعنى التفسير، (٢) ما يؤول إليه الكلام (لا ما يبدأ به)، (٣) صرف اللفظ عن المعنى الراجح إلى المعنى المرجوح لدليل يقترن به (والخيار الثاني عكس الراجح بالمرجوح).", "explanation_so": "Macnaha saxda ah waa 'Tafsiir'. Labada kale waa dabino: kan 1aad wuxuu yiri 'waxa hadalka lagu bilaabo' (asagoo ah waxa hadalku ku dhammaado), kan 2aadna wuxuu isku beddelay 'raajix' iyo 'marjuux'.", "source": "telegram"}, {"question_ar": "الاستنباط:", "options": ["استخراج ما خفي من معاني القرآن ودلالاته.", "تأمل آيات القرآن والتفكر فيها", "الخشوع عند قراءة القرآن"], "correct_index": 0, "question_type": "تعريف", "explanation_ar": "الاستنباط هو استخراج ما خفي من معاني القرآن ودلالاته، بينما تأمل آيات القرآن والتفكر فيها والاعتبار بها هو التدبر.", "explanation_so": "Istinbaadku waa soo saarista macnayaasha iyo tilmaamaha qarsoon ee Qur'aanka; halka ka fekerka iyo ku cibro qaadashadu tahay Tadabbur.", "source": "telegram"}, {"question_ar": "مما يدل على أهمية التفسير:", "options": ["أنه يبين كلام الله عز وجل", "أنه يعين على التدبر والخشوع", "أنه من أشرف العلوم", "جميع الإجابات صحيحة"], "correct_index": 3, "question_type": "تصنيف", "explanation_ar": "جميع الإجابات صحيحة؛ وهي من النقاط الست المذكورة في أهمية التفسير ووجه الحاجة إليه في الكتاب.", "explanation_so": "Dhammaan jawaabuhu waa sax: wuxuu caddeeyaa hadalka Alle, wuxuu ka caawiyaa tadabburka iyo khushuucda, waana cilmiga ugu sharafta badan.", "source": "telegram"}, {"question_ar": "حكم تعلُّم التفسير:", "options": ["فرض عين", "سنة", "فرض كفاية"], "correct_index": 2, "question_type": "حكم", "explanation_ar": "تعلّم التفسير فرض كفاية على الأمة، أما الأفراد فواجب عليهم تعلم ما يقيمون به فرائضهم ويعرفون به ربهم خاصة سورة الفاتحة.", "explanation_so": "Barashada Tafsiirku waa fardu kifaayah ummadda guud ahaan; qof kastana waxaa ku waajib ah inta uu cibaadadiisa ku saxayo gaar ahaan Suuratul Faatixah.", "source": "telegram"}, {"question_ar": "يجب على الناس جميعا تعلُّم التفسير:", "options": ["صح", "خطأ"], "correct_index": 1, "question_type": "صح/خطأ", "explanation_ar": "خطأ؛ لأن تعلّم التفسير فرض كفاية على الأمة، ولا يجب التعمق فيه على جميع الناس عينًا بل بقدر ما يقيمون به فرائضهم.", "explanation_so": "Khalad: Barashada tafsiirka oo dhan qof walba fardu cayn kuma aha, ee ummadda ayuu fardu kifaayah ku yahay.", "source": "telegram"}, {"question_ar": "من شروط التفسير:", "options": ["معرفة علوم القرآن", "العمل بالقرآن الكريم", "معرفة سياق الآيات"], "correct_index": 0, "question_type": "تصنيف", "explanation_ar": "معرفة علوم القرآن من شروط التفسير، أما العمل بالقرآن الكريم فمن آداب التفسير، ومعرفة سياق الآيات فمن الوسائل المعينة على فهم القرآن.", "explanation_so": "Shuruudaha tafsiirka waxaa ka mid ah barashada Culuumul Qur'aan; ku dhaqanka Qur'aanku waa Aadaabta Tafsiirka, ogaanshaha siyaaqana waa Wasa'ilka (aagaha caawiya).", "source": "telegram"}, {"question_ar": "يعرف الخاص والعام والمطلق والمقيد في:", "options": ["علوم القرآن", "علم أصول الفقه", "اللغة العربية"], "correct_index": 1, "question_type": "تصنيف", "explanation_ar": "يعرف الخاص والعام والمطلق والمقيد والمجمل والمبيّن والمنطوق والمفهوم في علم أصول الفقه (الشرط الخامس من شروط التفسير).", "explanation_so": "Al-Khaas, Al-Caam, Al-Mudlaq, iyo Al-Muqayyad waxaa laga bartaa cilmiga Usuulul Fiqh (oo ah shardi ka mid ah shuruudaha mufassirka).", "source": "telegram"}, {"question_ar": "من القائل: «علم التفسير أجلُّ العلوم على الإطلاق، وأفضلها وأوجبها وأحبها إلى الله»؟", "options": ["ابن تيمية في مقدمة أصول التفسير", "الزركشي في البرهان", "السيوطي في الإتقان", "السعدي في القواعد الحسان"], "correct_index": 3, "question_type": "من القائل", "explanation_ar": "القائل هو الشيخ عبد الرحمن بن ناصر السعدي رحمه الله في كتابه المشهور «القواعد الحِسان في تفسير القرآن» (ص ٨).", "explanation_so": "Hadalkan qaaliga ah waxaa yiri Sheekh Cabdiraxmaan Al-Sacdi kitaabkiisa 'Al-Qawaacid Al-Xisaan'.", "source": "ai_exam_prep"}, {"question_ar": "إذا كان الكلام طلبًا، فتأويله بالمعنى الثاني للتأويل هو:", "options": ["وقوع المخبر به", "تفسير معناه وبيانه", "فعل الطلب وامتثاله", "صرفه إلى معنى مرجوح"], "correct_index": 2, "question_type": "تعريف", "explanation_ar": "المعنى الثاني للتأويل: ما يؤول إليه الكلام؛ فإن كان طلبًا فتأويله: فعل الطلب، وإن كان خبرًا فتأويله: وقوع المخبر به.", "explanation_so": "Hadalka haddii uu dalab/amar yahay, ta'wiilkiisu macnaha 2aad waa fulinta amarkaas (فعل الطلب); hadduu war yahayna waa dhicitaanka warkaas.", "source": "ai_exam_prep"}, {"question_ar": "تأويل ابن عباس رضي الله عنهما لسورة النصر بقرب أجل رسول الله ﷺ يُعد من التأويل:", "options": ["المردود لعدم التصريح به في ظاهر اللفظ", "المقبول لاقترانه بدليل صحيح أقرّه عليه عمر", "المنهي عنه مطلقًا في باب الصفات", "الاستنباط اللغوي المجرد"], "correct_index": 1, "question_type": "تصنيف", "explanation_ar": "تأويل ابن عباس مقبول؛ لأنه صرف اللفظ إلى معنى احتف به دليل صحيح وفهم دقيق وافقه عليه عمر بن الخطاب رضي الله عنه.", "explanation_so": "Waa ta'wiil Maqbuul ah maxaa yeelay waxaa weheliya daliil sax ah oo Cumar bin Al-Khaddaabna uu ku raacay.", "source": "ai_exam_prep"}, {"question_ar": "عبارة: «تعلُّم سورة الفاتحة ومعرفة معانيها فرض كفاية على الأفراد» عبارة:", "options": ["صحيحة مطلقًا", "خاطئة، بل هي واجب عيني على كل مسلم ومسلمة", "صحيحة ولكن في صلاة الجماعة فقط", "خاطئة لأنها سنة مستحبة"], "correct_index": 1, "question_type": "صح/خطأ", "explanation_ar": "العبارة خاطئة؛ لأن تعلم ما يقيم به العبد فرائضه ويعرف به ربه خاصة سورة الفاتحة واجب عيني على كل فرد، وفرض الكفاية هو التبحر العام في التفسير للأمة.", "explanation_so": "Waa khalad: Barashada macnaha Suuratul Faatixah waa fardu cayn qof walba ku waajib ah maadaama ay salaaddu ku xiran tahay, ee ma aha fardu kifaayah.", "source": "ai_exam_prep"}, {"question_ar": "يُعرَف علم «أسباب النزول والناسخ والمنسوخ والمكي والمدني» ضمن شرط:", "options": ["علوم القرآن", "علم اللغة العربية", "علم أصول الفقه", "علم الحديث النبوي"], "correct_index": 0, "question_type": "تصنيف", "explanation_ar": "هذه المباحث الأربعة نص المصنف على أنها من مباحث «علوم القرآن» التي تعد الشرط الرابع من شروط المفسر.", "explanation_so": "Qodobbadaas (asbaabta nuzuusha, naasikh & mansuukh, makki & madani) waxay toos uga tirsan yihiin shuruudda 4aad oo ah 'Culuumul Qur'aan'.", "source": "ai_exam_prep"}, {"question_ar": "استخراج الأحكام الدقيقة والإشارات الخفية من الآيات القرآنية يُطلق عليه في الاصطلاح:", "options": ["التدبر", "الاستنباط", "التأويل المردود", "الترجمة التفسيرية"], "correct_index": 1, "question_type": "تعريف", "explanation_ar": "الاستنباط هو استخراج ما خفي من معاني القرآن ودلالاته، كما في قوله تعالى: ﴿لَعَلِمَهُ الَّذِينَ يَسْتَنبِطُونَهُ مِنْهُمْ﴾.", "explanation_so": "Soo saarista macnayaasha iyo xukunnada dahsoon waxaa afka shareecada lagu yiraahdaa 'Al-Istinbaad'.", "source": "ai_exam_prep"}, {"question_ar": "الآية الكريمة التي استدل بها المصنف على ذم من يقرأ القرآن دون فهم لمعانيه هي:", "options": ["﴿كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ﴾", "﴿وَأَنزَلْنَا إِلَيْكَ الذِّكْرَ لِتُبَيِّنَ لِلنَّاسِ﴾", "﴿أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا﴾", "﴿وَمِنْهُمْ أُمِّيُّونَ لَا يَعْلَمُونَ الْكِتَابَ إِلَّا أَمَانِيَّ﴾"], "correct_index": 3, "question_type": "املأ الفراغ", "explanation_ar": "استدل المصنف بقوله تعالى في سورة البقرة: ﴿وَمِنْهُمْ أُمِّيُّونَ لَا يَعْلَمُونَ الْكِتَابَ إِلَّا أَمَانِيَّ وَإِنْ هُمْ إِلَّا يَظُنُّونَ﴾ على ذم من يكتفي بالتلاوة والأماني دون فقه المعنى.", "explanation_so": "Aayadda daliilka looga dhigay canaanta kuwa Qur'aanka akhriya fahmo la'aanta waa aayadda 78aad ee Suuratul Baqarah: ﴿وَمِنْهُمْ أُمِّيُّونَ...﴾.", "source": "ai_exam_prep"}, {"question_ar": "تفسير القرآن بلغة أخرى غير اللغة العربية كاللغة الصومالية أو الإنجليزية يُسمى اصطلاحًا:", "options": ["تأويلاً راجحًا", "استنباطًا كليًا", "ترجمةً", "تدبرًا بيانيًا"], "correct_index": 2, "question_type": "تعريف", "explanation_ar": "الترجمة: التعبير عن معاني القرآن بلغة أخرى. (هذا من شرح الشيخ؛ والكتاب ذكر أربعة ألفاظ فقط: التفسير والتأويل والاستنباط والتدبر.)", "explanation_so": "U fasiridda Qur'aanka afafka kale sida Soomaaliga waxaa loo yaqaannaa 'Tarjumo' (tarjumada macnayaasha Qur'aanka).", "source": "ai_exam_prep"}, {"question_ar": "كم لفظًا ذكره كتاب «مدخل إلى علم التفسير» في باب «معنى التفسير والألفاظ المشابهة له»؟", "options": ["أربعة: التفسير والتأويل والاستنباط والتدبر", "خمسة بزيادة الترجمة", "ثلاثة"], "correct_index": 0, "question_type": "تصنيف", "explanation_ar": "الكتاب ذكر أربعة ألفاظ، وأضاف الشيخ الترجمة في شرحه.", "explanation_so": "Kitaabku afar eray buu sheegay; Tarjumo Sheekhu ayaa ku daray.", "source": "ai_exam_prep"}, {"question_ar": "تأويل بعض الرافضة البقرة في ﴿إِنَّ اللَّهَ يَأْمُرُكُمْ أَنْ تَذْبَحُوا بَقَرَةً﴾ بعائشة رضي الله عنها مثال على:", "options": ["التأويل المقبول", "التأويل بمعنى التفسير", "التأويل المردود"], "correct_index": 2, "question_type": "تصنيف", "explanation_ar": "تأويل مردود لأنه صرف للفظ عن معناه الراجح بلا دليل صحيح.", "explanation_so": "Waa ta'wiil marduud ah — daliil la'aan.", "source": "ai_exam_prep"}, {"question_ar": "المفهوم من قوله تعالى ﴿أَقِيمُوا الصَّلَاةَ﴾ كما مثّل الشيخ:", "options": ["صلّوا في المسجد", "لا تتركوا الصلاة", "صلاة النافلة واجبة"], "correct_index": 1, "question_type": "تطبيق", "explanation_ar": "المنطوق: الأمر بإقامة الصلاة؛ والمفهوم: النهي عن تركها.", "explanation_so": "Mafhuumku waa «ha ka tegina salaadda».", "source": "ai_exam_prep"}];
     const TOTAL_SECTIONS = 6;
@@ -1211,6 +1039,60 @@
       t.classList.add("show");
       clearTimeout(showToast._tid);
       showToast._tid = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    /* ===== Lesson completion: "Waa qaatay / أتممتُ" (this device only) ===== */
+
+    const DONE_PREFIX = "zaad_done_";
+    const SO_MONTHS = ["Jan","Feb","Mar","Abr","May","Jun","Lul","Ago","Seb","Okt","Nof","Dis"];
+    const SO_DAYS = ["Axad","Isniin","Talaado","Arbaco","Khamiis","Jimce","Sabti"];
+    function zTodayISO() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+    function zParse(iso) { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); }
+    function zDaysBetween(a, b) { return Math.round((zParse(b) - zParse(a)) / 86400000); }
+    function zFmt(iso) { const d = zParse(iso); return SO_DAYS[d.getDay()] + " " + d.getDate() + " " + SO_MONTHS[d.getMonth()]; }
+    function zGetDone(lid) { try { return localStorage.getItem(DONE_PREFIX + lid) || ""; } catch (e) { return ""; } }
+    function zSetDone(lid, iso) { try { if (iso) localStorage.setItem(DONE_PREFIX + lid, iso); else localStorage.removeItem(DONE_PREFIX + lid); } catch (e) {} }
+    function zLateText(officialIso, doneIso) {
+      const diff = zDaysBetween(officialIso, doneIso);
+      if (diff <= 0) return "waqtigiisii · في وقته";
+      return diff + " maalmood ka dib · متأخر " + diff + " يوم";
+    }
+
+    const OFFICIAL = {"lesson_id": "L04", "date": "2026-11-24", "week": 1, "label_so": "Talaado · Toddobaadka 1 · 24 Nof", "label_ar": "الثلاثاء · الأسبوع ١"};
+    function renderDone() {
+      const done = zGetDone(LESSON_ID);
+      const btn = document.getElementById("doneBtn");
+      btn.setAttribute("aria-pressed", done ? "true" : "false");
+      document.getElementById("doneLblSo").textContent = done ? "Waa qaatay" : "Calaamadee: Waa qaatay";
+      document.getElementById("doneLblAr").textContent = done ? "أتممتُ الدرس" : "أتممتُ الدرس؟";
+      const st = document.getElementById("doneStatus");
+      const edit = document.getElementById("doneEdit");
+      edit.hidden = !done;
+      if (done) {
+        document.getElementById("doneDate").value = done;
+        let lateHtml = "";
+        if (OFFICIAL) {
+          const late = zDaysBetween(OFFICIAL.date, done) > 0;
+          lateHtml = ` · <span class="${late ? "late" : "ontime"}">${zLateText(OFFICIAL.date, done)}</span>`;
+        }
+        st.innerHTML = "La calaamadeeyay " + zFmt(done) + lateHtml;
+      } else if (OFFICIAL) {
+        const diff = zDaysBetween(OFFICIAL.date, zTodayISO());
+        st.textContent = diff > 0 ? `Rasmi ahaan wuxuu ahaa ${zFmt(OFFICIAL.date)} (${diff} maalmood ka hor)` : (diff === 0 ? "Rasmi ahaan waa maanta" : `Rasmi ahaan: ${zFmt(OFFICIAL.date)}`);
+      } else {
+        st.textContent = "";
+      }
+    }
+    function toggleLessonDone() {
+      const done = zGetDone(LESSON_ID);
+      zSetDone(LESSON_ID, done ? "" : zTodayISO());
+      renderDone();
+      showToast(done ? "Calaamadda waa la qaaday" : "Waa qaatay · أتممتُ ✓");
+    }
+    function changeDoneDate(v) {
+      if (!v) return;
+      zSetDone(LESSON_ID, v);
+      renderDone();
     }
 
     /* ===== Theme & Arabic Scale ===== */
@@ -1238,9 +1120,6 @@
       const next = Math.min(1.35, Math.max(0.85, Math.round((cur + delta) * 100) / 100));
       document.documentElement.style.setProperty("--ar-scale", String(next));
       try { localStorage.setItem("zaad_ar_scale", String(next)); } catch {}
-      if (document.getElementById("tab-mindmap").classList.contains("active")) {
-        requestAnimationFrame(() => { layoutMindMap(); });
-      }
     }
 
     /* ===== Tab Navigation (Desktop + Mobile Dock + Keyboard 1-6) ===== */
@@ -1253,9 +1132,6 @@
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       const panel = document.getElementById("tab-" + tabName);
       if (panel) panel.classList.add("active");
-      if (tabName === "mindmap") {
-        requestAnimationFrame(() => { layoutMindMap(); mmFit(); });
-      }
       window.scrollTo({ top: 0, behavior: "instant" });
     }
     document.querySelectorAll("[data-tab]").forEach(btn => {
@@ -1323,581 +1199,43 @@
       navigator.clipboard?.writeText(el.textContent.trim()).then(() => showToast("Copied to clipboard")).catch(() => showToast("Copy failed"));
     }
 
-    /* ===== Graphic Branching Mind Map (Mind-Elixir Pro) ===== */
-    const BRANCH_COLORS = ["#38D399", "#60A5FA", "#EAB34D", "#B197FC", "#FB7185", "#38BDF8", "#FB923C"];
-    let mmLayoutMode = "both";
-    let mmFocusedBranchId = null;
-    let mmSelectedId = null;
+    /* ===== Big-picture outline: search + concept-type filter ===== */
+    // The graphic branch map was retired 2026-12-06 (hard to use on phones); MIND_MAP data stays in lesson.json.
     let mmKindFilter = null;
     let mmSearchQuery = "";
-    let mmScale = 1, mmTx = 0, mmTy = 0;
-
-    function assignNodeIds(node, prefix = "n") {
-      node._id = prefix;
-      if (node._collapsed === undefined) node._collapsed = false;
-      (node.children || []).forEach((c, idx) => assignNodeIds(c, prefix + "_" + idx));
-    }
-    assignNodeIds(MIND_MAP);
-
-    function setMindmapMode(mode) {
-      const gw = document.getElementById("mmGraphicWrap");
-      const ow = document.getElementById("mmOutlineWrap");
-      const gc = document.getElementById("mmGraphicControls");
-      document.getElementById("btnGraphicView").classList.toggle("active", mode === "graphic");
-      document.getElementById("btnOutlineView").classList.toggle("active", mode === "outline");
-      if (mode === "outline") {
-        gw.classList.add("hide"); ow.classList.add("show"); gc.style.display = "none";
-      } else {
-        gw.classList.remove("hide"); ow.classList.remove("show"); gc.style.display = "flex";
-        requestAnimationFrame(() => { layoutMindMap(); mmFit(); });
-      }
-    }
-
-    function mmToggleLayout() {
-      mmLayoutMode = mmLayoutMode === "both" ? "rtl" : "both";
-      document.getElementById("btnLayout").textContent = mmLayoutMode === "both" ? "Both Sides ↔" : "RTL Tree ←";
-      layoutMindMap();
-      mmFit();
-    }
-
-    function mmExpandAll(expand) {
-      function walk(n, d) {
-        if (d >= 1) n._collapsed = !expand && d >= 2 && (n.children || []).length > 0;
-        if (expand) n._collapsed = false;
-        (n.children || []).forEach(c => walk(c, d + 1));
-      }
-      walk(MIND_MAP, 0);
-      document.querySelectorAll("#mmOutlineWrap details.mm-branch").forEach(det => { det.open = expand; });
-      layoutMindMap();
-      mmFit();
-    }
-
-    function mmFocusBranch(node) {
-      if (!node || (MIND_MAP.children || []).length <= 1) return;
-      mmFocusedBranchId = node._id;
-      document.getElementById("btnUnfocus").style.display = "inline-flex";
-      const pill = document.getElementById("mmFocusPill");
-      document.getElementById("mmFocusLabel").textContent = node.label_so || node.label_ar || "Focused Branch";
-      pill.classList.add("show");
-      layoutMindMap();
-      mmFit();
-    }
-
-    function mmClearFocus() {
-      mmFocusedBranchId = null;
-      document.getElementById("btnUnfocus").style.display = "none";
-      document.getElementById("mmFocusPill").classList.remove("show");
-      layoutMindMap();
-      mmFit();
-    }
-
-    let mmInFs = false;
-    let mmLastFsExitAt = 0;
-
-    function syncFullscreenUI() {
-      const wrap = document.getElementById("mmGraphicWrap");
-      const isFs = Boolean(document.fullscreenElement === wrap || wrap.classList.contains("mm-fullscreen"));
-      if (mmInFs && !isFs) mmLastFsExitAt = Date.now();
-      mmInFs = isFs;
-      const btn = document.getElementById("btnFullscreen");
-      const hudBtn = document.getElementById("mmHudFsBtn");
-      if (btn) {
-        btn.innerHTML = (isFs ? ICON_EXIT_FS : ICON_FS) + `<span>${isFs ? "Exit Fullscreen" : "Fullscreen"}</span>`;
-        btn.setAttribute("aria-pressed", isFs ? "true" : "false");
-        btn.classList.toggle("active", isFs);
-      }
-      if (hudBtn) {
-        hudBtn.innerHTML = isFs ? ICON_EXIT_FS : ICON_FS;
-        hudBtn.setAttribute("aria-label", isFs ? "Exit fullscreen mind map" : "Enter fullscreen mind map");
-      }
-      requestAnimationFrame(() => { mmFit(); });
-    }
-
-    function mmToggleFullscreen() {
-      const wrap = document.getElementById("mmGraphicWrap");
-      if (document.fullscreenElement === wrap) {
-        mmLastFsExitAt = Date.now();
-        document.exitFullscreen().catch(() => {});
-        wrap.classList.remove("mm-fullscreen");
-        syncFullscreenUI();
-        return;
-      }
-      if (wrap.classList.contains("mm-fullscreen")) {
-        mmLastFsExitAt = Date.now();
-        wrap.classList.remove("mm-fullscreen");
-        syncFullscreenUI();
-        return;
-      }
-      if (wrap.requestFullscreen) {
-        wrap.requestFullscreen().then(syncFullscreenUI).catch(() => {
-          wrap.classList.add("mm-fullscreen");
-          syncFullscreenUI();
-        });
-      } else {
-        wrap.classList.add("mm-fullscreen");
-        syncFullscreenUI();
-      }
-    }
-    document.addEventListener("fullscreenchange", syncFullscreenUI);
-
     function toggleKindFilter(kind, btn) {
       mmKindFilter = mmKindFilter === kind ? null : kind;
       document.querySelectorAll(".mm-legend-btn").forEach(b => b.classList.remove("active"));
       if (mmKindFilter && btn) btn.classList.add("active");
       applyMindFilters();
     }
-
     function filterMindMap(val) {
       mmSearchQuery = (val || "").trim().toLowerCase();
-      if (mmSearchQuery) {
-        // Expand collapsed nodes so matches are visible
-        function expandAll(n) { n._collapsed = false; (n.children || []).forEach(expandAll); }
-        expandAll(MIND_MAP);
-        layoutMindMap();
-      }
       applyMindFilters();
-      // Filter outline cards too
-      document.querySelectorAll("#mmOutlineWrap .mm-branch").forEach(br => {
-        const match = !mmSearchQuery || br.textContent.toLowerCase().includes(mmSearchQuery);
-        br.style.display = match ? "" : "none";
-      });
     }
-
     function applyMindFilters() {
-      const nodes = document.querySelectorAll(".mm-node");
       const active = Boolean(mmSearchQuery || mmKindFilter);
       let matchCount = 0;
-      let firstMatch = null;
-      nodes.forEach(el => {
-        el.classList.remove("dimmed", "matched");
-        if (!active) return;
-        const textOk = !mmSearchQuery || el.dataset.search.includes(mmSearchQuery);
-        const kindOk = !mmKindFilter || el.dataset.kind === mmKindFilter;
-        if (textOk && kindOk) {
-          el.classList.add("matched");
-          matchCount += 1;
-          if (!firstMatch) firstMatch = el;
-        } else if (el.dataset.id !== "n") {
-          el.classList.add("dimmed");
-        }
+      const items = document.querySelectorAll("#mmOutlineWrap .mm-leaf, #mmOutlineWrap .mm-branch");
+      items.forEach(el => el.classList.remove("mm-hit", "mm-dim"));
+      document.querySelectorAll("#mmOutlineWrap .mm-branch").forEach(br => {
+        let branchHit = false;
+        const selfText = (br.querySelector(".mm-branch-head")?.textContent || "").toLowerCase();
+        const selfOk = (!mmSearchQuery || selfText.includes(mmSearchQuery)) && (!mmKindFilter || br.dataset.kind === mmKindFilter);
+        br.querySelectorAll(".mm-leaf").forEach(leaf => {
+          const own = Array.from(leaf.children).filter(c => !c.classList.contains("mm-subleaves")).map(c => c.textContent).join(" ").toLowerCase();
+          const ok = (!mmSearchQuery || own.includes(mmSearchQuery)) && (!mmKindFilter || leaf.dataset.kind === mmKindFilter);
+          if (active && ok) { leaf.classList.add("mm-hit"); matchCount += 1; branchHit = true; }
+          else if (active) leaf.classList.add("mm-dim");
+        });
+        if (active && selfOk) { br.classList.add("mm-hit"); matchCount += 1; branchHit = true; }
+        br.style.display = (!active || branchHit) ? "" : "none";
+        if (active && branchHit) br.open = true;
       });
       const badge = document.getElementById("mmSearchCount");
-      if (active) {
-        badge.style.display = "inline-flex";
-        badge.textContent = `${matchCount} match${matchCount === 1 ? "" : "es"}`;
-        if (firstMatch && mmSearchQuery) centerOnNodeEl(firstMatch);
-      } else {
-        badge.style.display = "none";
-      }
+      badge.style.display = active ? "inline-flex" : "none";
+      badge.textContent = `${matchCount} match${matchCount === 1 ? "" : "es"}`;
     }
-
-    function centerOnNodeEl(el) {
-      const vp = document.getElementById("mmViewport");
-      const x = parseFloat(el.style.left || "0") + el.offsetWidth / 2;
-      const y = parseFloat(el.style.top || "0") + el.offsetHeight / 2;
-      mmTx = vp.clientWidth / 2 - x * mmScale;
-      mmTy = vp.clientHeight / 2 - y * mmScale;
-      applyTransform();
-    }
-
-    function applyTransform() {
-      document.getElementById("mmWorld").style.transform = `translate(${mmTx}px, ${mmTy}px) scale(${mmScale})`;
-      const pctEl = document.getElementById("mmZoomPct");
-      if (pctEl) pctEl.textContent = Math.round(mmScale * 100) + "%";
-    }
-
-    function mmResetZoom() {
-      const vp = document.getElementById("mmViewport");
-      const world = document.getElementById("mmWorld");
-      const w = parseFloat(world.dataset.w || "900");
-      const h = parseFloat(world.dataset.h || "560");
-      mmScale = 1;
-      mmTx = (vp.clientWidth - w) / 2;
-      mmTy = (vp.clientHeight - h) / 2;
-      applyTransform();
-    }
-
-    function mmZoom(factor, cxOverride, cyOverride) {
-      const vp = document.getElementById("mmViewport");
-      const cx = cxOverride ?? vp.clientWidth / 2;
-      const cy = cyOverride ?? vp.clientHeight / 2;
-      const next = Math.min(2.6, Math.max(0.25, mmScale * factor));
-      const ratio = next / mmScale;
-      mmTx = cx - (cx - mmTx) * ratio;
-      mmTy = cy - (cy - mmTy) * ratio;
-      mmScale = next;
-      applyTransform();
-    }
-
-    function mmFit() {
-      const vp = document.getElementById("mmViewport");
-      const world = document.getElementById("mmWorld");
-      const w = parseFloat(world.dataset.w || "900");
-      const h = parseFloat(world.dataset.h || "560");
-      if (!vp.clientWidth || !w || !h) return;
-      const pad = 28;
-      mmScale = Math.min(1.04, Math.min((vp.clientWidth - pad) / w, (vp.clientHeight - pad) / h));
-      mmTx = (vp.clientWidth - w * mmScale) / 2;
-      mmTy = (vp.clientHeight - h * mmScale) / 2;
-      applyTransform();
-    }
-
-    function selectMindNode(node, path, depth) {
-      mmSelectedId = node._id;
-      document.querySelectorAll(".mm-node.selected").forEach(el => el.classList.remove("selected"));
-      const el = document.querySelector(`.mm-node[data-id="${node._id}"]`);
-      if (el) el.classList.add("selected");
-      document.getElementById("mmInspPath").textContent = path.join(" › ");
-      document.getElementById("mmInspAr").textContent = node.label_ar || "";
-      document.getElementById("mmInspSo").textContent = node.label_so || "";
-      document.getElementById("mmInspSummary").textContent = node.summary_so || "";
-      const act = document.getElementById("mmInspActions");
-      act.innerHTML = "";
-      if (depth === 1 && (MIND_MAP.children || []).length > 1) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "ctrl-btn sm";
-        if (mmFocusedBranchId === node._id) {
-          b.textContent = "Exit Focus";
-          b.onclick = mmClearFocus;
-        } else {
-          b.textContent = "Focus Branch";
-          b.onclick = () => mmFocusBranch(node);
-        }
-        act.appendChild(b);
-      }
-    }
-
-    function layoutMindMap() {
-      const world = document.getElementById("mmWorld");
-      const svg = document.getElementById("mmWires");
-      world.querySelectorAll(".mm-node").forEach(n => n.remove());
-      svg.innerHTML = "";
-
-      const rootChildren = (MIND_MAP.children || []).filter(
-        c => !mmFocusedBranchId || c._id === mmFocusedBranchId
-      );
-
-      const nodeMap = new Map();
-      function createDom(node, depth, color, path) {
-        const kids = node.children || [];
-        const div = document.createElement("div");
-        div.className = "mm-node" + (depth === 0 ? " root-node" : depth === 1 ? " lvl1" : "");
-        div.dataset.id = node._id;
-        div.dataset.kind = node.kind || "division";
-        div.dataset.search = `${node.label_ar || ""} ${node.label_so || ""} ${node.summary_so || ""}`.toLowerCase();
-        div.tabIndex = 0;
-        div.setAttribute("role", "button");
-        div.setAttribute("aria-label", `${node.badge ? node.badge + ": " : ""}${node.label_ar || ""} — ${node.label_so || ""}`);
-        if (kids.length > 0 && depth >= 1) {
-          div.setAttribute("aria-expanded", node._collapsed ? "false" : "true");
-        }
-        if (depth >= 1) div.style.borderColor = color;
-        if (mmSelectedId === node._id) div.classList.add("selected");
-
-        const head = document.createElement("div");
-        head.className = "mm-node-head";
-        if (node.badge) {
-          const tag = document.createElement("span");
-          tag.className = "mm-tag kind-" + (node.kind || "division");
-          tag.textContent = node.badge;
-          head.appendChild(tag);
-        }
-        const rightCtrls = document.createElement("div");
-        rightCtrls.style.display = "flex";
-        rightCtrls.style.gap = "4px";
-        if (depth === 1 && !mmFocusedBranchId && (MIND_MAP.children || []).length > 1) {
-          const fbtn = document.createElement("button");
-          fbtn.type = "button";
-          fbtn.className = "mm-focus-btn";
-          fbtn.title = "Focus on this branch (or double-click node)";
-          fbtn.textContent = "Focus";
-          fbtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            mmFocusBranch(node);
-          });
-          rightCtrls.appendChild(fbtn);
-        }
-        if (depth >= 1 && kids.length > 0) {
-          const tbtn = document.createElement("button");
-          tbtn.type = "button";
-          tbtn.className = "mm-toggle";
-          tbtn.setAttribute("aria-label", node._collapsed ? "Expand branch" : "Collapse branch");
-          tbtn.textContent = node._collapsed ? `+${kids.length}` : "−";
-          tbtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            node._collapsed = !node._collapsed;
-            layoutMindMap();
-          });
-          rightCtrls.appendChild(tbtn);
-        }
-        if (rightCtrls.childNodes.length) head.appendChild(rightCtrls);
-        if (head.childNodes.length) div.appendChild(head);
-
-        const arDiv = document.createElement("div");
-        arDiv.className = "mm-node-ar";
-        arDiv.dir = "rtl";
-        arDiv.textContent = node.label_ar || "";
-        div.appendChild(arDiv);
-
-        if (node.label_so) {
-          const soDiv = document.createElement("div");
-          soDiv.className = "mm-node-so";
-          soDiv.dir = "ltr";
-          soDiv.textContent = node.label_so;
-          div.appendChild(soDiv);
-        }
-
-        div.addEventListener("click", (e) => {
-          e.stopPropagation();
-          selectMindNode(node, path, depth);
-        });
-        div.addEventListener("dblclick", (e) => {
-          e.stopPropagation();
-          if (depth === 1 && (MIND_MAP.children || []).length > 1) {
-            if (mmFocusedBranchId === node._id) mmClearFocus();
-            else mmFocusBranch(node);
-          } else if (depth >= 2 && kids.length > 0) {
-            node._collapsed = !node._collapsed;
-            layoutMindMap();
-          } else if (depth === 0) {
-            mmFit();
-          }
-        });
-        div.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            selectMindNode(node, path, depth);
-          } else if (e.code === "Space" && depth >= 1 && kids.length > 0) {
-            e.preventDefault();
-            node._collapsed = !node._collapsed;
-            layoutMindMap();
-          } else if ((e.key === "f" || e.key === "F") && depth === 1) {
-            e.preventDefault();
-            if (mmFocusedBranchId === node._id) mmClearFocus();
-            else mmFocusBranch(node);
-          }
-        });
-
-        world.appendChild(div);
-        nodeMap.set(node._id, { node, div, w: div.offsetWidth, h: div.offsetHeight, color, depth });
-        if (!node._collapsed) {
-          const nextKids = depth === 0 ? rootChildren : kids;
-          nextKids.forEach((c, idx) => {
-            const bColor = depth === 0 ? BRANCH_COLORS[idx % BRANCH_COLORS.length] : color;
-            createDom(c, depth + 1, bColor, path.concat([c.label_ar || c.label_so || ""]));
-          });
-        }
-      }
-      createDom(MIND_MAP, 0, "#38D399", [MIND_MAP.label_ar || "Root"]);
-
-      const GAP_Y = 15, GAP_X = 54;
-      function subtreeHeight(node, isRootChild = false) {
-        const info = nodeMap.get(node._id);
-        if (!info) return 0;
-        const kids = isRootChild ? rootChildren : (node._collapsed ? [] : (node.children || []));
-        if (!kids.length) { info.subH = info.h; return info.h; }
-        let total = 0;
-        kids.forEach((c, i) => {
-          total += subtreeHeight(c, false) + (i > 0 ? GAP_Y : 0);
-        });
-        info.subH = Math.max(info.h, total);
-        return info.subH;
-      }
-
-      const rightBranches = [];
-      const leftBranches = [];
-      if (mmLayoutMode === "rtl" || rootChildren.length === 1) {
-        rootChildren.forEach(c => leftBranches.push(c));
-      } else {
-        const mid = Math.ceil(rootChildren.length / 2);
-        rootChildren.forEach((c, i) => (i < mid ? rightBranches : leftBranches).push(c));
-      }
-
-      const rightH = rightBranches.reduce((acc, c, i) => acc + subtreeHeight(c, false) + (i > 0 ? GAP_Y * 1.4 : 0), 0);
-      const leftH = leftBranches.reduce((acc, c, i) => acc + subtreeHeight(c, false) + (i > 0 ? GAP_Y * 1.4 : 0), 0);
-      const rootInfo = nodeMap.get(MIND_MAP._id);
-
-      const edges = [];
-      function placeSubtree(node, xEdge, cy, dir) {
-        const info = nodeMap.get(node._id);
-        info.x = dir > 0 ? xEdge : xEdge - info.w;
-        info.y = cy - info.h / 2;
-        const kids = node._collapsed ? [] : (node.children || []);
-        if (!kids.length) return;
-        const totalH = kids.reduce((acc, c, i) => acc + nodeMap.get(c._id).subH + (i > 0 ? GAP_Y : 0), 0);
-        let cursorY = cy - totalH / 2;
-        const childEdgeX = dir > 0 ? (info.x + info.w + GAP_X) : (info.x - GAP_X);
-        kids.forEach(c => {
-          const cInfo = nodeMap.get(c._id);
-          const cCy = cursorY + cInfo.subH / 2;
-          placeSubtree(c, childEdgeX, cCy, dir);
-          edges.push({
-            x1: dir > 0 ? info.x + info.w : info.x,
-            y1: cy,
-            x2: dir > 0 ? cInfo.x : cInfo.x + cInfo.w,
-            y2: cCy,
-            color: cInfo.color,
-            width: info.depth === 0 ? 3 : 2,
-          });
-          cursorY += cInfo.subH + GAP_Y;
-        });
-      }
-
-      rootInfo.x = 0;
-      rootInfo.y = -rootInfo.h / 2;
-
-      let rCursor = -rightH / 2;
-      rightBranches.forEach(b => {
-        const bInfo = nodeMap.get(b._id);
-        const bCy = rCursor + bInfo.subH / 2;
-        placeSubtree(b, rootInfo.x + rootInfo.w + GAP_X * 1.25, bCy, 1);
-        edges.push({ x1: rootInfo.x + rootInfo.w, y1: 0, x2: bInfo.x, y2: bCy, color: bInfo.color, width: 3.2 });
-        rCursor += bInfo.subH + GAP_Y * 1.4;
-      });
-
-      let lCursor = -leftH / 2;
-      leftBranches.forEach(b => {
-        const bInfo = nodeMap.get(b._id);
-        const bCy = lCursor + bInfo.subH / 2;
-        placeSubtree(b, rootInfo.x - GAP_X * 1.25, bCy, -1);
-        edges.push({ x1: rootInfo.x, y1: 0, x2: bInfo.x + bInfo.w, y2: bCy, color: bInfo.color, width: 3.2 });
-        lCursor += bInfo.subH + GAP_Y * 1.4;
-      });
-
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      nodeMap.forEach(info => {
-        minX = Math.min(minX, info.x);
-        minY = Math.min(minY, info.y);
-        maxX = Math.max(maxX, info.x + info.w);
-        maxY = Math.max(maxY, info.y + info.h);
-      });
-      const PAD = 34;
-      const shiftX = PAD - minX;
-      const shiftY = PAD - minY;
-      const totalW = (maxX - minX) + PAD * 2;
-      const totalH = (maxY - minY) + PAD * 2;
-
-      world.style.width = totalW + "px";
-      world.style.height = totalH + "px";
-      world.dataset.w = String(totalW);
-      world.dataset.h = String(totalH);
-      svg.setAttribute("width", String(totalW));
-      svg.setAttribute("height", String(totalH));
-
-      nodeMap.forEach(info => {
-        info.div.style.left = (info.x + shiftX) + "px";
-        info.div.style.top = (info.y + shiftY) + "px";
-      });
-
-      edges.forEach(e => {
-        const x1 = e.x1 + shiftX, y1 = e.y1 + shiftY;
-        const x2 = e.x2 + shiftX, y2 = e.y2 + shiftY;
-        const dx = (x2 - x1) * 0.52;
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
-        path.setAttribute("fill", "none");
-        path.setAttribute("stroke", e.color);
-        path.setAttribute("stroke-width", String(e.width));
-        path.setAttribute("stroke-linecap", "round");
-        path.setAttribute("opacity", "0.86");
-        svg.appendChild(path);
-      });
-
-      if (mmSearchQuery || mmKindFilter) applyMindFilters();
-    }
-
-    function mmExportSVG() {
-      const world = document.getElementById("mmWorld");
-      const w = parseFloat(world.dataset.w || "1000");
-      const h = parseFloat(world.dataset.h || "600");
-      const isLight = document.documentElement.dataset.theme === "light";
-      const bg = isLight ? "#F7F4EC" : "#0B121D";
-      const cardFill = isLight ? "#FFFFFF" : "#172436";
-      const inkMain = isLight ? "#16212C" : "#F3EFE6";
-      const inkMuted = isLight ? "#4E5E6E" : "#9FB2C7";
-      const wires = document.getElementById("mmWires").innerHTML;
-      const escXml = s => (s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-      const nodes = Array.from(world.querySelectorAll(".mm-node")).map(el => {
-        const x = parseFloat(el.style.left), y = parseFloat(el.style.top);
-        const bw = el.offsetWidth, bh = el.offsetHeight;
-        const border = el.style.borderColor || "#38D399";
-        const ar = (el.querySelector(".mm-node-ar") || {}).textContent || "";
-        const so = (el.querySelector(".mm-node-so") || {}).textContent || "";
-        return `<g transform="translate(${x},${y})">` +
-          `<rect width="${bw}" height="${bh}" rx="12" fill="${cardFill}" stroke="${border}" stroke-width="1.6"/>` +
-          `<text x="${bw/2}" y="${so ? bh/2 - 4 : bh/2 + 5}" text-anchor="middle" fill="${inkMain}" font-size="13" font-weight="700" font-family="IBM Plex Sans Arabic,Amiri,Segoe UI,sans-serif">${escXml(ar.slice(0, 56))}</text>` +
-          (so ? `<text x="${bw/2}" y="${bh - 10}" text-anchor="middle" fill="${inkMuted}" font-size="10.5" font-family="Plus Jakarta Sans,Segoe UI,sans-serif">${escXml(so.slice(0, 54))}</text>` : "") +
-          `</g>`;
-      }).join("");
-      const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:${bg}">${wires}${nodes}</svg>`;
-      const blob = new Blob([svgStr], { type: "image/svg+xml" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${LESSON_ID}-mindmap.svg`;
-      a.click();
-      showToast("SVG Mind Map exported");
-    }
-
-    // Pan, Wheel Zoom & 2-Finger Touch Pinch-Zoom
-    (function setupPanZoom() {
-      const vp = document.getElementById("mmViewport");
-      const activePointers = new Map();
-      let dragging = false, sx = 0, sy = 0, stx = 0, sty = 0, lastPinchDist = null;
-
-      vp.addEventListener("pointerdown", e => {
-        if (e.target.closest(".mm-node") || e.target.closest("button")) return;
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        vp.setPointerCapture(e.pointerId);
-        if (activePointers.size === 1) {
-          dragging = true; sx = e.clientX; sy = e.clientY; stx = mmTx; sty = mmTy;
-          vp.classList.add("panning");
-        } else if (activePointers.size === 2) {
-          dragging = false;
-          const pts = Array.from(activePointers.values());
-          lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-        }
-      });
-      vp.addEventListener("pointermove", e => {
-        if (!activePointers.has(e.pointerId)) return;
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (activePointers.size === 2 && lastPinchDist) {
-          const pts = Array.from(activePointers.values());
-          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-          const rect = vp.getBoundingClientRect();
-          const cx = ((pts[0].x + pts[1].x) / 2) - rect.left;
-          const cy = ((pts[0].y + pts[1].y) / 2) - rect.top;
-          if (dist > 0) mmZoom(dist / lastPinchDist, cx, cy);
-          lastPinchDist = dist;
-        } else if (dragging && activePointers.size === 1) {
-          mmTx = stx + (e.clientX - sx);
-          mmTy = sty + (e.clientY - sy);
-          applyTransform();
-        }
-      });
-      function endPtr(e) {
-        activePointers.delete(e.pointerId);
-        if (activePointers.size < 2) lastPinchDist = null;
-        if (activePointers.size === 0) { dragging = false; vp.classList.remove("panning"); }
-      }
-      vp.addEventListener("pointerup", endPtr);
-      vp.addEventListener("pointercancel", endPtr);
-      vp.addEventListener("wheel", e => {
-        e.preventDefault();
-        const rect = vp.getBoundingClientRect();
-        let dy = e.deltaY;
-        if (e.deltaMode === 1) dy *= 28;
-        else if (e.deltaMode === 2) dy *= 200;
-        const factor = Math.min(1.06, Math.max(0.94, Math.exp(-dy * 0.00042)));
-        mmZoom(factor, e.clientX - rect.left, e.clientY - rect.top);
-      }, { passive: false });
-      vp.addEventListener("dblclick", e => {
-        if (!e.target.closest(".mm-node") && !e.target.closest("button")) mmFit();
-      });
-    })();
-
-    requestAnimationFrame(() => { layoutMindMap(); mmFit(); });
-    window.addEventListener("resize", () => { if (document.getElementById("tab-mindmap").classList.contains("active")) mmFit(); });
 
     /* ===== Active-Recall Flashcards & Vocab ===== */
     let fcOrder = FLASHCARDS.map((_, i) => i);
@@ -2232,23 +1570,6 @@
         const inp = activePanel && activePanel.querySelector("input[type='search']");
         if (inp) inp.focus();
       }
-      if (document.getElementById("tab-mindmap").classList.contains("active")) {
-        if (e.key === "Escape") {
-          const wrap = document.getElementById("mmGraphicWrap");
-          if (document.fullscreenElement === wrap || wrap.classList.contains("mm-fullscreen") || mmInFs) {
-            mmToggleFullscreen();
-            return;
-          }
-          if (Date.now() - mmLastFsExitAt < 600) return;
-          if (mmFocusedBranchId) { mmClearFocus(); return; }
-        }
-        if ((e.key === "f" || e.key === "F") && !e.target.closest(".mm-node")) {
-          mmToggleFullscreen(); return;
-        }
-        if (e.key === "+" || e.key === "=") { mmZoom(1.16); return; }
-        if (e.key === "-") { mmZoom(0.86); return; }
-        if (e.key === "0") { mmFit(); return; }
-      }
       if (document.getElementById("tab-vocab").classList.contains("active")) {
         if (e.code === "Space") { e.preventDefault(); flipCard(); }
         if (e.key === "ArrowRight") fcMove(1);
@@ -2262,6 +1583,8 @@
         }
       }
     });
+
+    renderDone();
 
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("../sw.js").catch(() => {});

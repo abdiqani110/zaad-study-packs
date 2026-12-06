@@ -274,6 +274,45 @@
     .prog-stats { display: flex; gap: 12px; flex-wrap: wrap; }
     .prog-stats strong { color: var(--text); }
 
+    .ayah-links { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); }
+    .ayah-links > summary { cursor: pointer; list-style: none; min-height: 44px; padding: 8px 14px; display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--mint); }
+    .ayah-links > summary::-webkit-details-marker { display: none; }
+    .ayah-links > summary::before { content: "+"; display: inline-flex; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--mint); align-items: center; justify-content: center; font-size: 0.9rem; }
+    .ayah-links[open] > summary::before { content: "−"; }
+    .al-sum-ar { font-family: "IBM Plex Sans Arabic", sans-serif; }
+    .al-count { margin-inline-start: auto; font-size: 0.75rem; background: rgba(56, 211, 153, 0.14); border-radius: 999px; padding: 2px 9px; }
+    .al-list { list-style: none; margin: 0; padding: 0 14px 10px; }
+    .al-item { padding: 12px 0; border-top: 1px solid var(--line); }
+    .al-ref { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-family: "IBM Plex Sans Arabic", sans-serif; }
+    .al-ref-name { font-weight: 700; color: var(--gold); }
+    .al-explains { font-size: 0.78rem; color: var(--muted); }
+    .al-ayah { font-family: "Amiri", serif; font-size: calc(1.22rem * var(--ar-scale)); line-height: 2; margin: 6px 0; }
+    .al-why { margin: 0 0 8px; font-size: 0.92rem; }
+    .al-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .al-src { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; }
+    .al-src-sheikh { color: var(--mint); border-color: rgba(56, 211, 153, 0.4); }
+    .al-src-adwa { color: var(--gold); border-color: rgba(234, 179, 77, 0.4); }
+    .al-src-ibnkathir { color: var(--blue); border-color: rgba(96, 165, 250, 0.4); }
+    a.al-time:hover { color: var(--mint); }
+    .al-lesson { margin-inline-start: auto; font-size: 0.8rem; font-weight: 700; color: var(--mint); text-decoration: none; }
+
+    .done-row { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 0 0 14px; position: relative; z-index: 1; }
+    .done-btn {
+      min-height: 46px; padding: 8px 16px 8px 10px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px; font-family: inherit; font-weight: 700; font-size: 0.95rem;
+      border: 1.5px dashed var(--mint); background: transparent; color: var(--text);
+    }
+    .done-btn:hover { background: rgba(56, 211, 153, 0.08); }
+    .done-box { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--mint); display: inline-flex; align-items: center; justify-content: center; color: transparent; }
+    .done-btn[aria-pressed="true"] { border-style: solid; background: rgba(56, 211, 153, 0.14); color: var(--mint); }
+    .done-btn[aria-pressed="true"] .done-box { background: var(--mint); color: #062b1f; }
+    .done-ar { font-family: "IBM Plex Sans Arabic", sans-serif; font-weight: 600; opacity: 0.85; }
+    .done-status { font-size: 0.86rem; color: var(--muted); }
+    .done-status .late { color: var(--gold); font-weight: 700; }
+    .done-status .ontime { color: var(--mint); font-weight: 700; }
+    .done-edit { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+    .done-edit input { min-height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); color: var(--text); font-family: inherit; padding: 4px 8px; }
+
     /* Navigation Tabs (Desktop) & Bottom Dock (Mobile) */
     .tabs {
       display: flex;
@@ -377,7 +416,7 @@
       .split-toggle-btn { display: none !important; }
     }
 
-    /* Mind Map (Mind-Elixir Pro) */
+    /* Big-picture outline (Sawirka Guud) */
     .mm-toolbar {
       display: flex;
       gap: 8px;
@@ -455,189 +494,12 @@
     .kind-division, .kind-main_idea { color: var(--blue); }
     .kind-example { color: var(--orange); }
 
-    .mm-viewport {
-      position: relative;
-      width: 100%;
-      height: clamp(460px, 66vh, 680px);
-      background:
-        radial-gradient(circle at 50% 45%, rgba(56, 211, 153, 0.06), transparent 65%),
-        radial-gradient(var(--line) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px;
-      background-color: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      overflow: hidden;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-      box-shadow: var(--shadow);
-    }
-    .mm-viewport.panning { cursor: grabbing; }
-    .mm-hud {
-      position: absolute;
-      inset-block-end: 12px;
-      inset-inline-end: 12px;
-      z-index: 15;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      opacity: 0.96;
-    }
-    .mm-hud button {
-      min-width: 36px;
-      min-height: 36px;
-      padding: 0 9px;
-      border: 0;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-    .mm-hud button:hover { background: var(--raised); color: var(--mint); }
-    .mm-hud-sep { width: 1px; height: 20px; background: var(--line); }
-    .mm-focus-pill {
-      position: absolute;
-      inset-block-start: 12px;
-      inset-inline-start: 12px;
-      z-index: 15;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1.5px solid var(--mint);
-      box-shadow: var(--shadow-sm);
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .mm-focus-pill.show { display: inline-flex; }
-    .mm-focus-pill button {
-      border: 0;
-      background: var(--mint);
-      color: var(--on-mint);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .mm-graphic-wrap.mm-fullscreen,
-    .mm-graphic-wrap:fullscreen {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: var(--bg);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100vw;
-      height: 100vh;
-    }
-    .mm-graphic-wrap.mm-fullscreen .mm-viewport,
-    .mm-graphic-wrap:fullscreen .mm-viewport {
-      flex: 1 1 auto;
-      height: auto;
-      min-height: 300px;
-    }
-    .mm-graphic-wrap.mm-fullscreen .mm-inspector,
-    .mm-graphic-wrap:fullscreen .mm-inspector {
-      margin-top: 0;
-      flex-shrink: 0;
-    }
-    .mm-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-    .mm-wires { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
-    .mm-node {
-      position: absolute;
-      border-radius: 14px;
-      padding: 10px 13px;
-      background: var(--raised);
-      border: 1.5px solid var(--line);
-      box-shadow: var(--shadow-sm);
-      max-width: 300px;
-      min-width: 150px;
-      cursor: pointer;
-      transition: box-shadow 150ms ease, border-color 150ms ease, opacity 180ms ease;
-    }
-    .mm-node:hover, .mm-node.selected {
-      border-color: var(--mint);
-      box-shadow: 0 0 0 2.5px rgba(56, 211, 153, 0.34);
-    }
-    .mm-node.dimmed { opacity: 0.24; }
-    .mm-node.matched {
-      box-shadow: 0 0 0 3px rgba(234, 179, 77, 0.55);
-      border-color: var(--gold) !important;
-    }
-    .mm-node.root-node {
-      background: linear-gradient(145deg, #102B27, #13253C);
-      border: 2px solid var(--mint);
-      max-width: 325px;
-      text-align: center;
-      padding: 15px 20px;
-    }
-    html[data-theme="light"] .mm-node.root-node {
-      background: linear-gradient(145deg, #E5F4EE, #E7EFFA);
-    }
-    .mm-node.lvl1 { font-weight: 700; border-width: 2px; }
-    .mm-node-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
-    .mm-node-ar {
-      font-size: calc(1.06rem * var(--ar-scale));
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--text);
-    }
-    .mm-node.root-node .mm-node-ar { font-size: calc(1.24rem * var(--ar-scale)); }
-    .mm-node-so { font-size: 0.8rem; color: var(--muted); line-height: 1.38; margin-top: 3px; }
-    .mm-toggle, .mm-focus-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 26px;
-      height: 24px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0 7px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .mm-focus-btn { color: var(--muted); }
-    .mm-focus-btn:hover, .mm-toggle:hover { color: var(--mint); border-color: var(--mint); }
-
-    .mm-inspector {
-      margin-top: 10px;
-      padding: 14px 18px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .mm-inspector-path { font-size: 0.79rem; color: var(--muted); margin-bottom: 5px; }
-
     /* Outline fallback */
+    .mm-intro { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; }
+    #mmOutlineWrap .mm-hit { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+    #mmOutlineWrap .mm-dim { opacity: 0.38; }
     .mm-outline-wrap { display: none; }
     .mm-outline-wrap.show { display: block; }
-    .mm-graphic-wrap.hide { display: none; }
     .mm-root-card {
       background: var(--surface);
       border: 1.5px solid var(--mint);
@@ -923,7 +785,7 @@
 
     @media print {
       body { background: #fff !important; color: #111 !important; }
-      .topbar, .tabs, .mobile-dock, .mm-toolbar, .mm-search-row, .mm-graphic-wrap, .mm-inspector, .fc-controls, .fc-rate-row, .sec-done-btn, .ctrl-btn, .search-input, .search-box, .score-bar { display: none !important; }
+      .topbar, .tabs, .mobile-dock, .mm-toolbar, .mm-search-row, .mm-legend, .done-btn, .done-edit, .fc-controls, .fc-rate-row, .sec-done-btn, .ctrl-btn, .search-input, .search-box, .score-bar { display: none !important; }
       .panel { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
       .mm-outline-wrap { display: block !important; }
       .card, .quiz-card { box-shadow: none !important; border-color: #ccc !important; background: #fff !important; color: #111 !important; }
@@ -951,12 +813,22 @@
       <div class="meta-row">
         <span class="badge mint">L09</span>
         <span class="badge">تفسير القرآن (الأجزاء ١-٦)</span>
-        <span class="badge gold">Kitab: <bdi dir="rtl">— (درس تفسير مباشر من المصحف؛ المراجع بالآيات والدقائق)</bdi></span>
+        
         <span class="badge">1:00:02</span>
-        <span class="badge">2023-12-16</span>
+        <span class="badge gold" title="Jadwalka rasmiga ah · الموعد الرسمي"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Sabti · Toddobaadka 3 · 5 Dis</span><bdi dir="rtl">· السبت · الأسبوع ٣</bdi></span>
       </div>
       <h1 class="ar-title" dir="rtl">تفسير سورة البقرة: الآيات ٧٥–١٠٣ (أخلاق اليهود والسحر)</h1>
       <p class="subtitle" dir="ltr">Casharka 4aad ee Tafsiirka: Suuratul Baqara, aayadaha 75–103 (dabeecadaha Yahuudda iyo sixirka) · Sheikh Maxamed Sheekh Cumar Dirir</p>
+      <div class="done-row" id="doneRow">
+        <button class="done-btn" id="doneBtn" type="button" aria-pressed="false" onclick="toggleLessonDone()">
+          <span class="done-box" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="done-lbl"><span id="doneLblSo">Calaamadee: Waa qaatay</span> <bdi dir="rtl" class="done-ar" id="doneLblAr">أتممتُ الدرس</bdi></span>
+        </button>
+        <span class="done-status" id="doneStatus" aria-live="polite"></span>
+        <label class="done-edit" id="doneEdit" hidden><span>Taariikhda · التاريخ</span>
+          <input type="date" id="doneDate" onchange="changeDoneDate(this.value)">
+        </label>
+      </div>
       <div class="hero-progress">
         <div class="prog-track" aria-hidden="true"><div class="prog-fill" id="heroProgFill"></div></div>
         <div class="prog-stats" id="heroProgStats">
@@ -968,7 +840,7 @@
     </header>
 
     <nav class="tabs" role="tablist" aria-label="Study sections">
-      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-mindmap" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>1. Mind Map</span></button>
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-mindmap" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>1. Sawirka Guud</span></button>
       <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-somali" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>2. Somali Summary</span></button>
       <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-arabic" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>3. الملخص العربي</span></button>
       <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-vocab" data-tab="vocab" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="16" height="13" rx="2"/><path d="M7 3h13a2 2 0 0 1 2 2v10"/></svg><span>4. Vocab &amp; Cards (34/27)</span></button>
@@ -978,25 +850,11 @@
 
     <main id="mainContent">
     <section id="tab-mindmap" class="panel active" role="tabpanel">
-      <div class="mm-toolbar">
-        <div class="mm-toolbar-group">
-          <button class="ctrl-btn active" id="btnGraphicView" type="button" onclick="setMindmapMode('graphic')">Graphic Branches</button>
-          <button class="ctrl-btn" id="btnOutlineView" type="button" onclick="setMindmapMode('outline')">Outline Cards</button>
-          <button class="ctrl-btn" type="button" onclick="mmToggleLayout()" id="btnLayout">Both Sides ↔</button>
-          <button class="ctrl-btn" type="button" onclick="mmClearFocus()" id="btnUnfocus" style="display:none;">Exit Focus</button>
-        </div>
-        <div class="mm-toolbar-group" id="mmGraphicControls">
-          <button class="ctrl-btn sm" type="button" onclick="mmExpandAll(true)">Expand All</button>
-          <button class="ctrl-btn sm" type="button" onclick="mmExpandAll(false)">Collapse Sub</button>
-          <button class="ctrl-btn sm" type="button" onclick="mmExportSVG()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>SVG</span></button>
-          <button class="ctrl-btn sm" id="btnFullscreen" type="button" onclick="mmToggleFullscreen()" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>Fullscreen</span></button>
-        </div>
-      </div>
-
+      <p class="mm-intro" dir="ltr">Sawirka guud ee casharka: qaybaha waaweyn iyo waxa ku hoos jira. Taabo qayb si aad u furto ama u xirto. · <bdi dir="rtl">الصورة الكبرى للدرس</bdi></p>
       <div class="mm-search-row">
         <div class="search-box">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input class="search-input" id="mmSearch" type="search" placeholder="Search Mind Map nodes (Arabic or Somali)..." oninput="filterMindMap(this.value)">
+          <input class="search-input" id="mmSearch" type="search" placeholder="Raadi · ابحث (Arabic or Somali)..." oninput="filterMindMap(this.value)">
         </div>
         <span class="badge" id="mmSearchCount" style="display:none;"></span>
       </div>
@@ -1011,36 +869,7 @@
         <button type="button" class="mm-tag mm-legend-btn kind-example" onclick="toggleKindFilter('example', this)">مثال / Example</button>
       </div>
 
-      <div id="mmGraphicWrap" class="mm-graphic-wrap">
-        <div class="mm-viewport" id="mmViewport" role="region" aria-label="Interactive Lesson Mind Map Canvas">
-          <div class="mm-focus-pill" id="mmFocusPill">
-            <span id="mmFocusLabel">Branch Focus</span>
-            <button type="button" onclick="mmClearFocus()">Exit Focus</button>
-          </div>
-          <div class="mm-world" id="mmWorld">
-            <svg class="mm-wires" id="mmWires"></svg>
-          </div>
-          <div class="mm-hud" role="toolbar" aria-label="Mind map zoom and view controls">
-            <button type="button" onclick="mmZoom(0.90)" aria-label="Zoom out" title="Zoom out (−)">−</button>
-            <button type="button" id="mmZoomPct" onclick="mmResetZoom()" aria-label="Reset zoom to 100 percent" title="Reset zoom to 100%">100%</button>
-            <button type="button" onclick="mmZoom(1.11)" aria-label="Zoom in" title="Zoom in (+)">+</button>
-            <span class="mm-hud-sep" aria-hidden="true"></span>
-            <button type="button" onclick="mmFit()" aria-label="Fit entire mind map" title="Fit to screen">Fit</button>
-            <button type="button" id="mmHudFsBtn" onclick="mmToggleFullscreen()" aria-label="Toggle fullscreen mind map" title="Fullscreen (F)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
-          </div>
-        </div>
-        <div class="mm-inspector" id="mmInspector" aria-live="polite">
-          <div style="flex:1 1 320px;">
-            <div class="mm-inspector-path" id="mmInspPath">Click or Tab to a node to inspect · Double-click a main branch to focus · Mouse wheel or pinch to zoom.</div>
-            <div class="ar-body" dir="rtl" id="mmInspAr" style="font-weight:700;"></div>
-            <div dir="ltr" id="mmInspSo" style="color:var(--blue);font-size:0.97rem;font-weight:600;margin-top:2px;"></div>
-            <div dir="ltr" id="mmInspSummary" style="color:var(--muted);font-size:0.92rem;margin-top:4px;"></div>
-          </div>
-          <div id="mmInspActions" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-        </div>
-      </div>
-
-      <div id="mmOutlineWrap" class="mm-outline-wrap">
+      <div id="mmOutlineWrap" class="mm-outline-wrap show">
         <div class="mm-outline-root"><div class="mm-root-card"><div class="ar-title" dir="rtl">تفسير سورة البقرة ٧٥–١٠٣</div><div class="so-sub" dir="ltr">Al-Baqara 75–103: dabeecadaha Yahuudda</div><p class="so-sub" dir="ltr" style="margin-top:8px;">Aayadaha 75–103 waxay sii wadaan qisada Banii Israa&#x27;iil: sababta aan loo rajayn karin iimaankooda (75–77), caamadooda iyo culimadooda (78–79), sheegashadooda <bdi dir="rtl" class="ar-inline">«maalmo tirsan»</bdi> (80–82), ballantii Alle ka qaaday (83–86), sida ay rusushii u diideen (87–93), jacaylka ay nolosha u qabaan (94–96), cadaawadda Jibriil (97–101) iyo sidii ay kitaabka u tuureen oo sixir u raaceen (101–103).</p></div><div class="mm-outline-grid"><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">١. لا تطمعوا في إيمانهم (٧٥–٧٧)</span></div><span class="mm-so" dir="ltr">1. Ha ka filanina inay rumeeyaan (75–77)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿يَسْمَعُونَ كَلَامَ اللَّهِ ثُمَّ يُحَرِّفُونَهُ مِنْ بَعْدِ مَا عَقَلُوهُ وَهُمْ يَعْلَمُونَ﴾</span></div><span class="mm-leaf-so" dir="ltr">Waxay maqli jireen hadalka Alle, ka dibna way beddeli jireen iyagoo garanaya</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">عقيدة</span><span class="mm-leaf-ar" dir="rtl">﴿يَسْمَعُونَ كَلَامَ اللَّهِ﴾ ردٌّ على المعتزلة: القرآن كلام الله غير مخلوق</span></div><span class="mm-leaf-so" dir="ltr">Aayaddu waxay burisaa sheegashada Muctasilada ee ah in Qur&#x27;aanku makhluuq yahay</span></li><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">نفاق</span><span class="mm-leaf-ar" dir="rtl">﴿أَتُحَدِّثُونَهُمْ بِمَا فَتَحَ اللَّهُ عَلَيْكُمْ لِيُحَاجُّوكُمْ بِهِ﴾</span></div><span class="mm-leaf-so" dir="ltr">Waxay isku dardaarami jireen: <bdi dir="rtl" class="ar-inline">«sifada Nabiga ha u sheegina mu&#x27;miniinta»</bdi></span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تزكية</span><span class="mm-leaf-ar" dir="rtl">﴿يَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ﴾ — راقب نظر الله لا نظر الناس</span></div><span class="mm-leaf-so" dir="ltr">Addoonka mu&#x27;minka ah wuxuu ka fiirsadaa isha Alle, ma aha isha dadka</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٢. الأميون والكتبة (٧٨–٧٩)</span></div><span class="mm-so" dir="ltr">2. Caamada iyo culimada beddelay kitaabka (78–79)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">«الأمّي»: لا يقرأ ولا يكتب — مدحٌ في حق النبي ﷺ وحده، ونقصٌ في غيره</span></div><span class="mm-leaf-so" dir="ltr">Ummiyadu waa ammaan Nabiga ﷺ keliya; dadka kale waa dhaliil</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">فرق</span><span class="mm-leaf-ar" dir="rtl">«الأماني»: رجاءٌ بلا عمل؛ أما «الرجاء» فمعه عمل</span></div><span class="mm-leaf-so" dir="ltr">Amaani = rajo camal la&#x27;aan ah (waa la diiday); raja = rajo camal leh (waa la ogol yahay)</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿فَوَيْلٌ لِلَّذِينَ يَكْتُبُونَ الْكِتَابَ بِأَيْدِيهِمْ ثُمَّ يَقُولُونَ هَٰذَا مِنْ عِنْدِ اللَّهِ لِيَشْتَرُوا بِهِ ثَمَنًا قَلِيلًا﴾</span></div><span class="mm-leaf-so" dir="ltr">Halaag kuwa gacmahooda ku qora kitaabka, kana dhiga <bdi dir="rtl" class="ar-inline">«waxyi»</bdi> si ay lacag yar ugu helaan</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">قاعدة</span><span class="mm-leaf-ar" dir="rtl">تحريف اللفظ وتحريف المعنى كلاهما مذموم</span></div><span class="mm-leaf-so" dir="ltr">Diinta in gacmaha lagu beddelo iyo in macnaha lagu beddelo waa isku mid</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٣. دعوى «أيامًا معدودة» (٨٠–٨٢)</span></div><span class="mm-so" dir="ltr">3. Sheegashada <bdi dir="rtl" class="ar-inline">«maalmo tirsan»</bdi> (80–82)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">دعوى</span><span class="mm-leaf-ar" dir="rtl">﴿لَنْ تَمَسَّنَا النَّارُ إِلَّا أَيَّامًا مَعْدُودَةً﴾ — الأربعون يومًا التي عبدوا فيها العجل</span></div><span class="mm-leaf-so" dir="ltr">Waxay yiraahdeen: naartu waxay na taabanaysaa afartankii maalmood ee aan dibiga caabudnay uun</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">لغة</span><span class="mm-leaf-ar" dir="rtl">«بلى» تُبطل النفي السابق</span></div><span class="mm-leaf-so" dir="ltr"><bdi dir="rtl" class="ar-inline">«بلى»</bdi> waxay burisaa diidmadii hore: haa, way idin taabanaysaa</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">عقيدة</span><span class="mm-leaf-ar" dir="rtl">﴿وَأَحَاطَتْ بِهِ خَطِيئَتُهُ﴾ = الكفر عند أهل السنة، خلافًا للخوارج</span></div><span class="mm-leaf-so" dir="ltr">Khawaarijtu waxay ka qaateen: dembi-gale kasta naarta ha ku waaro. Ahlus-Sunnadu: waa gaalnimo, ku dhimasho toobad la&#x27;aan</span></li><li class="mm-leaf" data-kind="main_idea"><div class="mm-leaf-top"><span class="mm-tag kind-main_idea">خلاصة</span><span class="mm-leaf-ar" dir="rtl">الناس فريقان: أصحاب النار وأصحاب الجنة — والاختيار في الدنيا</span></div><span class="mm-leaf-so" dir="ltr">Labada koox uun baa jira; kaarka halkan (adduunka) ayaa laga qaataa</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٤. الميثاق: أصول الدين المشتركة (٨٣)</span></div><span class="mm-so" dir="ltr">4. Ballanta: aasaaska diimaha (83)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">بلاغة</span><span class="mm-leaf-ar" dir="rtl">﴿لَا تَعْبُدُونَ﴾ خبرٌ بمعنى الطلب: لا تعبدوا</span></div><span class="mm-leaf-so" dir="ltr">Lafdigu waa war, macnuhuse waa amar: ha caabudina Alle mooyee</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿لَا تَعْبُدُونَ إِلَّا اللَّهَ وَبِالْوَالِدَيْنِ إِحْسَانًا وَذِي الْقُرْبَىٰ وَالْيَتَامَىٰ وَالْمَسَاكِينِ وَقُولُوا لِلنَّاسِ حُسْنًا وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ﴾</span></div><span class="mm-leaf-so" dir="ltr">Ku dhowaad siddeed amar oo aan la nasakhin: xidhiidhka Alle, waalidka, xigtada iyo bulshada</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">اليتيم: من مات أبوه قبل البلوغ — «لا يُتْمَ بعد احتلام»</span></div><span class="mm-leaf-so" dir="ltr">Agoon waa qofka yar ee aabbihii dhintay ka hor qaangaarka; qaangaar ka dib agoonnimo ma jirto</span></li><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">أدب</span><span class="mm-leaf-ar" dir="rtl">«الناس» يشمل المسلم والكافر — «الكلمة الطيبة صدقة»</span></div><span class="mm-leaf-so" dir="ltr">Hadalka wanaagsan waa dadka oo dhan; tusaalaha <bdi dir="rtl" class="ar-inline">«السام عليكم»</bdi> iyo <bdi dir="rtl" class="ar-inline">«وعليك»</bdi></span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٥. ميثاق الدماء والإيمان ببعض الكتاب (٨٤–٨٦)</span></div><span class="mm-so" dir="ltr">5. Ballanta dhiigga iyo rumaynta qayb ka mid ah kitaabka (84–86)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">ميثاق</span><span class="mm-leaf-ar" dir="rtl">﴿لَا تَسْفِكُونَ دِمَاءَكُمْ وَلَا تُخْرِجُونَ أَنْفُسَكُمْ مِنْ دِيَارِكُمْ﴾</span></div><span class="mm-leaf-so" dir="ltr">Saddex ballan: ha is dilina, ha is barakicinina, maxaabiistiinnana fura</span></li><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">تاريخ</span><span class="mm-leaf-ar" dir="rtl">قريظة والنضير وقينقاع مع الأوس والخزرج</span></div><span class="mm-leaf-so" dir="ltr">Qabaa&#x27;ilka Yahuudda ee Madiina waxay la safteen Aws iyo Khasraj, wayna is dileen</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">عقيدة</span><span class="mm-leaf-ar" dir="rtl">﴿أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ وَتَكْفُرُونَ بِبَعْضٍ﴾ — الأعمال من مسمى الإيمان</span></div><span class="mm-leaf-so" dir="ltr">Camalka (fidinta maxaabiista) waxaa loogu yeeray <bdi dir="rtl" class="ar-inline">«iimaan»</bdi>: camalku wuxuu ka mid yahay iimaanka</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تنبيه</span><span class="mm-leaf-ar" dir="rtl">الخطاب يتناول هذه الأمة أيضًا</span></div><span class="mm-leaf-so" dir="ltr">Ummaddan muslimka ahna waa laga doonayaa: ha is dilin, maxaabiistaadana fur</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٦. موقفهم من الرسل والقرآن (٨٧–٩١)</span></div><span class="mm-so" dir="ltr">6. Sida ay rusushii iyo Qur&#x27;aanka u diideen (87–91)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿أَفَكُلَّمَا جَاءَكُمْ رَسُولٌ بِمَا لَا تَهْوَى أَنْفُسُكُمُ اسْتَكْبَرْتُمْ فَفَرِيقًا كَذَّبْتُمْ وَفَرِيقًا تَقْتُلُونَ﴾</span></div><span class="mm-leaf-so" dir="ltr">Markasta oo rasuul yimaado: koox waad beenisaan, koox waad dishaan</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">لغة</span><span class="mm-leaf-ar" dir="rtl">«تقتلون» مضارع: استمرار قتل الأنبياء؛ ﴿فَقَلِيلًا مَا يُؤْمِنُونَ﴾: «ما» للتقليل أو للنفي; «روح القدس» = جبريل</span></div><span class="mm-leaf-so" dir="ltr">Fal joogto ah; <bdi dir="rtl" class="ar-inline">«ما»</bdi> = in aad u yar ama midna; Ruuxul-Qudus waa Jibriil</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">لغة</span><span class="mm-leaf-ar" dir="rtl">«كلّما» تفيد التكرار</span></div><span class="mm-leaf-so" dir="ltr"><bdi dir="rtl" class="ar-inline">«كلّما»</bdi> = markasta; dabeecad joogto ah</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">﴿قُلُوبُنَا غُلْفٌ﴾ = عليها أغطية لا تفقه</span></div><span class="mm-leaf-so" dir="ltr"><bdi dir="rtl" class="ar-inline">«Qalbiyadayadu waa xiran yihiin»</bdi>: jawaabta kibirka iyo jees-jeeska</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">﴿يَسْتَفْتِحُونَ عَلَى الَّذِينَ كَفَرُوا﴾ = يستنصرون بالنبي المنتظر</span></div><span class="mm-leaf-so" dir="ltr">Ka hor Islaamka waxay Alle ka baryi jireen gargaar Nabiga la sugayo; markuu yimid way diideen</span></li><li class="mm-leaf" data-kind="main_idea"><div class="mm-leaf-top"><span class="mm-tag kind-main_idea">سبب</span><span class="mm-leaf-ar" dir="rtl">﴿بَغْيًا أَنْ يُنَزِّلَ اللَّهُ مِنْ فَضْلِهِ﴾ — الحسد سبب الكفر</span></div><span class="mm-leaf-so" dir="ltr">Xasad: Nabigu Carab buu ahaa, ma ahayn Yahuudi</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">تفسير</span><span class="mm-leaf-ar" dir="rtl">﴿فَبَاءُوا بِغَضَبٍ عَلَىٰ غَضَبٍ﴾</span></div><span class="mm-leaf-so" dir="ltr">Cadho kore oo cadho kale ku saaran: tii anbiyada dilka iyo tii Nabi Muxammad ﷺ diidmadiisa</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٧. العجل والطور وحب الحياة (٩٢–٩٦)</span></div><span class="mm-so" dir="ltr">7. Dibiga, buurta iyo jacaylka nolosha (92–96)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">قاعدة</span><span class="mm-leaf-ar" dir="rtl">﴿خُذُوا مَا آتَيْنَاكُمْ بِقُوَّةٍ﴾ — ﴿قَالُوا سَمِعْنَا وَعَصَيْنَا﴾</span></div><span class="mm-leaf-so" dir="ltr">Diintu dadaal bay u baahan tahay; mu&#x27;miniintu waxay yiraahdaan <bdi dir="rtl" class="ar-inline">﴿سَمِعْنَا وَأَطَعْنَا﴾</bdi></span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">﴿وَأُشْرِبُوا فِي قُلُوبِهِمُ الْعِجْلَ﴾ = خالط حبُّه قلوبهم</span></div><span class="mm-leaf-so" dir="ltr">Jacaylka dibiga ayaa qalbigooda la cabsiiyay sidii biyo</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">تحدي</span><span class="mm-leaf-ar" dir="rtl">﴿فَتَمَنَّوُا الْمَوْتَ إِنْ كُنْتُمْ صَادِقِينَ﴾ — ﴿وَلَنْ يَتَمَنَّوْهُ أَبَدًا﴾</span></div><span class="mm-leaf-so" dir="ltr">Haddii jannadu idiin gaar tahay, geeri codsada; weligood ma codsan doonaan</span></li><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">واقع</span><span class="mm-leaf-ar" dir="rtl">﴿وَلَتَجِدَنَّهُمْ أَحْرَصَ النَّاسِ عَلَىٰ حَيَاةٍ﴾ — تنكير «حياة» للتعظيم</span></div><span class="mm-leaf-so" dir="ltr">Dadka ugu nolol jecel, xataa ka badan mushrikiinta; <bdi dir="rtl" class="ar-inline">﴿يَوَدُّ أَحَدُهُمْ لَوْ يُعَمَّرُ أَلْفَ سَنَةٍ﴾</bdi></span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">﴿وَمَا هُوَ بِمُزَحْزِحِهِ مِنَ الْعَذَابِ﴾ = بمُنقِذه</span></div><span class="mm-leaf-so" dir="ltr">Kun sano oo cimri ah kama badbaadiso cadaabka</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٨. عداوة جبريل ونبذ الكتاب (٩٧–١٠١)</span></div><span class="mm-so" dir="ltr">8. Cadaawadda Jibriil iyo tuurista kitaabka (97–101)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">سبب النزول</span><span class="mm-leaf-ar" dir="rtl">قالوا: جبريل عدوّنا يأتي بالعذاب، ولو كان ميكائيل لآمنّا</span></div><span class="mm-leaf-so" dir="ltr">Waxay yiraahdeen: Jibriil waa cadowgayaga; Mikaa&#x27;iil (roobka iyo rizqiga) hadduu ahaan lahaa waan raaci lahayn</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿مَنْ كَانَ عَدُوًّا لِلَّهِ وَمَلَائِكَتِهِ وَرُسُلِهِ وَجِبْرِيلَ وَمِيكَالَ فَإِنَّ اللَّهَ عَدُوٌّ لِلْكَافِرِينَ﴾</span></div><span class="mm-leaf-so" dir="ltr">Cidda malag nacda Alle ayaa cadow u ah</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">قاعدة</span><span class="mm-leaf-ar" dir="rtl">﴿نَبَذَ فَرِيقٌ مِنَ الَّذِينَ أُوتُوا الْكِتَابَ كِتَابَ اللَّهِ وَرَاءَ ظُهُورِهِمْ﴾</span></div><span class="mm-leaf-so" dir="ltr">Waxay ku qurxiyeen dahab iyo xariir, haddana Alle wuxuu ku tilmaamay <bdi dir="rtl" class="ar-inline">«tuuray»</bdi> maxaa yeelay kuma camal falin</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تنبيه</span><span class="mm-leaf-ar" dir="rtl">العبرة بالعمل لا بالقول — «كتاب-xore» / «loox-tuur»</span></div><span class="mm-leaf-so" dir="ltr">Qur&#x27;aanka haddii masaajidka lagu dhigo, suuqa iyo guriga iyo xafiiskana ka maqan yahay, taasi waa tuuris</span></li><li class="mm-leaf" data-kind="main_idea"><div class="mm-leaf-top"><span class="mm-tag kind-main_idea">سنة</span><span class="mm-leaf-ar" dir="rtl">إذا نُبذ الكتاب: عقيدةً حلّ محلّه السحر والخرافة، وسلوكًا حلّت القوانين والأعراف</span></div><span class="mm-leaf-so" dir="ltr">Rumaynta: sixir iyo khuraafaad; dhaqanka: qawaaniin iyo xeerar</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٩. السحر وهاروت وماروت (١٠٢–١٠٣)</span></div><span class="mm-so" dir="ltr">9. Sixirka iyo Haaruut iyo Maaruut (102–103)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿وَاتَّبَعُوا مَا تَتْلُو الشَّيَاطِينُ عَلَىٰ مُلْكِ سُلَيْمَانَ وَمَا كَفَرَ سُلَيْمَانُ﴾</span></div><span class="mm-leaf-so" dir="ltr">Markii kitaabka la tuuray, khuraafaad iyo sixir ayaa beddelay; Nabi Sulaymaan ma gaaloobin</span></li><li class="mm-leaf" data-kind="main_idea"><div class="mm-leaf-top"><span class="mm-tag kind-main_idea">تفسير</span><span class="mm-leaf-ar" dir="rtl">الملكان ببابل (أرض بالعراق) أُنزلا ابتلاءً ليُعلِّما الناس الفرق بين السحر والمعجزة</span></div><span class="mm-leaf-so" dir="ltr">Labada malag waxay sixirka u bari jireen si looga digo oo loo kala garto mucjisada iyo sixirka</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">حكم</span><span class="mm-leaf-ar" dir="rtl">﴿إِنَّمَا نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ﴾ — تعلُّم السحر والعمل به كفر</span></div><span class="mm-leaf-so" dir="ltr">Sixirka barashadiisa iyo ku dhaqankiisa waa gaalnimo; qofka u taga faaliyaha iyo saaxirka</span></li><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">أنواع</span><span class="mm-leaf-ar" dir="rtl">سحر التفريق وسحر المحبة («madiido») و«لقمة الحجر»</span></div><span class="mm-leaf-so" dir="ltr">Noocyada sixirka: kala-kaxeyn, is-jeclaysiin iyo raad-qaad</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">عقيدة</span><span class="mm-leaf-ar" dir="rtl">﴿وَمَا هُمْ بِضَارِّينَ بِهِ مِنْ أَحَدٍ إِلَّا بِإِذْنِ اللَّهِ﴾</span></div><span class="mm-leaf-so" dir="ltr">Sixirku waxba ma yeelo Alle qadartiis la&#x27;aanteed; adkaarta iyo magan-galka Alle</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">قاعدة</span><span class="mm-leaf-ar" dir="rtl">﴿مَا لَهُ فِي الْآخِرَةِ مِنْ خَلَاقٍ﴾ — العلم ثلاثة: ممدوح (الوحي)، ومذموم (السحر)، وعلم دنيوي يُمدح ما لم يخالف الدين</span></div><span class="mm-leaf-so" dir="ltr">Cilmigu waa saddex: la ammaano (waxyiga), la caayo (sixirka), iyo cilmi maaddi ah oo la ammaano haddaanu diinta ka hor imaan</span></li></ul></div></details></div></div>
       </div>
     </section>
@@ -1055,7 +884,7 @@
           <h3>Sawirka Guud ee Casharka (The Big Picture)</h3>
           <div class="prose-so" dir="ltr"><p>Casharkan wuxuu sii wadaa qisada Banii Israa&#x27;iil, isagoo muujinaya dabeecadahooda si ummaddan looga digo. Alle wuxuu mu&#x27;miniinta u sheegay inaanay rajayn karin iimaanka Yahuudda: waxay maqli jireen hadalka Alle, ka dibna way beddeli jireen iyagoo garanaya (75–77). Caamadoodu waa ummiyiin ku nool <bdi dir="rtl" class="ar-inline">«amaani»</bdi> (rajo camal la&#x27;aan ah), culimadooduna gacmahooda ayay kitaabka ku qori jireen (78–79). Waxay sheegteen in naartu taabanayso <bdi dir="rtl" class="ar-inline">«maalmo tirsan»</bdi> uun, Allena wuxuu dejiyay qaacidada: naarta waxaa ku waaraya cidda gaalnimadu koobtay, jannadana mu&#x27;miniinta camalka fiican falay (80–82).</p><p>Ka dib wuxuu soo bandhigay ballantii laga qaaday (83–86): towxiid, waalid u samafal, xigto, agoon, masaakiin, hadal wanaagsan, salaad iyo zako, iyo inaanay is dilin, is barakicin, laakiin maxaabiistooda furtaan. Way jebiyeen, waxayna rumeeyeen qayb kitaabka ka mid ah, qayb kalena way ka gaaloobeen. Aayadaha 87–96 waxay muujinayaan sida ay rusushii u beenin jireen ama u dili jireen, xasadka ay Nabiga ﷺ u qabeen, <bdi dir="rtl" class="ar-inline">﴿سَمِعْنَا وَعَصَيْنَا﴾</bdi>, jacaylka dibiga iyo jacaylka nolosha. Aayadaha 97–103 waxay ka hadlayaan cadaawadda ay Jibriil u qabeen, sidii ay kitaabka Alle dhabarka uga tuureen, iyo sidii sixirku u buuxiyay meeshii kitaabka. Sheekhu wuxuu xusay in Haaruut iyo Maaruut ay ahaayeen laba malag oo Baabil (Ciraaq) loo soo dejiyay si ay dadka uga digaan sixirka.</p></div>
         </article>
-        <article class="card study-sec" data-sec-idx="0"><div class="card-head"><div><h3 dir="ltr">1. Ha ka filanina inay rumeeyaan (75–77)</h3><div class="ar-pill" dir="rtl">الطمع في إيمانهم</div></div><div class="card-head-right"><span class="badge">البقرة ٧٥–٧٧ · ⏱ 00:00–04:10</span><button class="sec-done-btn" type="button" data-sec="0" onclick="toggleSecDone(0)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿أَفَتَطْمَعُونَ أَنْ يُؤْمِنُوا لَكُمْ﴾</bdi>: ma waxaad rajaynaysaan inay idin rumeeyaan? Ha ka yaabina diidmadooda.</li><li>Sababta: <bdi dir="rtl" class="ar-inline">﴿وَقَدْ كَانَ فَرِيقٌ مِنْهُمْ يَسْمَعُونَ كَلَامَ اللَّهِ ثُمَّ يُحَرِّفُونَهُ مِنْ بَعْدِ مَا عَقَلُوهُ وَهُمْ يَعْلَمُونَ﴾</bdi> — Tawraadda ayay beddeleen, sifooyinkii Nabi Muxammad ﷺ-na way qariyeen.</li><li>Baraarujin: <bdi dir="rtl" class="ar-inline">﴿يَسْمَعُونَ كَلَامَ اللَّهِ﴾</bdi> waxay daliil u tahay in Qur&#x27;aanku yahay hadalka Alle oo aan la abuurin — waxay burisaa Muctasilada.</li><li>Nifaaq: <bdi dir="rtl" class="ar-inline">﴿وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا آمَنَّا﴾</bdi>, markay keligood noqdaanna waxay is dhahaan: <bdi dir="rtl" class="ar-inline">﴿أَتُحَدِّثُونَهُمْ بِمَا فَتَحَ اللَّهُ عَلَيْكُمْ لِيُحَاجُّوكُمْ بِهِ عِنْدَ رَبِّكُمْ﴾</bdi> — ha u sheegina waxa Tawraaddu ka sheegtay Nabiga, yaanay qiyaamaha idinkula doodine.</li><li><bdi dir="rtl" class="ar-inline">﴿أَوَلَا يَعْلَمُونَ أَنَّ اللَّهَ يَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ﴾</bdi>: addoonka mu&#x27;minka ah wuxuu ka fiirsadaa isha Alle — <bdi dir="rtl" class="ar-inline">﴿يَعْلَمُ خَائِنَةَ الْأَعْيُنِ وَمَا تُخْفِي الصُّدُورُ﴾</bdi> — kan liitaana isha dadka ayuu ka fiirsadaa.</li></ul></article><article class="card study-sec" data-sec-idx="1"><div class="card-head"><div><h3 dir="ltr">2. Caamada (ummiyiinta) iyo culimada beddelay kitaabka (78–79)</h3><div class="ar-pill" dir="rtl">الأميون والكتبة</div></div><div class="card-head-right"><span class="badge">البقرة ٧٨–٧٩ · ⏱ 04:10–07:50</span><button class="sec-done-btn" type="button" data-sec="1" onclick="toggleSecDone(1)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿وَمِنْهُمْ أُمِّيُّونَ لَا يَعْلَمُونَ الْكِتَابَ إِلَّا أَمَانِيَّ﴾</bdi>: ummiyiin = aan wax qorin waxna akhrin. Ummiyadu waa ammaan Nabiga ﷺ keliya (si aan loo oran waxyiga meel kale ayuu ka soo qaatay); dadka kale waa dhaliil, maxaa yeelay qoraalka iyo akhriska waa nicmooyin Alle.</li><li><bdi dir="rtl" class="ar-inline">«أماني»</bdi> waa rajo aan camal lahayn — <bdi dir="rtl" class="ar-inline">«reer Banii Israa&#x27;iil baan nahay»</bdi> — waana la diiday. <bdi dir="rtl" class="ar-inline">«رجاء»</bdi> waa rajo camal leh, waana la ogol yahay. <bdi dir="rtl" class="ar-inline">﴿وَإِنْ هُمْ إِلَّا يَظُنُّونَ﴾</bdi>: mala ayay ku socdaan, malana aqoon ma aha.</li><li><bdi dir="rtl" class="ar-inline">﴿فَوَيْلٌ لِلَّذِينَ يَكْتُبُونَ الْكِتَابَ بِأَيْدِيهِمْ ثُمَّ يَقُولُونَ هَٰذَا مِنْ عِنْدِ اللَّهِ لِيَشْتَرُوا بِهِ ثَمَنًا قَلِيلًا﴾</bdi>: wadaadadoodu way qoreen, way beddeleen, way tirtireen, ka dibna waxay yiraahdeen <bdi dir="rtl" class="ar-inline">«waa waxyi»</bdi>. Sheekhu wuxuu tilmaamay in nuqulada Talmuudka iyo Baybalka ay kala duwan yihiin, halka Qur&#x27;aanka xaraf ka maqan yahay ama ku kordhay aanu jirin.</li><li><bdi dir="rtl" class="ar-inline">«الثمن القليل»</bdi>: maslaxad adduun — lacag sheekooyin lagu urursado, ama maamul codsaday in xukun la dabciyo.</li><li><bdi dir="rtl" class="ar-inline">﴿فَوَيْلٌ لَهُمْ مِمَّا كَتَبَتْ أَيْدِيهِمْ وَوَيْلٌ لَهُمْ مِمَّا يَكْسِبُونَ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«ويل»</bdi> = halaag ama god naarta ka mid ah. Lafdiga in la beddelo iyo macnaha in la beddelo waa isku xukun.</li></ul></article><article class="card study-sec" data-sec-idx="2"><div class="card-head"><div><h3 dir="ltr">3. «Maalmo tirsan» iyo qaacidada khuluudka (80–82)</h3><div class="ar-pill" dir="rtl">دعوى الأيام المعدودة</div></div><div class="card-head-right"><span class="badge">البقرة ٨٠–٨٢ · ⏱ 07:50–12:45</span><button class="sec-done-btn" type="button" data-sec="2" onclick="toggleSecDone(2)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿وَقَالُوا لَنْ تَمَسَّنَا النَّارُ إِلَّا أَيَّامًا مَعْدُودَةً﴾</bdi>: waxay Nabiga ﷺ u sheegeen <bdi dir="rtl" class="ar-inline">«waxyar baan ku jiraynaa, ka dibna idinkaa naga dambayn doona»</bdi>. Maalmaha: afartankii maalmood ee ay dibiga caabudeen.</li><li><bdi dir="rtl" class="ar-inline">﴿قُلْ أَتَّخَذْتُمْ عِنْدَ اللَّهِ عَهْدًا فَلَنْ يُخْلِفَ اللَّهُ عَهْدَهُ أَمْ تَقُولُونَ عَلَى اللَّهِ مَا لَا تَعْلَمُونَ﴾</bdi>: ma ballan baad Alle la dhigateen, mise waxaad Alle ka sheegaysaan wax aydaan aqoon?</li><li><bdi dir="rtl" class="ar-inline">﴿أَمْ تَقُولُونَ عَلَى اللَّهِ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«أم»</bdi> halkan waa macnaha <bdi dir="rtl" class="ar-inline">«بل»</bdi>.</li><li><bdi dir="rtl" class="ar-inline">«بلى»</bdi>: waxay burisaa diidmadii hore — haa, way idin taaban doontaa. <bdi dir="rtl" class="ar-inline">﴿مَنْ كَسَبَ سَيِّئَةً وَأَحَاطَتْ بِهِ خَطِيئَتُهُ فَأُولَٰئِكَ أَصْحَابُ النَّارِ هُمْ فِيهَا خَالِدُونَ﴾</bdi> — dembigu wuu koobay sida cadowgu qofka u hareereeyo.</li><li>Khawaarijtu aayaddan waxay ka qaateen in qof kasta oo dembi weyn galay naarta ku waarayo. Ahlus-Sunnadu: <bdi dir="rtl" class="ar-inline">«إحاطة الخطيئة»</bdi> waa gaalnimo; qofka muslimka ah ee kabaa&#x27;irta galay, hadduu Alle ciqaabo, naarta kuma waaro. Waxaa sii caddeeya aayadda xigta ee mu&#x27;miniinta.</li><li><bdi dir="rtl" class="ar-inline">﴿وَالَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَٰئِكَ أَصْحَابُ الْجَنَّةِ هُمْ فِيهَا خَالِدُونَ﴾</bdi>: dadku waa labadaas koox uun. <bdi dir="rtl" class="ar-inline">«Kaarka»</bdi> halkan adduunka ayaa laga qaataa.</li></ul></article><article class="card study-sec" data-sec-idx="3"><div class="card-head"><div><h3 dir="ltr">4. Ballantii aasaasiga ahayd (83)</h3><div class="ar-pill" dir="rtl">ميثاق بني إسرائيل</div></div><div class="card-head-right"><span class="badge">البقرة ٨٣ · ⏱ 12:45–17:58</span><button class="sec-done-btn" type="button" data-sec="3" onclick="toggleSecDone(3)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿لَا تَعْبُدُونَ إِلَّا اللَّهَ﴾</bdi>: lafdigu waa war (خبر), macnuhuse waa dalab — <bdi dir="rtl" class="ar-inline">«لا تعبدوا»</bdi>.</li><li>Alle wuxuu sheegay ku dhowaad siddeed arrimood oo ah usuusha diinta — arrimo diimaha samaawiga ah ka dhexeeya oo aan la nasakhin: xidhiidhka Alle, waalidka, xigtada iyo bulshada.</li><li><bdi dir="rtl" class="ar-inline">﴿لَا تَعْبُدُونَ إِلَّا اللَّهَ وَبِالْوَالِدَيْنِ إِحْسَانًا﴾</bdi>: xaqa waalidka wuxuu ku xiga xaqa Alle. Samafalka waalidku wuxuu keenaa in carruurtaadu kuu samafalaan; waalidku samafal wuu leeyahay nolol iyo geeriba.</li><li><bdi dir="rtl" class="ar-inline">﴿وَذِي الْقُرْبَىٰ وَالْيَتَامَىٰ وَالْمَسَاكِينِ﴾</bdi>: agoon waa qofka yar ee aabbihii dhintay isagoo aan qaangaarin — <bdi dir="rtl" class="ar-inline">«لا يُتْمَ بعد احتلام»</bdi>. Qof weyn <bdi dir="rtl" class="ar-inline">«agoontii hebel»</bdi> laguma yiraahdo.</li><li><bdi dir="rtl" class="ar-inline">﴿وَقُولُوا لِلنَّاسِ حُسْنًا﴾</bdi>: <bdi dir="rtl" class="ar-inline">«الناس»</bdi> waxaa ku jira gaal iyo muslimba. Waxaa ugu horreeya amar bil-macruuf iyo nahyi canil-munkar. Tusaale: Yahuudi ayaa Nabiga ﷺ ku yiri <bdi dir="rtl" class="ar-inline">«السَّامُ عَلَيْكُمْ»</bdi>, wuxuuna ku jawaabay <bdi dir="rtl" class="ar-inline">«وَعَلَيْكَ»</bdi>. Caa&#x27;isha way habaartay, Nabiguna ﷺ wuxuu yiri: <bdi dir="rtl" class="ar-inline">«إِنَّ اللَّهَ لَا يُحِبُّ الْفُحْشَ وَلَا التَّفَحُّشَ»</bdi>. <bdi dir="rtl" class="ar-inline">«الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ»</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ ثُمَّ تَوَلَّيْتُمْ إِلَّا قَلِيلًا مِنْكُمْ وَأَنْتُمْ مُعْرِضُونَ﴾</bdi>.</li></ul></article><article class="card study-sec" data-sec-idx="4"><div class="card-head"><div><h3 dir="ltr">5. Ballanta dhiigga iyo «qayb kitaabka ka mid ah» (84–86)</h3><div class="ar-pill" dir="rtl">الإيمان ببعض الكتاب</div></div><div class="card-head-right"><span class="badge">البقرة ٨٤–٨٦ · ⏱ 17:58–24:20</span><button class="sec-done-btn" type="button" data-sec="4" onclick="toggleSecDone(4)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿لَا تَسْفِكُونَ دِمَاءَكُمْ وَلَا تُخْرِجُونَ أَنْفُسَكُمْ مِنْ دِيَارِكُمْ﴾</bdi>: saddex ballan — ha is dilina, ha is barakicinina, maxaabiistiinnana fura. Way qireen iyagoo goob-joog ah.</li><li><bdi dir="rtl" class="ar-inline">﴿ثُمَّ أَنْتُمْ هَٰؤُلَاءِ تَقْتُلُونَ أَنْفُسَكُمْ ... تَظَاهَرُونَ عَلَيْهِمْ بِالْإِثْمِ وَالْعُدْوَانِ﴾</bdi>: Madiina hareeraheeda Yahuuddu waxay ahaayeen Banii Qaynuqaac, Banii Qurayda iyo Banii Nadiir. Waxay la safteen Aws iyo Khasraj, dagaalka ayayna isku dileen.</li><li><bdi dir="rtl" class="ar-inline">﴿وَإِنْ يَأْتُوكُمْ أُسَارَىٰ تُفَادُوهُمْ﴾</bdi>: maxaabiista way furan jireen, laakiin dilka iyo barakicinta way samayn jireen: <bdi dir="rtl" class="ar-inline">﴿أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ وَتَكْفُرُونَ بِبَعْضٍ﴾</bdi>.</li><li>Masalo caqiido: camalku ma ka mid yahay iimaanka? Haa — aayaddu fidinta maxaabiista (camal) waxay ugu yeertay <bdi dir="rtl" class="ar-inline">«iimaan»</bdi>.</li><li>Ballantani Israa&#x27;iiliyiinta oo keliya ma aha: muslimiintu waa bulsho keliya oo aan is dilin, maxaabiistoodana fura.</li><li><bdi dir="rtl" class="ar-inline">﴿فَمَا جَزَاءُ مَنْ يَفْعَلُ ذَٰلِكَ مِنْكُمْ إِلَّا خِزْيٌ فِي الْحَيَاةِ الدُّنْيَا وَيَوْمَ الْقِيَامَةِ يُرَدُّونَ إِلَىٰ أَشَدِّ الْعَذَابِ﴾</bdi>; <bdi dir="rtl" class="ar-inline">﴿أُولَٰئِكَ الَّذِينَ اشْتَرَوُا الْحَيَاةَ الدُّنْيَا بِالْآخِرَةِ﴾</bdi> — waa <bdi dir="rtl" class="ar-inline">«adduunyo-yaqaan»</bdi>, ma aha <bdi dir="rtl" class="ar-inline">«aakhiro-yaqaan»</bdi>.</li></ul></article><article class="card study-sec" data-sec-idx="5"><div class="card-head"><div><h3 dir="ltr">6. Rusushii, «qalbiyo xiran» iyo xasadka (87–91)</h3><div class="ar-pill" dir="rtl">موقفهم من الرسل والقرآن</div></div><div class="card-head-right"><span class="badge">البقرة ٨٧–٩١ · ⏱ 24:20–35:07</span><button class="sec-done-btn" type="button" data-sec="5" onclick="toggleSecDone(5)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿وَلَقَدْ آتَيْنَا مُوسَى الْكِتَابَ وَقَفَّيْنَا مِنْ بَعْدِهِ بِالرُّسُلِ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«قفّينا»</bdi> = waxaan raacinnay. Rusushu laba ujeeddo ayay leeyihiin: dadka in la badbaadiyo, iyo in xujada lagu dhammeeyo.</li><li><bdi dir="rtl" class="ar-inline">﴿وَآتَيْنَا عِيسَى ابْنَ مَرْيَمَ الْبَيِّنَاتِ وَأَيَّدْنَاهُ بِرُوحِ الْقُدُسِ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«البيّنات»</bdi> = mucjisooyinkii Ciise (bukaanka bogsiinta, meydka soo nooleynta idanka Alle); <bdi dir="rtl" class="ar-inline">«روح القدس»</bdi> = Jibriil.</li><li><bdi dir="rtl" class="ar-inline">﴿أَفَكُلَّمَا جَاءَكُمْ رَسُولٌ بِمَا لَا تَهْوَى أَنْفُسُكُمُ اسْتَكْبَرْتُمْ فَفَرِيقًا كَذَّبْتُمْ وَفَرِيقًا تَقْتُلُونَ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«كلّما»</bdi> waxay tilmaamtaa ku celcelin — dabeecad joogto ah. Xadiis qudsi: <bdi dir="rtl" class="ar-inline">«مَنْ عَادَى لِي وَلِيًّا فَقَدْ آذَنْتُهُ بِالْحَرْبِ»</bdi>.</li><li><bdi dir="rtl" class="ar-inline">«تقتلون»</bdi> waa fal mudaarac: waxay tilmaamaysaa in dilka anbiyada iyo kuwa xaqa sheega ay weli ku socdaan. <bdi dir="rtl" class="ar-inline">﴿فَقَلِيلًا مَا يُؤْمِنُونَ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«ما»</bdi> waxay noqon kartaa yaraan (in aad u yar ayaa rumeeya) ama diidmo (midna ma rumeeyo).</li><li><bdi dir="rtl" class="ar-inline">﴿وَقَالُوا قُلُوبُنَا غُلْفٌ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«qalbiyadayadu waa xiran yihiin, ha nagu daalin»</bdi>. <bdi dir="rtl" class="ar-inline">﴿بَلْ لَعَنَهُمُ اللَّهُ بِكُفْرِهِمْ فَقَلِيلًا مَا يُؤْمِنُونَ﴾</bdi>. Qofka waxyiga ku jees-jeesa raadkii Yahuudda ayuu haystaa.</li><li><bdi dir="rtl" class="ar-inline">﴿وَلَمَّا جَاءَهُمْ كِتَابٌ مِنْ عِنْدِ اللَّهِ مُصَدِّقٌ لِمَا مَعَهُمْ﴾</bdi> = Qur&#x27;aanka. <bdi dir="rtl" class="ar-inline">﴿وَكَانُوا مِنْ قَبْلُ يَسْتَفْتِحُونَ عَلَى الَّذِينَ كَفَرُوا﴾</bdi> = Alle ayay ka baryi jireen gargaar Nabiga la sugayay. <bdi dir="rtl" class="ar-inline">﴿فَلَمَّا جَاءَهُمْ مَا عَرَفُوا كَفَرُوا بِهِ﴾</bdi> — <bdi dir="rtl" class="ar-inline">«Rasuul aan Yahuudi ahayn?»</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿بِئْسَمَا اشْتَرَوْا بِهِ أَنْفُسَهُمْ أَنْ يَكْفُرُوا بِمَا أَنْزَلَ اللَّهُ بَغْيًا﴾</bdi>: <bdi dir="rtl" class="ar-inline">«بغي»</bdi> = gardarro iyo xasad; waxay ku xadgudbeen doorashada Alle — <bdi dir="rtl" class="ar-inline">﴿اللَّهُ أَعْلَمُ حَيْثُ يَجْعَلُ رِسَالَتَهُ﴾</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿فَبَاءُوا بِغَضَبٍ عَلَىٰ غَضَبٍ﴾</bdi>: cadho diidmada Nabi Muxammad ﷺ, oo saaran cadhadii dilka anbiyada.</li><li><bdi dir="rtl" class="ar-inline">﴿قَالُوا نُؤْمِنُ بِمَا أُنْزِلَ عَلَيْنَا وَيَكْفُرُونَ بِمَا وَرَاءَهُ وَهُوَ الْحَقُّ﴾</bdi>; jawaabta: <bdi dir="rtl" class="ar-inline">﴿قُلْ فَلِمَ تَقْتُلُونَ أَنْبِيَاءَ اللَّهِ مِنْ قَبْلُ إِنْ كُنْتُمْ مُؤْمِنِينَ﴾</bdi>. Iimaanka saxda ahi waa <bdi dir="rtl" class="ar-inline">﴿آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ﴾</bdi> — rusul iyo kutub midna lama kala saaro.</li></ul></article><article class="card study-sec" data-sec-idx="6"><div class="card-head"><div><h3 dir="ltr">7. Dibiga, buurta Duur iyo jacaylka nolosha (92–96)</h3><div class="ar-pill" dir="rtl">العجل والطور وحب الحياة</div></div><div class="card-head-right"><span class="badge">البقرة ٩٢–٩٦ · ⏱ 35:07–44:30</span><button class="sec-done-btn" type="button" data-sec="6" onclick="toggleSecDone(6)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿وَلَقَدْ جَاءَكُمْ مُوسَىٰ بِالْبَيِّنَاتِ ثُمَّ اتَّخَذْتُمُ الْعِجْلَ مِنْ بَعْدِهِ وَأَنْتُمْ ظَالِمُونَ﴾</bdi>: Alle wuxuu sheegaa sida runta ah ee ay yihiin, ma aha sida ay isu sheegaan.</li><li><bdi dir="rtl" class="ar-inline">﴿خُذُوا مَا آتَيْنَاكُمْ بِقُوَّةٍ وَاسْمَعُوا قَالُوا سَمِعْنَا وَعَصَيْنَا﴾</bdi>: buurta Duur ayaa dushooda la taagay. Diintu dadaal bay u baahan tahay — <bdi dir="rtl" class="ar-inline">«بقوة»</bdi> annagana waa nala weydiinayaa. Mu&#x27;miniintu waxay yiraahdeen <bdi dir="rtl" class="ar-inline">﴿سَمِعْنَا وَأَطَعْنَا﴾</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿وَأُشْرِبُوا فِي قُلُوبِهِمُ الْعِجْلَ بِكُفْرِهِمْ﴾</bdi>: jacaylkii dibiga ayaa qalbigooda la cabsiiyay sidii biyo; <bdi dir="rtl" class="ar-inline">﴿قُلْ بِئْسَمَا يَأْمُرُكُمْ بِهِ إِيمَانُكُمْ﴾</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿قُلْ إِنْ كَانَتْ لَكُمُ الدَّارُ الْآخِرَةُ عِنْدَ اللَّهِ خَالِصَةً مِنْ دُونِ النَّاسِ فَتَمَنَّوُا الْمَوْتَ إِنْ كُنْتُمْ صَادِقِينَ﴾</bdi>: Nabiga ﷺ markii la doorsiiyay adduun iyo aakhiro, wuxuu doortay Alle agtiisa. <bdi dir="rtl" class="ar-inline">﴿وَلَنْ يَتَمَنَّوْهُ أَبَدًا بِمَا قَدَّمَتْ أَيْدِيهِمْ﴾</bdi> — way og yihiin waxay hore u dirsadeen.</li><li><bdi dir="rtl" class="ar-inline">﴿وَلَتَجِدَنَّهُمْ أَحْرَصَ النَّاسِ عَلَىٰ حَيَاةٍ وَمِنَ الَّذِينَ أَشْرَكُوا﴾</bdi>: <bdi dir="rtl" class="ar-inline">«حياة»</bdi> oo nakiro ah = nolol kasta oo weyn. Tusaalaha Sheekha: askarigooda ma arkaysid isagoo naftiisa u huraya; hubka meel fog ayay ka ganaan.</li><li><bdi dir="rtl" class="ar-inline">﴿يَوَدُّ أَحَدُهُمْ لَوْ يُعَمَّرُ أَلْفَ سَنَةٍ وَمَا هُوَ بِمُزَحْزِحِهِ مِنَ الْعَذَابِ أَنْ يُعَمَّرَ﴾</bdi>: kun sano oo cimri ah kama badbaadiso cadaabka. <bdi dir="rtl" class="ar-inline">«بمزحزحه»</bdi> = bi-munqidihi (ka badbaadiya).</li></ul></article><article class="card study-sec" data-sec-idx="7"><div class="card-head"><div><h3 dir="ltr">8. Cadaawadda Jibriil iyo tuurista kitaabka (97–101)</h3><div class="ar-pill" dir="rtl">عداوة جبريل ونبذ الكتاب</div></div><div class="card-head-right"><span class="badge">البقرة ٩٧–١٠١ · ⏱ 44:30–49:50</span><button class="sec-done-btn" type="button" data-sec="7" onclick="toggleSecDone(7)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li>Sababta soo degitaanka: Yahuuddu waxay Nabiga ﷺ weydiiyeen su&#x27;aalo; markuu yiri <bdi dir="rtl" class="ar-inline">«Jibriil ayaa waxyiga ii keena»</bdi>, waxay yiraahdeen: <bdi dir="rtl" class="ar-inline">«Kaasi waa cadowgayaga, halaagga ayuu keenaa; Mikaa&#x27;iil (roobka iyo naxariista) hadduu ahaan lahaa waan ku raaci lahayn»</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿قُلْ مَنْ كَانَ عَدُوًّا لِجِبْرِيلَ فَإِنَّهُ نَزَّلَهُ عَلَىٰ قَلْبِكَ بِإِذْنِ اللَّهِ مُصَدِّقًا لِمَا بَيْنَ يَدَيْهِ وَهُدًى وَبُشْرَىٰ لِلْمُؤْمِنِينَ﴾</bdi>: Jibriil waa safiirka qaaliga ah ee Qur&#x27;aanka keenay.</li><li><bdi dir="rtl" class="ar-inline">﴿مَنْ كَانَ عَدُوًّا لِلَّهِ وَمَلَائِكَتِهِ وَرُسُلِهِ وَجِبْرِيلَ وَمِيكَالَ فَإِنَّ اللَّهَ عَدُوٌّ لِلْكَافِرِينَ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«Miikaa&#x27;iil»</bdi> iyo <bdi dir="rtl" class="ar-inline">«Miikaal»</bdi> labadaba waa la yiraahdaa.</li><li><bdi dir="rtl" class="ar-inline">﴿وَلَقَدْ أَنْزَلْنَا إِلَيْكَ آيَاتٍ بَيِّنَاتٍ وَمَا يَكْفُرُ بِهَا إِلَّا الْفَاسِقُونَ﴾</bdi>: faasiqiin = kuwa ka baxay xadka iyo adeecidda Alle.</li><li><bdi dir="rtl" class="ar-inline">﴿أَوَكُلَّمَا عَاهَدُوا عَهْدًا نَبَذَهُ فَرِيقٌ مِنْهُمْ﴾</bdi> — taa beddelkeeda mu&#x27;miniinta: <bdi dir="rtl" class="ar-inline">﴿مِنَ الْمُؤْمِنِينَ رِجَالٌ صَدَقُوا مَا عَاهَدُوا اللَّهَ عَلَيْهِ﴾</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿نَبَذَ فَرِيقٌ مِنَ الَّذِينَ أُوتُوا الْكِتَابَ كِتَابَ اللَّهِ وَرَاءَ ظُهُورِهِمْ﴾</bdi>: waxay ku qurxiyeen dahab iyo xariir, kaniisadda ayay dhigeen, haddana Alle wuxuu ku tilmaamay <bdi dir="rtl" class="ar-inline">«tuuray»</bdi> — maxaa yeelay kuma camal falin. Su&#x27;aasha annaga: haddii Qur&#x27;aanka masaajidka lagu dhigo, xafiiska, suuqa, guriga iyo qabiilkana ka maqan yahay, sow tuuris ma aha? Soomaalidu waxay tiraahdaa <bdi dir="rtl" class="ar-inline">«kitaab-xore»</bdi> ama <bdi dir="rtl" class="ar-inline">«loox-tuur»</bdi>.</li><li>Kitaabka marka la tuuro, laba shay ayaa beddela: rumaynta waxaa ku beddela khuraafaad iyo sixir; dhaqankana waxaa ku beddela qawaaniin iyo xeerar dadku sameeyeen.</li></ul></article><article class="card study-sec" data-sec-idx="8"><div class="card-head"><div><h3 dir="ltr">9. Sixirka iyo Haaruut iyo Maaruut (102–103)</h3><div class="ar-pill" dir="rtl">السحر وهاروت وماروت</div></div><div class="card-head-right"><span class="badge">البقرة ١٠٢–١٠٣ · ⏱ 49:50–1:00:05</span><button class="sec-done-btn" type="button" data-sec="8" onclick="toggleSecDone(8)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li>Markii kitaabka la tuuro, maxaa buuxiya meesha? Rumaynta waxaa ku beddela khuraafaad, sixir iyo dhowshad.</li><li><bdi dir="rtl" class="ar-inline">﴿وَاتَّبَعُوا مَا تَتْلُو الشَّيَاطِينُ عَلَىٰ مُلْكِ سُلَيْمَانَ وَمَا كَفَرَ سُلَيْمَانُ وَلَٰكِنَّ الشَّيَاطِينَ كَفَرُوا يُعَلِّمُونَ النَّاسَ السِّحْرَ﴾</bdi>: Nabi Sulaymaan ma gaaloobin.</li><li><bdi dir="rtl" class="ar-inline">﴿وَمَا أُنْزِلَ عَلَى الْمَلَكَيْنِ بِبَابِلَ هَارُوتَ وَمَارُوتَ﴾</bdi>: Baabil waa dhul Ciraaq ku yaal. Waqtigaas sixirku aad buu u batay, lamana kala garan karin mucjisada iyo sixirka. Alle wuxuu soo dejiyay laba malag oo sixirka bara si looga digo. Tusaale: saaxiriintii Fircoon sixirkooda ayaa bartay inaanay mucjisadu sixir ahayn, sidaas ayay ku rumeeyeen.</li><li><bdi dir="rtl" class="ar-inline">﴿وَمَا يُعَلِّمَانِ مِنْ أَحَدٍ حَتَّىٰ يَقُولَا إِنَّمَا نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ﴾</bdi>: sixirka barashadiisa iyo ku dhaqankiisa waa gaalnimo; qofka u taga faaliyaha iyo saaxirka wuxuu ka gaaloobay diintii Nabi Muxammad ﷺ.</li><li><bdi dir="rtl" class="ar-inline">﴿فَيَتَعَلَّمُونَ مِنْهُمَا مَا يُفَرِّقُونَ بِهِ بَيْنَ الْمَرْءِ وَزَوْجِهِ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«سحر التفريق»</bdi> (kala-kaxeyn). Waxaa kale oo jira <bdi dir="rtl" class="ar-inline">«سحر المحبة»</bdi> (is-jeclaysiin — <bdi dir="rtl" class="ar-inline">«madiido»</bdi>) iyo <bdi dir="rtl" class="ar-inline">«لقمة الحجر»</bdi> (raad-qaad). Dhammaan waa xaaraan, caqiidadana way dumiyaan.</li><li><bdi dir="rtl" class="ar-inline">﴿وَمَا هُمْ بِضَارِّينَ بِهِ مِنْ أَحَدٍ إِلَّا بِإِذْنِ اللَّهِ﴾</bdi> iyo <bdi dir="rtl" class="ar-inline">﴿قُلْ لَنْ يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا﴾</bdi>: adkaarta iyo cibaadada samee, Allena magan geli.</li><li><bdi dir="rtl" class="ar-inline">﴿وَيَتَعَلَّمُونَ مَا يَضُرُّهُمْ وَلَا يَنْفَعُهُمْ﴾</bdi>: saaxirka ha u dhowaanin, carruurtaadana bar. Dadka qaar ayaa saaxirka <bdi dir="rtl" class="ar-inline">«awliyo»</bdi> u yaqaan. Tusaalaha Sheekha: kabo-tole marka hore kabihiisa eeg; saaxirka xaalkiisa ayaa ku tusaya waxa uu yahay.</li><li><bdi dir="rtl" class="ar-inline">﴿وَلَقَدْ عَلِمُوا لَمَنِ اشْتَرَاهُ مَا لَهُ فِي الْآخِرَةِ مِنْ خَلَاقٍ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«خلاق»</bdi> = nasiib. Cilmigu waa saddex: cilmi la ammaano (waxyiga), cilmi la caayo (sixirka), iyo cilmi marna la ammaano marna la caayo (cilmiga maaddiga ah: haddaanu diinta ka hor imaan waa la ammaanaa). <bdi dir="rtl" class="ar-inline">﴿وَلَوْ أَنَّهُمْ آمَنُوا وَاتَّقَوْا لَمَثُوبَةٌ مِنْ عِنْدِ اللَّهِ خَيْرٌ﴾</bdi> — iimaan iyo taqwo ayaa nala weydiiyay, sixir iyo khuraafaad ayaa nala diiday.</li></ul></article>
+        <article class="card study-sec" data-sec-idx="0"><div class="card-head"><div><h3 dir="ltr">1. Ha ka filanina inay rumeeyaan (75–77)</h3><div class="ar-pill" dir="rtl">الطمع في إيمانهم</div></div><div class="card-head-right"><span class="badge">البقرة ٧٥–٧٧ · ⏱ 00:00–04:10</span><button class="sec-done-btn" type="button" data-sec="0" onclick="toggleSecDone(0)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿أَفَتَطْمَعُونَ أَنْ يُؤْمِنُوا لَكُمْ﴾</bdi>: ma waxaad rajaynaysaan inay idin rumeeyaan? Ha ka yaabina diidmadooda.</li><li>Sababta: <bdi dir="rtl" class="ar-inline">﴿وَقَدْ كَانَ فَرِيقٌ مِنْهُمْ يَسْمَعُونَ كَلَامَ اللَّهِ ثُمَّ يُحَرِّفُونَهُ مِنْ بَعْدِ مَا عَقَلُوهُ وَهُمْ يَعْلَمُونَ﴾</bdi> — Tawraadda ayay beddeleen, sifooyinkii Nabi Muxammad ﷺ-na way qariyeen.</li><li>Baraarujin: <bdi dir="rtl" class="ar-inline">﴿يَسْمَعُونَ كَلَامَ اللَّهِ﴾</bdi> waxay daliil u tahay in Qur&#x27;aanku yahay hadalka Alle oo aan la abuurin — waxay burisaa Muctasilada.</li><li>Nifaaq: <bdi dir="rtl" class="ar-inline">﴿وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا آمَنَّا﴾</bdi>, markay keligood noqdaanna waxay is dhahaan: <bdi dir="rtl" class="ar-inline">﴿أَتُحَدِّثُونَهُمْ بِمَا فَتَحَ اللَّهُ عَلَيْكُمْ لِيُحَاجُّوكُمْ بِهِ عِنْدَ رَبِّكُمْ﴾</bdi> — ha u sheegina waxa Tawraaddu ka sheegtay Nabiga, yaanay qiyaamaha idinkula doodine.</li><li><bdi dir="rtl" class="ar-inline">﴿أَوَلَا يَعْلَمُونَ أَنَّ اللَّهَ يَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ﴾</bdi>: addoonka mu&#x27;minka ah wuxuu ka fiirsadaa isha Alle — <bdi dir="rtl" class="ar-inline">﴿يَعْلَمُ خَائِنَةَ الْأَعْيُنِ وَمَا تُخْفِي الصُّدُورُ﴾</bdi> — kan liitaana isha dadka ayuu ka fiirsadaa.</li></ul><details class="ayah-links"><summary><span>Aayado sharxaya</span> <bdi dir="rtl" class="al-sum-ar">آيات تُبيِّنها</bdi> <span class="al-count">4</span></summary><ul class="al-list"><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">البقرة ١٤</span><span class="al-explains">يُبيِّن الآية ٧٦</span></div><p class="al-ayah" dir="rtl">﴿وَإِذَا لَقُوا۟ ٱلَّذِينَ ءَامَنُوا۟ قَالُوٓا۟ ءَامَنَّا وَإِذَا خَلَوْا۟ إِلَىٰ شَيَٰطِينِهِمْ قَالُوٓا۟ إِنَّا مَعَكُمْ إِنَّمَا نَحْنُ مُسْتَهْزِءُونَ﴾</p><p class="al-why" dir="ltr">Sheekhu: isla dabeecadda munaafiqiinta, markay mu&#x27;miniinta la kulmaan “waan rumeynay” bay yiraahdaan, markay keli noqdaanna way beddelaan.</p><div class="al-meta"><span class="al-src al-src-sheikh">Sheekha · <bdi dir="rtl">الشيخ</bdi></span><a class="al-src al-time" href="https://www.youtube.com/watch?v=gyq63hg3MD0&amp;t=85s" target="_blank" rel="noopener">⏱ 01:25</a><a class="al-lesson" href="../L07-tafsir-baqara-1-39/index.html">Casharka L07 →</a></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">آل عمران ٧٢</span><span class="al-explains">يُبيِّن الآية ٧٦</span></div><p class="al-ayah" dir="rtl">﴿وَقَالَت طَّآئِفَةٌۭ مِّنْ أَهْلِ ٱلْكِتَٰبِ ءَامِنُوا۟ بِٱلَّذِىٓ أُنزِلَ عَلَى ٱلَّذِينَ ءَامَنُوا۟ وَجْهَ ٱلنَّهَارِ وَٱكْفُرُوٓا۟ ءَاخِرَهُۥ لَعَلَّهُمْ يَرْجِعُونَ﴾</p><p class="al-why" dir="ltr">Koox Ahlul-kitaab ah ayaa yiri: subaxa rumeeya, galabtana ka gaala noqda, si mu&#x27;miniinta shaki loogu rido.</p><div class="al-meta"><span class="al-src al-src-ibnkathir">Ibn Kathiir · <bdi dir="rtl">ابن كثير</bdi></span></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">المائدة ١٣</span><span class="al-explains">يُبيِّن الآية ٧٥</span></div><p class="al-ayah" dir="rtl">﴿فَبِمَا نَقْضِهِم مِّيثَٰقَهُمْ لَعَنَّٰهُمْ وَجَعَلْنَا قُلُوبَهُمْ قَٰسِيَةًۭ ۖ يُحَرِّفُونَ ٱلْكَلِمَ عَن مَّوَاضِعِهِۦ ۙ وَنَسُوا۟ حَظًّۭا مِّمَّا ذُكِّرُوا۟ بِهِۦ ۚ وَلَا تَزَالُ تَطَّلِعُ عَلَىٰ خَآئِنَةٍۢ مِّنْهُمْ إِلَّا قَلِيلًۭا مِّنْهُمْ ۖ فَٱعْفُ عَنْهُمْ وَٱصْفَحْ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُحْسِنِينَ﴾</p><p class="al-why" dir="ltr"><bdi dir="rtl" class="ar-inline">«يُحَرِّفُونَ الْكَلِمَ عَنْ مَوَاضِعِهِ»</bdi>: beddelidda kitaabku waa ciqaabta ballan-jebinta.</p><div class="al-meta"><span class="al-src al-src-ibnkathir">Ibn Kathiir · <bdi dir="rtl">ابن كثير</bdi></span></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">غافر ١٩</span><span class="al-explains">يُبيِّن الآية ٧٧</span></div><p class="al-ayah" dir="rtl">﴿يَعْلَمُ خَآئِنَةَ ٱلْأَعْيُنِ وَمَا تُخْفِى ٱلصُّدُورُ﴾</p><p class="al-why" dir="ltr">Sheekhu: Alle wuxuu og yahay indhaha khiyaanada iyo waxa laabtu qarinayso.</p><div class="al-meta"><span class="al-src al-src-sheikh">Sheekha · <bdi dir="rtl">الشيخ</bdi></span><a class="al-src al-time" href="https://www.youtube.com/watch?v=gyq63hg3MD0&amp;t=216s" target="_blank" rel="noopener">⏱ 03:36</a></div></li></ul></details></article><article class="card study-sec" data-sec-idx="1"><div class="card-head"><div><h3 dir="ltr">2. Caamada (ummiyiinta) iyo culimada beddelay kitaabka (78–79)</h3><div class="ar-pill" dir="rtl">الأميون والكتبة</div></div><div class="card-head-right"><span class="badge">البقرة ٧٨–٧٩ · ⏱ 04:10–07:50</span><button class="sec-done-btn" type="button" data-sec="1" onclick="toggleSecDone(1)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿وَمِنْهُمْ أُمِّيُّونَ لَا يَعْلَمُونَ الْكِتَابَ إِلَّا أَمَانِيَّ﴾</bdi>: ummiyiin = aan wax qorin waxna akhrin. Ummiyadu waa ammaan Nabiga ﷺ keliya (si aan loo oran waxyiga meel kale ayuu ka soo qaatay); dadka kale waa dhaliil, maxaa yeelay qoraalka iyo akhriska waa nicmooyin Alle.</li><li><bdi dir="rtl" class="ar-inline">«أماني»</bdi> waa rajo aan camal lahayn — <bdi dir="rtl" class="ar-inline">«reer Banii Israa&#x27;iil baan nahay»</bdi> — waana la diiday. <bdi dir="rtl" class="ar-inline">«رجاء»</bdi> waa rajo camal leh, waana la ogol yahay. <bdi dir="rtl" class="ar-inline">﴿وَإِنْ هُمْ إِلَّا يَظُنُّونَ﴾</bdi>: mala ayay ku socdaan, malana aqoon ma aha.</li><li><bdi dir="rtl" class="ar-inline">﴿فَوَيْلٌ لِلَّذِينَ يَكْتُبُونَ الْكِتَابَ بِأَيْدِيهِمْ ثُمَّ يَقُولُونَ هَٰذَا مِنْ عِنْدِ اللَّهِ لِيَشْتَرُوا بِهِ ثَمَنًا قَلِيلًا﴾</bdi>: wadaadadoodu way qoreen, way beddeleen, way tirtireen, ka dibna waxay yiraahdeen <bdi dir="rtl" class="ar-inline">«waa waxyi»</bdi>. Sheekhu wuxuu tilmaamay in nuqulada Talmuudka iyo Baybalka ay kala duwan yihiin, halka Qur&#x27;aanka xaraf ka maqan yahay ama ku kordhay aanu jirin.</li><li><bdi dir="rtl" class="ar-inline">«الثمن القليل»</bdi>: maslaxad adduun — lacag sheekooyin lagu urursado, ama maamul codsaday in xukun la dabciyo.</li><li><bdi dir="rtl" class="ar-inline">﴿فَوَيْلٌ لَهُمْ مِمَّا كَتَبَتْ أَيْدِيهِمْ وَوَيْلٌ لَهُمْ مِمَّا يَكْسِبُونَ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«ويل»</bdi> = halaag ama god naarta ka mid ah. Lafdiga in la beddelo iyo macnaha in la beddelo waa isku xukun.</li></ul><details class="ayah-links"><summary><span>Aayado sharxaya</span> <bdi dir="rtl" class="al-sum-ar">آيات تُبيِّنها</bdi> <span class="al-count">2</span></summary><ul class="al-list"><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">الجمعة ٢</span><span class="al-explains">يُبيِّن الآية ٧٨</span></div><p class="al-ayah" dir="rtl">﴿هُوَ ٱلَّذِى بَعَثَ فِى ٱلْأُمِّيِّۦنَ رَسُولًۭا مِّنْهُمْ يَتْلُوا۟ عَلَيْهِمْ ءَايَٰتِهِۦ وَيُزَكِّيهِمْ وَيُعَلِّمُهُمُ ٱلْكِتَٰبَ وَٱلْحِكْمَةَ وَإِن كَانُوا۟ مِن قَبْلُ لَفِى ضَلَٰلٍۢ مُّبِينٍۢ﴾</p><p class="al-why" dir="ltr"><bdi dir="rtl" class="ar-inline">«أُمِّيُّونَ»</bdi> waa kuwa aan akhrin karin, aan qori karin; Alle wuxuu rasuul uga soo diray ummiyiinta.</p><div class="al-meta"><span class="al-src al-src-ibnkathir">Ibn Kathiir · <bdi dir="rtl">ابن كثير</bdi></span></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">البقرة ١١١</span><span class="al-explains">يُبيِّن الآية ٧٨</span></div><p class="al-ayah" dir="rtl">﴿وَقَالُوا۟ لَن يَدْخُلَ ٱلْجَنَّةَ إِلَّا مَن كَانَ هُودًا أَوْ نَصَٰرَىٰ ۗ تِلْكَ أَمَانِيُّهُمْ ۗ قُلْ هَاتُوا۟ بُرْهَٰنَكُمْ إِن كُنتُمْ صَٰدِقِينَ﴾</p><p class="al-why" dir="ltr"><bdi dir="rtl" class="ar-inline">«أَمَانِيَّ»</bdi>: rajooyin been ah, sida “Jannada qof aan Yahuud ama Nasaara ahayn ma galo”.</p><div class="al-meta"><span class="al-src al-src-adwa">Adwaa&#x27; al-Bayaan · <bdi dir="rtl">أضواء البيان</bdi></span><a class="al-lesson" href="../L10-tafsir-baqara-104-141/index.html">Casharka L10 →</a></div></li></ul></details></article><article class="card study-sec" data-sec-idx="2"><div class="card-head"><div><h3 dir="ltr">3. «Maalmo tirsan» iyo qaacidada khuluudka (80–82)</h3><div class="ar-pill" dir="rtl">دعوى الأيام المعدودة</div></div><div class="card-head-right"><span class="badge">البقرة ٨٠–٨٢ · ⏱ 07:50–12:45</span><button class="sec-done-btn" type="button" data-sec="2" onclick="toggleSecDone(2)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿وَقَالُوا لَنْ تَمَسَّنَا النَّارُ إِلَّا أَيَّامًا مَعْدُودَةً﴾</bdi>: waxay Nabiga ﷺ u sheegeen <bdi dir="rtl" class="ar-inline">«waxyar baan ku jiraynaa, ka dibna idinkaa naga dambayn doona»</bdi>. Maalmaha: afartankii maalmood ee ay dibiga caabudeen.</li><li><bdi dir="rtl" class="ar-inline">﴿قُلْ أَتَّخَذْتُمْ عِنْدَ اللَّهِ عَهْدًا فَلَنْ يُخْلِفَ اللَّهُ عَهْدَهُ أَمْ تَقُولُونَ عَلَى اللَّهِ مَا لَا تَعْلَمُونَ﴾</bdi>: ma ballan baad Alle la dhigateen, mise waxaad Alle ka sheegaysaan wax aydaan aqoon?</li><li><bdi dir="rtl" class="ar-inline">﴿أَمْ تَقُولُونَ عَلَى اللَّهِ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«أم»</bdi> halkan waa macnaha <bdi dir="rtl" class="ar-inline">«بل»</bdi>.</li><li><bdi dir="rtl" class="ar-inline">«بلى»</bdi>: waxay burisaa diidmadii hore — haa, way idin taaban doontaa. <bdi dir="rtl" class="ar-inline">﴿مَنْ كَسَبَ سَيِّئَةً وَأَحَاطَتْ بِهِ خَطِيئَتُهُ فَأُولَٰئِكَ أَصْحَابُ النَّارِ هُمْ فِيهَا خَالِدُونَ﴾</bdi> — dembigu wuu koobay sida cadowgu qofka u hareereeyo.</li><li>Khawaarijtu aayaddan waxay ka qaateen in qof kasta oo dembi weyn galay naarta ku waarayo. Ahlus-Sunnadu: <bdi dir="rtl" class="ar-inline">«إحاطة الخطيئة»</bdi> waa gaalnimo; qofka muslimka ah ee kabaa&#x27;irta galay, hadduu Alle ciqaabo, naarta kuma waaro. Waxaa sii caddeeya aayadda xigta ee mu&#x27;miniinta.</li><li><bdi dir="rtl" class="ar-inline">﴿وَالَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَٰئِكَ أَصْحَابُ الْجَنَّةِ هُمْ فِيهَا خَالِدُونَ﴾</bdi>: dadku waa labadaas koox uun. <bdi dir="rtl" class="ar-inline">«Kaarka»</bdi> halkan adduunka ayaa laga qaataa.</li></ul><details class="ayah-links"><summary><span>Aayado sharxaya</span> <bdi dir="rtl" class="al-sum-ar">آيات تُبيِّنها</bdi> <span class="al-count">1</span></summary><ul class="al-list"><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">النساء ١٢٣</span><span class="al-explains">يُبيِّن الآية ٨١</span></div><p class="al-ayah" dir="rtl">﴿لَّيْسَ بِأَمَانِيِّكُمْ وَلَآ أَمَانِىِّ أَهْلِ ٱلْكِتَٰبِ ۗ مَن يَعْمَلْ سُوٓءًۭا يُجْزَ بِهِۦ وَلَا يَجِدْ لَهُۥ مِن دُونِ ٱللَّهِ وَلِيًّۭا وَلَا نَصِيرًۭا﴾</p><p class="al-why" dir="ltr">Jannada laguma galo rajo: <bdi dir="rtl" class="ar-inline">«لَيْسَ بِأَمَانِيِّكُمْ»</bdi>; qofkii xumaan sameeyaa abaalkeeda ayuu helayaa.</p><div class="al-meta"><span class="al-src al-src-ibnkathir">Ibn Kathiir · <bdi dir="rtl">ابن كثير</bdi></span></div></li></ul></details></article><article class="card study-sec" data-sec-idx="3"><div class="card-head"><div><h3 dir="ltr">4. Ballantii aasaasiga ahayd (83)</h3><div class="ar-pill" dir="rtl">ميثاق بني إسرائيل</div></div><div class="card-head-right"><span class="badge">البقرة ٨٣ · ⏱ 12:45–17:58</span><button class="sec-done-btn" type="button" data-sec="3" onclick="toggleSecDone(3)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿لَا تَعْبُدُونَ إِلَّا اللَّهَ﴾</bdi>: lafdigu waa war (خبر), macnuhuse waa dalab — <bdi dir="rtl" class="ar-inline">«لا تعبدوا»</bdi>.</li><li>Alle wuxuu sheegay ku dhowaad siddeed arrimood oo ah usuusha diinta — arrimo diimaha samaawiga ah ka dhexeeya oo aan la nasakhin: xidhiidhka Alle, waalidka, xigtada iyo bulshada.</li><li><bdi dir="rtl" class="ar-inline">﴿لَا تَعْبُدُونَ إِلَّا اللَّهَ وَبِالْوَالِدَيْنِ إِحْسَانًا﴾</bdi>: xaqa waalidka wuxuu ku xiga xaqa Alle. Samafalka waalidku wuxuu keenaa in carruurtaadu kuu samafalaan; waalidku samafal wuu leeyahay nolol iyo geeriba.</li><li><bdi dir="rtl" class="ar-inline">﴿وَذِي الْقُرْبَىٰ وَالْيَتَامَىٰ وَالْمَسَاكِينِ﴾</bdi>: agoon waa qofka yar ee aabbihii dhintay isagoo aan qaangaarin — <bdi dir="rtl" class="ar-inline">«لا يُتْمَ بعد احتلام»</bdi>. Qof weyn <bdi dir="rtl" class="ar-inline">«agoontii hebel»</bdi> laguma yiraahdo.</li><li><bdi dir="rtl" class="ar-inline">﴿وَقُولُوا لِلنَّاسِ حُسْنًا﴾</bdi>: <bdi dir="rtl" class="ar-inline">«الناس»</bdi> waxaa ku jira gaal iyo muslimba. Waxaa ugu horreeya amar bil-macruuf iyo nahyi canil-munkar. Tusaale: Yahuudi ayaa Nabiga ﷺ ku yiri <bdi dir="rtl" class="ar-inline">«السَّامُ عَلَيْكُمْ»</bdi>, wuxuuna ku jawaabay <bdi dir="rtl" class="ar-inline">«وَعَلَيْكَ»</bdi>. Caa&#x27;isha way habaartay, Nabiguna ﷺ wuxuu yiri: <bdi dir="rtl" class="ar-inline">«إِنَّ اللَّهَ لَا يُحِبُّ الْفُحْشَ وَلَا التَّفَحُّشَ»</bdi>. <bdi dir="rtl" class="ar-inline">«الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ»</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ ثُمَّ تَوَلَّيْتُمْ إِلَّا قَلِيلًا مِنْكُمْ وَأَنْتُمْ مُعْرِضُونَ﴾</bdi>.</li></ul><details class="ayah-links"><summary><span>Aayado sharxaya</span> <bdi dir="rtl" class="al-sum-ar">آيات تُبيِّنها</bdi> <span class="al-count">2</span></summary><ul class="al-list"><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">النساء ٣٦</span><span class="al-explains">يُبيِّن الآية ٨٣</span></div><p class="al-ayah" dir="rtl">﴿۞ وَٱعْبُدُوا۟ ٱللَّهَ وَلَا تُشْرِكُوا۟ بِهِۦ شَيْـًۭٔا ۖ وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًۭا وَبِذِى ٱلْقُرْبَىٰ وَٱلْيَتَٰمَىٰ وَٱلْمَسَٰكِينِ وَٱلْجَارِ ذِى ٱلْقُرْبَىٰ وَٱلْجَارِ ٱلْجُنُبِ وَٱلصَّاحِبِ بِٱلْجَنۢبِ وَٱبْنِ ٱلسَّبِيلِ وَمَا مَلَكَتْ أَيْمَٰنُكُمْ ۗ إِنَّ ٱللَّهَ لَا يُحِبُّ مَن كَانَ مُخْتَالًۭا فَخُورًا﴾</p><p class="al-why" dir="ltr">Isla amarradii: Alle caabuda, waalidka, qaraabada, agoonta iyo masaakiinta u wanaaga.</p><div class="al-meta"><span class="al-src al-src-ibnkathir">Ibn Kathiir · <bdi dir="rtl">ابن كثير</bdi></span></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">الإسراء ٢٣</span><span class="al-explains">يُبيِّن الآية ٨٣</span></div><p class="al-ayah" dir="rtl">﴿۞ وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًا ۚ إِمَّا يَبْلُغَنَّ عِندَكَ ٱلْكِبَرَ أَحَدُهُمَآ أَوْ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفٍّۢ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا قَوْلًۭا كَرِيمًۭا﴾</p><p class="al-why" dir="ltr"><bdi dir="rtl" class="ar-inline">«وَقَضَى رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا»</bdi>: tawxiidka iyo waalidka oo la isku xiray.</p><div class="al-meta"><span class="al-src al-src-ibnkathir">Ibn Kathiir · <bdi dir="rtl">ابن كثير</bdi></span></div></li></ul></details></article><article class="card study-sec" data-sec-idx="4"><div class="card-head"><div><h3 dir="ltr">5. Ballanta dhiigga iyo «qayb kitaabka ka mid ah» (84–86)</h3><div class="ar-pill" dir="rtl">الإيمان ببعض الكتاب</div></div><div class="card-head-right"><span class="badge">البقرة ٨٤–٨٦ · ⏱ 17:58–24:20</span><button class="sec-done-btn" type="button" data-sec="4" onclick="toggleSecDone(4)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿لَا تَسْفِكُونَ دِمَاءَكُمْ وَلَا تُخْرِجُونَ أَنْفُسَكُمْ مِنْ دِيَارِكُمْ﴾</bdi>: saddex ballan — ha is dilina, ha is barakicinina, maxaabiistiinnana fura. Way qireen iyagoo goob-joog ah.</li><li><bdi dir="rtl" class="ar-inline">﴿ثُمَّ أَنْتُمْ هَٰؤُلَاءِ تَقْتُلُونَ أَنْفُسَكُمْ ... تَظَاهَرُونَ عَلَيْهِمْ بِالْإِثْمِ وَالْعُدْوَانِ﴾</bdi>: Madiina hareeraheeda Yahuuddu waxay ahaayeen Banii Qaynuqaac, Banii Qurayda iyo Banii Nadiir. Waxay la safteen Aws iyo Khasraj, dagaalka ayayna isku dileen.</li><li><bdi dir="rtl" class="ar-inline">﴿وَإِنْ يَأْتُوكُمْ أُسَارَىٰ تُفَادُوهُمْ﴾</bdi>: maxaabiista way furan jireen, laakiin dilka iyo barakicinta way samayn jireen: <bdi dir="rtl" class="ar-inline">﴿أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ وَتَكْفُرُونَ بِبَعْضٍ﴾</bdi>.</li><li>Masalo caqiido: camalku ma ka mid yahay iimaanka? Haa — aayaddu fidinta maxaabiista (camal) waxay ugu yeertay <bdi dir="rtl" class="ar-inline">«iimaan»</bdi>.</li><li>Ballantani Israa&#x27;iiliyiinta oo keliya ma aha: muslimiintu waa bulsho keliya oo aan is dilin, maxaabiistoodana fura.</li><li><bdi dir="rtl" class="ar-inline">﴿فَمَا جَزَاءُ مَنْ يَفْعَلُ ذَٰلِكَ مِنْكُمْ إِلَّا خِزْيٌ فِي الْحَيَاةِ الدُّنْيَا وَيَوْمَ الْقِيَامَةِ يُرَدُّونَ إِلَىٰ أَشَدِّ الْعَذَابِ﴾</bdi>; <bdi dir="rtl" class="ar-inline">﴿أُولَٰئِكَ الَّذِينَ اشْتَرَوُا الْحَيَاةَ الدُّنْيَا بِالْآخِرَةِ﴾</bdi> — waa <bdi dir="rtl" class="ar-inline">«adduunyo-yaqaan»</bdi>, ma aha <bdi dir="rtl" class="ar-inline">«aakhiro-yaqaan»</bdi>.</li></ul><details class="ayah-links"><summary><span>Aayado sharxaya</span> <bdi dir="rtl" class="al-sum-ar">آيات تُبيِّنها</bdi> <span class="al-count">2</span></summary><ul class="al-list"><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">البقرة ٥٤</span><span class="al-explains">يُبيِّن الآية ٨٤</span></div><p class="al-ayah" dir="rtl">﴿وَإِذْ قَالَ مُوسَىٰ لِقَوْمِهِۦ يَٰقَوْمِ إِنَّكُمْ ظَلَمْتُمْ أَنفُسَكُم بِٱتِّخَاذِكُمُ ٱلْعِجْلَ فَتُوبُوٓا۟ إِلَىٰ بَارِئِكُمْ فَٱقْتُلُوٓا۟ أَنفُسَكُمْ ذَٰلِكُمْ خَيْرٌۭ لَّكُمْ عِندَ بَارِئِكُمْ فَتَابَ عَلَيْكُمْ ۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ﴾</p><p class="al-why" dir="ltr"><bdi dir="rtl" class="ar-inline">«فَاقْتُلُوا أَنْفُسَكُمْ»</bdi> = midba midka kale dila. Sidaas oo kale <bdi dir="rtl" class="ar-inline">«لَا تَسْفِكُونَ دِمَاءَكُمْ»</bdi> = dhiigga walaalihiin.</p><div class="al-meta"><span class="al-src al-src-ibnkathir">Ibn Kathiir · <bdi dir="rtl">ابن كثير</bdi></span><a class="al-lesson" href="../L08-tafsir-baqara-40-74/index.html">Casharka L08 →</a></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">الحجرات ١١</span><span class="al-explains">يُبيِّن الآية ٨٥</span></div><p class="al-ayah" dir="rtl">﴿يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا يَسْخَرْ قَوْمٌۭ مِّن قَوْمٍ عَسَىٰٓ أَن يَكُونُوا۟ خَيْرًۭا مِّنْهُمْ وَلَا نِسَآءٌۭ مِّن نِّسَآءٍ عَسَىٰٓ أَن يَكُنَّ خَيْرًۭا مِّنْهُنَّ ۖ وَلَا تَلْمِزُوٓا۟ أَنفُسَكُمْ وَلَا تَنَابَزُوا۟ بِٱلْأَلْقَٰبِ ۖ بِئْسَ ٱلِٱسْمُ ٱلْفُسُوقُ بَعْدَ ٱلْإِيمَٰنِ ۚ وَمَن لَّمْ يَتُبْ فَأُو۟لَٰٓئِكَ هُمُ ٱلظَّٰلِمُونَ﴾</p><p class="al-why" dir="ltr"><bdi dir="rtl" class="ar-inline">«وَلَا تَلْمِزُوا أَنْفُسَكُمْ»</bdi>: walaalkaa waa sida naftaada; sidaas ayaa <bdi dir="rtl" class="ar-inline">«تَقْتُلُونَ أَنْفُسَكُمْ»</bdi> lagu fahmaa.</p><div class="al-meta"><span class="al-src al-src-adwa">Adwaa&#x27; al-Bayaan · <bdi dir="rtl">أضواء البيان</bdi></span></div></li></ul></details></article><article class="card study-sec" data-sec-idx="5"><div class="card-head"><div><h3 dir="ltr">6. Rusushii, «qalbiyo xiran» iyo xasadka (87–91)</h3><div class="ar-pill" dir="rtl">موقفهم من الرسل والقرآن</div></div><div class="card-head-right"><span class="badge">البقرة ٨٧–٩١ · ⏱ 24:20–35:07</span><button class="sec-done-btn" type="button" data-sec="5" onclick="toggleSecDone(5)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿وَلَقَدْ آتَيْنَا مُوسَى الْكِتَابَ وَقَفَّيْنَا مِنْ بَعْدِهِ بِالرُّسُلِ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«قفّينا»</bdi> = waxaan raacinnay. Rusushu laba ujeeddo ayay leeyihiin: dadka in la badbaadiyo, iyo in xujada lagu dhammeeyo.</li><li><bdi dir="rtl" class="ar-inline">﴿وَآتَيْنَا عِيسَى ابْنَ مَرْيَمَ الْبَيِّنَاتِ وَأَيَّدْنَاهُ بِرُوحِ الْقُدُسِ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«البيّنات»</bdi> = mucjisooyinkii Ciise (bukaanka bogsiinta, meydka soo nooleynta idanka Alle); <bdi dir="rtl" class="ar-inline">«روح القدس»</bdi> = Jibriil.</li><li><bdi dir="rtl" class="ar-inline">﴿أَفَكُلَّمَا جَاءَكُمْ رَسُولٌ بِمَا لَا تَهْوَى أَنْفُسُكُمُ اسْتَكْبَرْتُمْ فَفَرِيقًا كَذَّبْتُمْ وَفَرِيقًا تَقْتُلُونَ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«كلّما»</bdi> waxay tilmaamtaa ku celcelin — dabeecad joogto ah. Xadiis qudsi: <bdi dir="rtl" class="ar-inline">«مَنْ عَادَى لِي وَلِيًّا فَقَدْ آذَنْتُهُ بِالْحَرْبِ»</bdi>.</li><li><bdi dir="rtl" class="ar-inline">«تقتلون»</bdi> waa fal mudaarac: waxay tilmaamaysaa in dilka anbiyada iyo kuwa xaqa sheega ay weli ku socdaan. <bdi dir="rtl" class="ar-inline">﴿فَقَلِيلًا مَا يُؤْمِنُونَ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«ما»</bdi> waxay noqon kartaa yaraan (in aad u yar ayaa rumeeya) ama diidmo (midna ma rumeeyo).</li><li><bdi dir="rtl" class="ar-inline">﴿وَقَالُوا قُلُوبُنَا غُلْفٌ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«qalbiyadayadu waa xiran yihiin, ha nagu daalin»</bdi>. <bdi dir="rtl" class="ar-inline">﴿بَلْ لَعَنَهُمُ اللَّهُ بِكُفْرِهِمْ فَقَلِيلًا مَا يُؤْمِنُونَ﴾</bdi>. Qofka waxyiga ku jees-jeesa raadkii Yahuudda ayuu haystaa.</li><li><bdi dir="rtl" class="ar-inline">﴿وَلَمَّا جَاءَهُمْ كِتَابٌ مِنْ عِنْدِ اللَّهِ مُصَدِّقٌ لِمَا مَعَهُمْ﴾</bdi> = Qur&#x27;aanka. <bdi dir="rtl" class="ar-inline">﴿وَكَانُوا مِنْ قَبْلُ يَسْتَفْتِحُونَ عَلَى الَّذِينَ كَفَرُوا﴾</bdi> = Alle ayay ka baryi jireen gargaar Nabiga la sugayay. <bdi dir="rtl" class="ar-inline">﴿فَلَمَّا جَاءَهُمْ مَا عَرَفُوا كَفَرُوا بِهِ﴾</bdi> — <bdi dir="rtl" class="ar-inline">«Rasuul aan Yahuudi ahayn?»</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿بِئْسَمَا اشْتَرَوْا بِهِ أَنْفُسَهُمْ أَنْ يَكْفُرُوا بِمَا أَنْزَلَ اللَّهُ بَغْيًا﴾</bdi>: <bdi dir="rtl" class="ar-inline">«بغي»</bdi> = gardarro iyo xasad; waxay ku xadgudbeen doorashada Alle — <bdi dir="rtl" class="ar-inline">﴿اللَّهُ أَعْلَمُ حَيْثُ يَجْعَلُ رِسَالَتَهُ﴾</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿فَبَاءُوا بِغَضَبٍ عَلَىٰ غَضَبٍ﴾</bdi>: cadho diidmada Nabi Muxammad ﷺ, oo saaran cadhadii dilka anbiyada.</li><li><bdi dir="rtl" class="ar-inline">﴿قَالُوا نُؤْمِنُ بِمَا أُنْزِلَ عَلَيْنَا وَيَكْفُرُونَ بِمَا وَرَاءَهُ وَهُوَ الْحَقُّ﴾</bdi>; jawaabta: <bdi dir="rtl" class="ar-inline">﴿قُلْ فَلِمَ تَقْتُلُونَ أَنْبِيَاءَ اللَّهِ مِنْ قَبْلُ إِنْ كُنْتُمْ مُؤْمِنِينَ﴾</bdi>. Iimaanka saxda ahi waa <bdi dir="rtl" class="ar-inline">﴿آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ﴾</bdi> — rusul iyo kutub midna lama kala saaro.</li></ul><details class="ayah-links"><summary><span>Aayado sharxaya</span> <bdi dir="rtl" class="al-sum-ar">آيات تُبيِّنها</bdi> <span class="al-count">3</span></summary><ul class="al-list"><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">آل عمران ٤٩</span><span class="al-explains">يُبيِّن الآية ٨٧</span></div><p class="al-ayah" dir="rtl">﴿وَرَسُولًا إِلَىٰ بَنِىٓ إِسْرَٰٓءِيلَ أَنِّى قَدْ جِئْتُكُم بِـَٔايَةٍۢ مِّن رَّبِّكُمْ ۖ أَنِّىٓ أَخْلُقُ لَكُم مِّنَ ٱلطِّينِ كَهَيْـَٔةِ ٱلطَّيْرِ فَأَنفُخُ فِيهِ فَيَكُونُ طَيْرًۢا بِإِذْنِ ٱللَّهِ ۖ وَأُبْرِئُ ٱلْأَكْمَهَ وَٱلْأَبْرَصَ وَأُحْىِ ٱلْمَوْتَىٰ بِإِذْنِ ٱللَّهِ ۖ وَأُنَبِّئُكُم بِمَا تَأْكُلُونَ وَمَا تَدَّخِرُونَ فِى بُيُوتِكُمْ ۚ إِنَّ فِى ذَٰلِكَ لَءَايَةًۭ لَّكُمْ إِن كُنتُم مُّؤْمِنِينَ﴾</p><p class="al-why" dir="ltr"><bdi dir="rtl" class="ar-inline">«الْبَيِّنَاتِ»</bdi> ee Ciise: wuxuu bogsiiyay indhoolaha iyo barasta, meydkana idinka Alle ayuu ku soo nooleeyay.</p><div class="al-meta"><span class="al-src al-src-adwa">Adwaa&#x27; al-Bayaan · <bdi dir="rtl">أضواء البيان</bdi></span></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">المائدة ٧٠</span><span class="al-explains">يُبيِّن الآية ٨٧</span></div><p class="al-ayah" dir="rtl">﴿لَقَدْ أَخَذْنَا مِيثَٰقَ بَنِىٓ إِسْرَٰٓءِيلَ وَأَرْسَلْنَآ إِلَيْهِمْ رُسُلًۭا ۖ كُلَّمَا جَآءَهُمْ رَسُولٌۢ بِمَا لَا تَهْوَىٰٓ أَنفُسُهُمْ فَرِيقًۭا كَذَّبُوا۟ وَفَرِيقًۭا يَقْتُلُونَ﴾</p><p class="al-why" dir="ltr">Rusul ay beeniyeen iyo rusul ay dileen: isla dabeecaddii Banii Israa&#x27;iil.</p><div class="al-meta"><span class="al-src al-src-adwa">Adwaa&#x27; al-Bayaan · <bdi dir="rtl">أضواء البيان</bdi></span></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">النساء ١٥٥</span><span class="al-explains">يُبيِّن الآية ٨٨</span></div><p class="al-ayah" dir="rtl">﴿فَبِمَا نَقْضِهِم مِّيثَٰقَهُمْ وَكُفْرِهِم بِـَٔايَٰتِ ٱللَّهِ وَقَتْلِهِمُ ٱلْأَنۢبِيَآءَ بِغَيْرِ حَقٍّۢ وَقَوْلِهِمْ قُلُوبُنَا غُلْفٌۢ ۚ بَلْ طَبَعَ ٱللَّهُ عَلَيْهَا بِكُفْرِهِمْ فَلَا يُؤْمِنُونَ إِلَّا قَلِيلًۭا﴾</p><p class="al-why" dir="ltr"><bdi dir="rtl" class="ar-inline">«قُلُوبُنَا غُلْفٌ»</bdi>: maaha sida ay sheegeen; Alle ayaa gaalnimadooda darteed qalbigooda shaabadeeyay.</p><div class="al-meta"><span class="al-src al-src-ibnkathir">Ibn Kathiir · <bdi dir="rtl">ابن كثير</bdi></span></div></li></ul></details></article><article class="card study-sec" data-sec-idx="6"><div class="card-head"><div><h3 dir="ltr">7. Dibiga, buurta Duur iyo jacaylka nolosha (92–96)</h3><div class="ar-pill" dir="rtl">العجل والطور وحب الحياة</div></div><div class="card-head-right"><span class="badge">البقرة ٩٢–٩٦ · ⏱ 35:07–44:30</span><button class="sec-done-btn" type="button" data-sec="6" onclick="toggleSecDone(6)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li><bdi dir="rtl" class="ar-inline">﴿وَلَقَدْ جَاءَكُمْ مُوسَىٰ بِالْبَيِّنَاتِ ثُمَّ اتَّخَذْتُمُ الْعِجْلَ مِنْ بَعْدِهِ وَأَنْتُمْ ظَالِمُونَ﴾</bdi>: Alle wuxuu sheegaa sida runta ah ee ay yihiin, ma aha sida ay isu sheegaan.</li><li><bdi dir="rtl" class="ar-inline">﴿خُذُوا مَا آتَيْنَاكُمْ بِقُوَّةٍ وَاسْمَعُوا قَالُوا سَمِعْنَا وَعَصَيْنَا﴾</bdi>: buurta Duur ayaa dushooda la taagay. Diintu dadaal bay u baahan tahay — <bdi dir="rtl" class="ar-inline">«بقوة»</bdi> annagana waa nala weydiinayaa. Mu&#x27;miniintu waxay yiraahdeen <bdi dir="rtl" class="ar-inline">﴿سَمِعْنَا وَأَطَعْنَا﴾</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿وَأُشْرِبُوا فِي قُلُوبِهِمُ الْعِجْلَ بِكُفْرِهِمْ﴾</bdi>: jacaylkii dibiga ayaa qalbigooda la cabsiiyay sidii biyo; <bdi dir="rtl" class="ar-inline">﴿قُلْ بِئْسَمَا يَأْمُرُكُمْ بِهِ إِيمَانُكُمْ﴾</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿قُلْ إِنْ كَانَتْ لَكُمُ الدَّارُ الْآخِرَةُ عِنْدَ اللَّهِ خَالِصَةً مِنْ دُونِ النَّاسِ فَتَمَنَّوُا الْمَوْتَ إِنْ كُنْتُمْ صَادِقِينَ﴾</bdi>: Nabiga ﷺ markii la doorsiiyay adduun iyo aakhiro, wuxuu doortay Alle agtiisa. <bdi dir="rtl" class="ar-inline">﴿وَلَنْ يَتَمَنَّوْهُ أَبَدًا بِمَا قَدَّمَتْ أَيْدِيهِمْ﴾</bdi> — way og yihiin waxay hore u dirsadeen.</li><li><bdi dir="rtl" class="ar-inline">﴿وَلَتَجِدَنَّهُمْ أَحْرَصَ النَّاسِ عَلَىٰ حَيَاةٍ وَمِنَ الَّذِينَ أَشْرَكُوا﴾</bdi>: <bdi dir="rtl" class="ar-inline">«حياة»</bdi> oo nakiro ah = nolol kasta oo weyn. Tusaalaha Sheekha: askarigooda ma arkaysid isagoo naftiisa u huraya; hubka meel fog ayay ka ganaan.</li><li><bdi dir="rtl" class="ar-inline">﴿يَوَدُّ أَحَدُهُمْ لَوْ يُعَمَّرُ أَلْفَ سَنَةٍ وَمَا هُوَ بِمُزَحْزِحِهِ مِنَ الْعَذَابِ أَنْ يُعَمَّرَ﴾</bdi>: kun sano oo cimri ah kama badbaadiso cadaabka. <bdi dir="rtl" class="ar-inline">«بمزحزحه»</bdi> = bi-munqidihi (ka badbaadiya).</li></ul><details class="ayah-links"><summary><span>Aayado sharxaya</span> <bdi dir="rtl" class="al-sum-ar">آيات تُبيِّنها</bdi> <span class="al-count">3</span></summary><ul class="al-list"><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">الأعراف ١٤٨</span><span class="al-explains">يُبيِّن الآية ٩٢</span></div><p class="al-ayah" dir="rtl">﴿وَٱتَّخَذَ قَوْمُ مُوسَىٰ مِنۢ بَعْدِهِۦ مِنْ حُلِيِّهِمْ عِجْلًۭا جَسَدًۭا لَّهُۥ خُوَارٌ ۚ أَلَمْ يَرَوْا۟ أَنَّهُۥ لَا يُكَلِّمُهُمْ وَلَا يَهْدِيهِمْ سَبِيلًا ۘ ٱتَّخَذُوهُ وَكَانُوا۟ ظَٰلِمِينَ﴾</p><p class="al-why" dir="ltr">Dibigii ay caabudeen: jir dahab ah oo cod leh, oo Muuse maqnaashihiisii la sameeyay.</p><div class="al-meta"><span class="al-src al-src-ibnkathir">Ibn Kathiir · <bdi dir="rtl">ابن كثير</bdi></span></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">الجمعة ٦</span><span class="al-explains">يُبيِّن الآية ٩٤</span></div><p class="al-ayah" dir="rtl">﴿قُلْ يَٰٓأَيُّهَا ٱلَّذِينَ هَادُوٓا۟ إِن زَعَمْتُمْ أَنَّكُمْ أَوْلِيَآءُ لِلَّهِ مِن دُونِ ٱلنَّاسِ فَتَمَنَّوُا۟ ٱلْمَوْتَ إِن كُنتُمْ صَٰدِقِينَ﴾</p><p class="al-why" dir="ltr">Isla loollanka: “haddii aad sheeganaysaan inaad awliyada Alle tihiin, dhimashada jeclaada”.</p><div class="al-meta"><span class="al-src al-src-ibnkathir">Ibn Kathiir · <bdi dir="rtl">ابن كثير</bdi></span></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">الشعراء ٢٠٥</span><span class="al-explains">يُبيِّن الآية ٩٦</span></div><p class="al-ayah" dir="rtl">﴿أَفَرَءَيْتَ إِن مَّتَّعْنَٰهُمْ سِنِينَ﴾</p><p class="al-why" dir="ltr"><bdi dir="rtl" class="ar-inline">«يَوَدُّ أَحَدُهُمْ لَوْ يُعَمَّرُ أَلْفَ سَنَةٍ»</bdi>: haddii sannado badan la raaxeeyo, waxba uma taraan marka cadaabku yimaado.</p><div class="al-meta"><span class="al-src al-src-adwa">Adwaa&#x27; al-Bayaan · <bdi dir="rtl">أضواء البيان</bdi></span></div></li></ul></details></article><article class="card study-sec" data-sec-idx="7"><div class="card-head"><div><h3 dir="ltr">8. Cadaawadda Jibriil iyo tuurista kitaabka (97–101)</h3><div class="ar-pill" dir="rtl">عداوة جبريل ونبذ الكتاب</div></div><div class="card-head-right"><span class="badge">البقرة ٩٧–١٠١ · ⏱ 44:30–49:50</span><button class="sec-done-btn" type="button" data-sec="7" onclick="toggleSecDone(7)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li>Sababta soo degitaanka: Yahuuddu waxay Nabiga ﷺ weydiiyeen su&#x27;aalo; markuu yiri <bdi dir="rtl" class="ar-inline">«Jibriil ayaa waxyiga ii keena»</bdi>, waxay yiraahdeen: <bdi dir="rtl" class="ar-inline">«Kaasi waa cadowgayaga, halaagga ayuu keenaa; Mikaa&#x27;iil (roobka iyo naxariista) hadduu ahaan lahaa waan ku raaci lahayn»</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿قُلْ مَنْ كَانَ عَدُوًّا لِجِبْرِيلَ فَإِنَّهُ نَزَّلَهُ عَلَىٰ قَلْبِكَ بِإِذْنِ اللَّهِ مُصَدِّقًا لِمَا بَيْنَ يَدَيْهِ وَهُدًى وَبُشْرَىٰ لِلْمُؤْمِنِينَ﴾</bdi>: Jibriil waa safiirka qaaliga ah ee Qur&#x27;aanka keenay.</li><li><bdi dir="rtl" class="ar-inline">﴿مَنْ كَانَ عَدُوًّا لِلَّهِ وَمَلَائِكَتِهِ وَرُسُلِهِ وَجِبْرِيلَ وَمِيكَالَ فَإِنَّ اللَّهَ عَدُوٌّ لِلْكَافِرِينَ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«Miikaa&#x27;iil»</bdi> iyo <bdi dir="rtl" class="ar-inline">«Miikaal»</bdi> labadaba waa la yiraahdaa.</li><li><bdi dir="rtl" class="ar-inline">﴿وَلَقَدْ أَنْزَلْنَا إِلَيْكَ آيَاتٍ بَيِّنَاتٍ وَمَا يَكْفُرُ بِهَا إِلَّا الْفَاسِقُونَ﴾</bdi>: faasiqiin = kuwa ka baxay xadka iyo adeecidda Alle.</li><li><bdi dir="rtl" class="ar-inline">﴿أَوَكُلَّمَا عَاهَدُوا عَهْدًا نَبَذَهُ فَرِيقٌ مِنْهُمْ﴾</bdi> — taa beddelkeeda mu&#x27;miniinta: <bdi dir="rtl" class="ar-inline">﴿مِنَ الْمُؤْمِنِينَ رِجَالٌ صَدَقُوا مَا عَاهَدُوا اللَّهَ عَلَيْهِ﴾</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿نَبَذَ فَرِيقٌ مِنَ الَّذِينَ أُوتُوا الْكِتَابَ كِتَابَ اللَّهِ وَرَاءَ ظُهُورِهِمْ﴾</bdi>: waxay ku qurxiyeen dahab iyo xariir, kaniisadda ayay dhigeen, haddana Alle wuxuu ku tilmaamay <bdi dir="rtl" class="ar-inline">«tuuray»</bdi> — maxaa yeelay kuma camal falin. Su&#x27;aasha annaga: haddii Qur&#x27;aanka masaajidka lagu dhigo, xafiiska, suuqa, guriga iyo qabiilkana ka maqan yahay, sow tuuris ma aha? Soomaalidu waxay tiraahdaa <bdi dir="rtl" class="ar-inline">«kitaab-xore»</bdi> ama <bdi dir="rtl" class="ar-inline">«loox-tuur»</bdi>.</li><li>Kitaabka marka la tuuro, laba shay ayaa beddela: rumaynta waxaa ku beddela khuraafaad iyo sixir; dhaqankana waxaa ku beddela qawaaniin iyo xeerar dadku sameeyeen.</li></ul><details class="ayah-links"><summary><span>Aayado sharxaya</span> <bdi dir="rtl" class="al-sum-ar">آيات تُبيِّنها</bdi> <span class="al-count">2</span></summary><ul class="al-list"><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">الشعراء ١٩٣</span><span class="al-explains">يُبيِّن الآية ٩٧</span></div><p class="al-ayah" dir="rtl">﴿نَزَلَ بِهِ ٱلرُّوحُ ٱلْأَمِينُ﴾</p><p class="al-why" dir="ltr"><bdi dir="rtl" class="ar-inline">«نَزَّلَهُ عَلَى قَلْبِكَ»</bdi>: Jibriil, ruuxa aaminka ah, ayaa Qur&#x27;aanka ku soo dejiyay qalbiga Nabiga ﷺ.</p><div class="al-meta"><span class="al-src al-src-adwa">Adwaa&#x27; al-Bayaan · <bdi dir="rtl">أضواء البيان</bdi></span></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">الأنفال ٥٦</span><span class="al-explains">يُبيِّن الآية ١٠٠</span></div><p class="al-ayah" dir="rtl">﴿ٱلَّذِينَ عَٰهَدتَّ مِنْهُمْ ثُمَّ يَنقُضُونَ عَهْدَهُمْ فِى كُلِّ مَرَّةٍۢ وَهُمْ لَا يَتَّقُونَ﴾</p><p class="al-why" dir="ltr"><bdi dir="rtl" class="ar-inline">«أَوَكُلَّمَا عَاهَدُوا عَهْدًا نَبَذَهُ فَرِيقٌ»</bdi>: ballan-jebin joogto ah, <bdi dir="rtl" class="ar-inline">«يَنْقُضُونَ عَهْدَهُمْ فِي كُلِّ مَرَّةٍ»</bdi>.</p><div class="al-meta"><span class="al-src al-src-adwa">Adwaa&#x27; al-Bayaan · <bdi dir="rtl">أضواء البيان</bdi></span></div></li></ul></details></article><article class="card study-sec" data-sec-idx="8"><div class="card-head"><div><h3 dir="ltr">9. Sixirka iyo Haaruut iyo Maaruut (102–103)</h3><div class="ar-pill" dir="rtl">السحر وهاروت وماروت</div></div><div class="card-head-right"><span class="badge">البقرة ١٠٢–١٠٣ · ⏱ 49:50–1:00:05</span><button class="sec-done-btn" type="button" data-sec="8" onclick="toggleSecDone(8)" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Understood</span></button></div></div><ul class="clean-list" dir="ltr"><li>Markii kitaabka la tuuro, maxaa buuxiya meesha? Rumaynta waxaa ku beddela khuraafaad, sixir iyo dhowshad.</li><li><bdi dir="rtl" class="ar-inline">﴿وَاتَّبَعُوا مَا تَتْلُو الشَّيَاطِينُ عَلَىٰ مُلْكِ سُلَيْمَانَ وَمَا كَفَرَ سُلَيْمَانُ وَلَٰكِنَّ الشَّيَاطِينَ كَفَرُوا يُعَلِّمُونَ النَّاسَ السِّحْرَ﴾</bdi>: Nabi Sulaymaan ma gaaloobin.</li><li><bdi dir="rtl" class="ar-inline">﴿وَمَا أُنْزِلَ عَلَى الْمَلَكَيْنِ بِبَابِلَ هَارُوتَ وَمَارُوتَ﴾</bdi>: Baabil waa dhul Ciraaq ku yaal. Waqtigaas sixirku aad buu u batay, lamana kala garan karin mucjisada iyo sixirka. Alle wuxuu soo dejiyay laba malag oo sixirka bara si looga digo. Tusaale: saaxiriintii Fircoon sixirkooda ayaa bartay inaanay mucjisadu sixir ahayn, sidaas ayay ku rumeeyeen.</li><li><bdi dir="rtl" class="ar-inline">﴿وَمَا يُعَلِّمَانِ مِنْ أَحَدٍ حَتَّىٰ يَقُولَا إِنَّمَا نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ﴾</bdi>: sixirka barashadiisa iyo ku dhaqankiisa waa gaalnimo; qofka u taga faaliyaha iyo saaxirka wuxuu ka gaaloobay diintii Nabi Muxammad ﷺ.</li><li><bdi dir="rtl" class="ar-inline">﴿فَيَتَعَلَّمُونَ مِنْهُمَا مَا يُفَرِّقُونَ بِهِ بَيْنَ الْمَرْءِ وَزَوْجِهِ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«سحر التفريق»</bdi> (kala-kaxeyn). Waxaa kale oo jira <bdi dir="rtl" class="ar-inline">«سحر المحبة»</bdi> (is-jeclaysiin — <bdi dir="rtl" class="ar-inline">«madiido»</bdi>) iyo <bdi dir="rtl" class="ar-inline">«لقمة الحجر»</bdi> (raad-qaad). Dhammaan waa xaaraan, caqiidadana way dumiyaan.</li><li><bdi dir="rtl" class="ar-inline">﴿وَمَا هُمْ بِضَارِّينَ بِهِ مِنْ أَحَدٍ إِلَّا بِإِذْنِ اللَّهِ﴾</bdi> iyo <bdi dir="rtl" class="ar-inline">﴿قُلْ لَنْ يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا﴾</bdi>: adkaarta iyo cibaadada samee, Allena magan geli.</li><li><bdi dir="rtl" class="ar-inline">﴿وَيَتَعَلَّمُونَ مَا يَضُرُّهُمْ وَلَا يَنْفَعُهُمْ﴾</bdi>: saaxirka ha u dhowaanin, carruurtaadana bar. Dadka qaar ayaa saaxirka <bdi dir="rtl" class="ar-inline">«awliyo»</bdi> u yaqaan. Tusaalaha Sheekha: kabo-tole marka hore kabihiisa eeg; saaxirka xaalkiisa ayaa ku tusaya waxa uu yahay.</li><li><bdi dir="rtl" class="ar-inline">﴿وَلَقَدْ عَلِمُوا لَمَنِ اشْتَرَاهُ مَا لَهُ فِي الْآخِرَةِ مِنْ خَلَاقٍ﴾</bdi>: <bdi dir="rtl" class="ar-inline">«خلاق»</bdi> = nasiib. Cilmigu waa saddex: cilmi la ammaano (waxyiga), cilmi la caayo (sixirka), iyo cilmi marna la ammaano marna la caayo (cilmiga maaddiga ah: haddaanu diinta ka hor imaan waa la ammaanaa). <bdi dir="rtl" class="ar-inline">﴿وَلَوْ أَنَّهُمْ آمَنُوا وَاتَّقَوْا لَمَثُوبَةٌ مِنْ عِنْدِ اللَّهِ خَيْرٌ﴾</bdi> — iimaan iyo taqwo ayaa nala weydiiyay, sixir iyo khuraafaad ayaa nala diiday.</li></ul><details class="ayah-links"><summary><span>Aayado sharxaya</span> <bdi dir="rtl" class="al-sum-ar">آيات تُبيِّنها</bdi> <span class="al-count">3</span></summary><ul class="al-list"><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">طه ٦٦</span><span class="al-explains">يُبيِّن الآية ١٠٢</span></div><p class="al-ayah" dir="rtl">﴿قَالَ بَلْ أَلْقُوا۟ ۖ فَإِذَا حِبَالُهُمْ وَعِصِيُّهُمْ يُخَيَّلُ إِلَيْهِ مِن سِحْرِهِمْ أَنَّهَا تَسْعَىٰ﴾</p><p class="al-why" dir="ltr">Sixirku khayaal buu abuuraa: ulihii iyo xadhkihii waxay u ekaadeen inay socdaan.</p><div class="al-meta"><span class="al-src al-src-ibnkathir">Ibn Kathiir · <bdi dir="rtl">ابن كثير</bdi></span></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">الأعراف ١١٦</span><span class="al-explains">يُبيِّن الآية ١٠٢</span></div><p class="al-ayah" dir="rtl">﴿قَالَ أَلْقُوا۟ ۖ فَلَمَّآ أَلْقَوْا۟ سَحَرُوٓا۟ أَعْيُنَ ٱلنَّاسِ وَٱسْتَرْهَبُوهُمْ وَجَآءُو بِسِحْرٍ عَظِيمٍۢ﴾</p><p class="al-why" dir="ltr">Saaxiriintii Fircoon <bdi dir="rtl" class="ar-inline">«سَحَرُوا أَعْيُنَ النَّاسِ»</bdi>: indhaha dadka ayay sixreen, waxba ma beddelin.</p><div class="al-meta"><span class="al-src al-src-ibnkathir">Ibn Kathiir · <bdi dir="rtl">ابن كثير</bdi></span></div></li><li class="al-item"><div class="al-ref" dir="rtl"><span class="al-ref-name">التوبة ٥١</span><span class="al-explains">يُبيِّن الآية ١٠٢</span></div><p class="al-ayah" dir="rtl">﴿قُل لَّن يُصِيبَنَآ إِلَّا مَا كَتَبَ ٱللَّهُ لَنَا هُوَ مَوْلَىٰنَا ۚ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ﴾</p><p class="al-why" dir="ltr">Sheekhu: waxba nama gaaraan wixii Alle noo qoray mooyee; <bdi dir="rtl" class="ar-inline">«وَمَا هُمْ بِضَارِّينَ بِهِ مِنْ أَحَدٍ إِلَّا بِإِذْنِ اللَّهِ»</bdi>.</p><div class="al-meta"><span class="al-src al-src-sheikh">Sheekha · <bdi dir="rtl">الشيخ</bdi></span><a class="al-src al-time" href="https://www.youtube.com/watch?v=gyq63hg3MD0&amp;t=3365s" target="_blank" rel="noopener">⏱ 56:05</a></div></li></ul></details></article>
         <article class="card highlight-gold" id="takeawaysCard"><div class="card-head"><h3>Qodobbo Muhiim u ah Imtixaanka (Exam Key Takeaways)</h3><button class="ctrl-btn sm" type="button" onclick="copyTakeaways()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy Notes</span></button></div><ul class="clean-list" dir="ltr"><li>Qisada Yahuudda waa muraayad: cudurradooda — beddelidda kitaabka, nifaaqa, kibirka, xasadka — yaanay ummaddan ku dhicin.</li><li><bdi dir="rtl" class="ar-inline">«أماني»</bdi> (rajo camal la&#x27;aan) waa la diiday; <bdi dir="rtl" class="ar-inline">«رجاء»</bdi> (rajo camal leh) waa la ogol yahay.</li><li>Beddelidda lafdiga iyo beddelidda macnaha waa isku xukun.</li><li><bdi dir="rtl" class="ar-inline">﴿وَأَحَاطَتْ بِهِ خَطِيئَتُهُ﴾</bdi> = gaalnimo (Ahlus-Sunnah); Khawaarijtu waxay ka dhigeen dembi-gale kasta.</li><li>Ballanta 83: towxiid, waalid, xigto, agoon, masaakiin, hadal wanaagsan, salaad, zako — usuul aan la nasakhin.</li><li>Agoon = qof yar oo aabbihii dhintay ka hor qaangaarka; <bdi dir="rtl" class="ar-inline">«لا يتم بعد احتلام»</bdi>.</li><li><bdi dir="rtl" class="ar-inline">﴿أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ﴾</bdi>: camalku waa qayb iimaanka ka mid ah.</li><li>Sababta gaalnimadooda: <bdi dir="rtl" class="ar-inline">«بغي»</bdi> — xasad Nabiga ﷺ Carab ah.</li><li>Alle ma rabo <bdi dir="rtl" class="ar-inline">«سمعنا وعصينا»</bdi>; mu&#x27;miniintu waxay yiraahdaan <bdi dir="rtl" class="ar-inline">«سمعنا وأطعنا»</bdi>.</li><li>Kitaabka in la qurxiyo laakiin aan lagu camal falin waa <bdi dir="rtl" class="ar-inline">﴿نَبَذَ ... وَرَاءَ ظُهُورِهِمْ﴾</bdi>.</li><li>Haaruut iyo Maaruut: laba malag oo Baabil (Ciraaq) loo soo dejiyay imtixaan iyo digniin ahaan; sixirka barashadiisa iyo ku dhaqankiisu waa gaalnimo.</li><li>Sixirku waxba ma yeelo Alle idankiis la&#x27;aanteed — magan-galka Alle iyo adkaarta ku adkayso.</li></ul></article>
       </div>
       <div class="split-wrap" id="soSplitWrap">
@@ -1177,7 +1006,7 @@
   </div>
 
   <nav class="mobile-dock" aria-label="Mobile study navigation">
-    <button class="dock-btn active" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>Map</span></button>
+    <button class="dock-btn active" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>Guud</span></button>
     <button class="dock-btn" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Somali</span></button>
     <button class="dock-btn" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>عربي</span></button>
     <button class="dock-btn" data-tab="vocab" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="16" height="13" rx="2"/><path d="M7 3h13a2 2 0 0 1 2 2v10"/></svg><span>Cards</span></button>
@@ -1189,7 +1018,6 @@
 
   <script>
     const LESSON_ID = "L09";
-    const MIND_MAP = {"label_ar": "تفسير سورة البقرة ٧٥–١٠٣", "label_so": "Al-Baqara 75–103: dabeecadaha Yahuudda", "kind": "root", "summary_so": "Aayadaha 75–103 waxay sii wadaan qisada Banii Israa'iil: sababta aan loo rajayn karin iimaankooda (75–77), caamadooda iyo culimadooda (78–79), sheegashadooda «maalmo tirsan» (80–82), ballantii Alle ka qaaday (83–86), sida ay rusushii u diideen (87–93), jacaylka ay nolosha u qabaan (94–96), cadaawadda Jibriil (97–101) iyo sidii ay kitaabka u tuureen oo sixir u raaceen (101–103).", "children": [{"label_ar": "١. لا تطمعوا في إيمانهم (٧٥–٧٧)", "label_so": "1. Ha ka filanina inay rumeeyaan (75–77)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿يَسْمَعُونَ كَلَامَ اللَّهِ ثُمَّ يُحَرِّفُونَهُ مِنْ بَعْدِ مَا عَقَلُوهُ وَهُمْ يَعْلَمُونَ﴾", "label_so": "Waxay maqli jireen hadalka Alle, ka dibna way beddeli jireen iyagoo garanaya", "kind": "evidence", "badge": "آية"}, {"label_ar": "﴿يَسْمَعُونَ كَلَامَ اللَّهِ﴾ ردٌّ على المعتزلة: القرآن كلام الله غير مخلوق", "label_so": "Aayaddu waxay burisaa sheegashada Muctasilada ee ah in Qur'aanku makhluuq yahay", "kind": "consideration", "badge": "عقيدة"}, {"label_ar": "﴿أَتُحَدِّثُونَهُمْ بِمَا فَتَحَ اللَّهُ عَلَيْكُمْ لِيُحَاجُّوكُمْ بِهِ﴾", "label_so": "Waxay isku dardaarami jireen: «sifada Nabiga ha u sheegina mu'miniinta»", "kind": "example", "badge": "نفاق"}, {"label_ar": "﴿يَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ﴾ — راقب نظر الله لا نظر الناس", "label_so": "Addoonka mu'minka ah wuxuu ka fiirsadaa isha Alle, ma aha isha dadka", "kind": "consideration", "badge": "تزكية"}]}, {"label_ar": "٢. الأميون والكتبة (٧٨–٧٩)", "label_so": "2. Caamada iyo culimada beddelay kitaabka (78–79)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "«الأمّي»: لا يقرأ ولا يكتب — مدحٌ في حق النبي ﷺ وحده، ونقصٌ في غيره", "label_so": "Ummiyadu waa ammaan Nabiga ﷺ keliya; dadka kale waa dhaliil", "kind": "definition", "badge": "تعريف"}, {"label_ar": "«الأماني»: رجاءٌ بلا عمل؛ أما «الرجاء» فمعه عمل", "label_so": "Amaani = rajo camal la'aan ah (waa la diiday); raja = rajo camal leh (waa la ogol yahay)", "kind": "rule", "badge": "فرق"}, {"label_ar": "﴿فَوَيْلٌ لِلَّذِينَ يَكْتُبُونَ الْكِتَابَ بِأَيْدِيهِمْ ثُمَّ يَقُولُونَ هَٰذَا مِنْ عِنْدِ اللَّهِ لِيَشْتَرُوا بِهِ ثَمَنًا قَلِيلًا﴾", "label_so": "Halaag kuwa gacmahooda ku qora kitaabka, kana dhiga «waxyi» si ay lacag yar ugu helaan", "kind": "evidence", "badge": "آية"}, {"label_ar": "تحريف اللفظ وتحريف المعنى كلاهما مذموم", "label_so": "Diinta in gacmaha lagu beddelo iyo in macnaha lagu beddelo waa isku mid", "kind": "rule", "badge": "قاعدة"}]}, {"label_ar": "٣. دعوى «أيامًا معدودة» (٨٠–٨٢)", "label_so": "3. Sheegashada «maalmo tirsan» (80–82)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿لَنْ تَمَسَّنَا النَّارُ إِلَّا أَيَّامًا مَعْدُودَةً﴾ — الأربعون يومًا التي عبدوا فيها العجل", "label_so": "Waxay yiraahdeen: naartu waxay na taabanaysaa afartankii maalmood ee aan dibiga caabudnay uun", "kind": "example", "badge": "دعوى"}, {"label_ar": "«بلى» تُبطل النفي السابق", "label_so": "«بلى» waxay burisaa diidmadii hore: haa, way idin taabanaysaa", "kind": "rule", "badge": "لغة"}, {"label_ar": "﴿وَأَحَاطَتْ بِهِ خَطِيئَتُهُ﴾ = الكفر عند أهل السنة، خلافًا للخوارج", "label_so": "Khawaarijtu waxay ka qaateen: dembi-gale kasta naarta ha ku waaro. Ahlus-Sunnadu: waa gaalnimo, ku dhimasho toobad la'aan", "kind": "consideration", "badge": "عقيدة"}, {"label_ar": "الناس فريقان: أصحاب النار وأصحاب الجنة — والاختيار في الدنيا", "label_so": "Labada koox uun baa jira; kaarka halkan (adduunka) ayaa laga qaataa", "kind": "main_idea", "badge": "خلاصة"}]}, {"label_ar": "٤. الميثاق: أصول الدين المشتركة (٨٣)", "label_so": "4. Ballanta: aasaaska diimaha (83)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿لَا تَعْبُدُونَ﴾ خبرٌ بمعنى الطلب: لا تعبدوا", "label_so": "Lafdigu waa war, macnuhuse waa amar: ha caabudina Alle mooyee", "kind": "rule", "badge": "بلاغة"}, {"label_ar": "﴿لَا تَعْبُدُونَ إِلَّا اللَّهَ وَبِالْوَالِدَيْنِ إِحْسَانًا وَذِي الْقُرْبَىٰ وَالْيَتَامَىٰ وَالْمَسَاكِينِ وَقُولُوا لِلنَّاسِ حُسْنًا وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ﴾", "label_so": "Ku dhowaad siddeed amar oo aan la nasakhin: xidhiidhka Alle, waalidka, xigtada iyo bulshada", "kind": "evidence", "badge": "آية"}, {"label_ar": "اليتيم: من مات أبوه قبل البلوغ — «لا يُتْمَ بعد احتلام»", "label_so": "Agoon waa qofka yar ee aabbihii dhintay ka hor qaangaarka; qaangaar ka dib agoonnimo ma jirto", "kind": "definition", "badge": "تعريف"}, {"label_ar": "«الناس» يشمل المسلم والكافر — «الكلمة الطيبة صدقة»", "label_so": "Hadalka wanaagsan waa dadka oo dhan; tusaalaha «السام عليكم» iyo «وعليك»", "kind": "example", "badge": "أدب"}]}, {"label_ar": "٥. ميثاق الدماء والإيمان ببعض الكتاب (٨٤–٨٦)", "label_so": "5. Ballanta dhiigga iyo rumaynta qayb ka mid ah kitaabka (84–86)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿لَا تَسْفِكُونَ دِمَاءَكُمْ وَلَا تُخْرِجُونَ أَنْفُسَكُمْ مِنْ دِيَارِكُمْ﴾", "label_so": "Saddex ballan: ha is dilina, ha is barakicinina, maxaabiistiinnana fura", "kind": "rule", "badge": "ميثاق"}, {"label_ar": "قريظة والنضير وقينقاع مع الأوس والخزرج", "label_so": "Qabaa'ilka Yahuudda ee Madiina waxay la safteen Aws iyo Khasraj, wayna is dileen", "kind": "example", "badge": "تاريخ"}, {"label_ar": "﴿أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ وَتَكْفُرُونَ بِبَعْضٍ﴾ — الأعمال من مسمى الإيمان", "label_so": "Camalka (fidinta maxaabiista) waxaa loogu yeeray «iimaan»: camalku wuxuu ka mid yahay iimaanka", "kind": "consideration", "badge": "عقيدة"}, {"label_ar": "الخطاب يتناول هذه الأمة أيضًا", "label_so": "Ummaddan muslimka ahna waa laga doonayaa: ha is dilin, maxaabiistaadana fur", "kind": "consideration", "badge": "تنبيه"}]}, {"label_ar": "٦. موقفهم من الرسل والقرآن (٨٧–٩١)", "label_so": "6. Sida ay rusushii iyo Qur'aanka u diideen (87–91)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿أَفَكُلَّمَا جَاءَكُمْ رَسُولٌ بِمَا لَا تَهْوَى أَنْفُسُكُمُ اسْتَكْبَرْتُمْ فَفَرِيقًا كَذَّبْتُمْ وَفَرِيقًا تَقْتُلُونَ﴾", "label_so": "Markasta oo rasuul yimaado: koox waad beenisaan, koox waad dishaan", "kind": "evidence", "badge": "آية"}, {"label_ar": "«تقتلون» مضارع: استمرار قتل الأنبياء؛ ﴿فَقَلِيلًا مَا يُؤْمِنُونَ﴾: «ما» للتقليل أو للنفي; «روح القدس» = جبريل", "label_so": "Fal joogto ah; «ما» = in aad u yar ama midna; Ruuxul-Qudus waa Jibriil", "kind": "rule", "badge": "لغة"}, {"label_ar": "«كلّما» تفيد التكرار", "label_so": "«كلّما» = markasta; dabeecad joogto ah", "kind": "rule", "badge": "لغة"}, {"label_ar": "﴿قُلُوبُنَا غُلْفٌ﴾ = عليها أغطية لا تفقه", "label_so": "«Qalbiyadayadu waa xiran yihiin»: jawaabta kibirka iyo jees-jeeska", "kind": "definition", "badge": "غريب"}, {"label_ar": "﴿يَسْتَفْتِحُونَ عَلَى الَّذِينَ كَفَرُوا﴾ = يستنصرون بالنبي المنتظر", "label_so": "Ka hor Islaamka waxay Alle ka baryi jireen gargaar Nabiga la sugayo; markuu yimid way diideen", "kind": "definition", "badge": "غريب"}, {"label_ar": "﴿بَغْيًا أَنْ يُنَزِّلَ اللَّهُ مِنْ فَضْلِهِ﴾ — الحسد سبب الكفر", "label_so": "Xasad: Nabigu Carab buu ahaa, ma ahayn Yahuudi", "kind": "main_idea", "badge": "سبب"}, {"label_ar": "﴿فَبَاءُوا بِغَضَبٍ عَلَىٰ غَضَبٍ﴾", "label_so": "Cadho kore oo cadho kale ku saaran: tii anbiyada dilka iyo tii Nabi Muxammad ﷺ diidmadiisa", "kind": "rule", "badge": "تفسير"}]}, {"label_ar": "٧. العجل والطور وحب الحياة (٩٢–٩٦)", "label_so": "7. Dibiga, buurta iyo jacaylka nolosha (92–96)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿خُذُوا مَا آتَيْنَاكُمْ بِقُوَّةٍ﴾ — ﴿قَالُوا سَمِعْنَا وَعَصَيْنَا﴾", "label_so": "Diintu dadaal bay u baahan tahay; mu'miniintu waxay yiraahdaan ﴿سَمِعْنَا وَأَطَعْنَا﴾", "kind": "rule", "badge": "قاعدة"}, {"label_ar": "﴿وَأُشْرِبُوا فِي قُلُوبِهِمُ الْعِجْلَ﴾ = خالط حبُّه قلوبهم", "label_so": "Jacaylka dibiga ayaa qalbigooda la cabsiiyay sidii biyo", "kind": "definition", "badge": "غريب"}, {"label_ar": "﴿فَتَمَنَّوُا الْمَوْتَ إِنْ كُنْتُمْ صَادِقِينَ﴾ — ﴿وَلَنْ يَتَمَنَّوْهُ أَبَدًا﴾", "label_so": "Haddii jannadu idiin gaar tahay, geeri codsada; weligood ma codsan doonaan", "kind": "evidence", "badge": "تحدي"}, {"label_ar": "﴿وَلَتَجِدَنَّهُمْ أَحْرَصَ النَّاسِ عَلَىٰ حَيَاةٍ﴾ — تنكير «حياة» للتعظيم", "label_so": "Dadka ugu nolol jecel, xataa ka badan mushrikiinta; ﴿يَوَدُّ أَحَدُهُمْ لَوْ يُعَمَّرُ أَلْفَ سَنَةٍ﴾", "kind": "example", "badge": "واقع"}, {"label_ar": "﴿وَمَا هُوَ بِمُزَحْزِحِهِ مِنَ الْعَذَابِ﴾ = بمُنقِذه", "label_so": "Kun sano oo cimri ah kama badbaadiso cadaabka", "kind": "definition", "badge": "غريب"}]}, {"label_ar": "٨. عداوة جبريل ونبذ الكتاب (٩٧–١٠١)", "label_so": "8. Cadaawadda Jibriil iyo tuurista kitaabka (97–101)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "قالوا: جبريل عدوّنا يأتي بالعذاب، ولو كان ميكائيل لآمنّا", "label_so": "Waxay yiraahdeen: Jibriil waa cadowgayaga; Mikaa'iil (roobka iyo rizqiga) hadduu ahaan lahaa waan raaci lahayn", "kind": "example", "badge": "سبب النزول"}, {"label_ar": "﴿مَنْ كَانَ عَدُوًّا لِلَّهِ وَمَلَائِكَتِهِ وَرُسُلِهِ وَجِبْرِيلَ وَمِيكَالَ فَإِنَّ اللَّهَ عَدُوٌّ لِلْكَافِرِينَ﴾", "label_so": "Cidda malag nacda Alle ayaa cadow u ah", "kind": "evidence", "badge": "آية"}, {"label_ar": "﴿نَبَذَ فَرِيقٌ مِنَ الَّذِينَ أُوتُوا الْكِتَابَ كِتَابَ اللَّهِ وَرَاءَ ظُهُورِهِمْ﴾", "label_so": "Waxay ku qurxiyeen dahab iyo xariir, haddana Alle wuxuu ku tilmaamay «tuuray» maxaa yeelay kuma camal falin", "kind": "rule", "badge": "قاعدة"}, {"label_ar": "العبرة بالعمل لا بالقول — «كتاب-xore» / «loox-tuur»", "label_so": "Qur'aanka haddii masaajidka lagu dhigo, suuqa iyo guriga iyo xafiiskana ka maqan yahay, taasi waa tuuris", "kind": "consideration", "badge": "تنبيه"}, {"label_ar": "إذا نُبذ الكتاب: عقيدةً حلّ محلّه السحر والخرافة، وسلوكًا حلّت القوانين والأعراف", "label_so": "Rumaynta: sixir iyo khuraafaad; dhaqanka: qawaaniin iyo xeerar", "kind": "main_idea", "badge": "سنة"}]}, {"label_ar": "٩. السحر وهاروت وماروت (١٠٢–١٠٣)", "label_so": "9. Sixirka iyo Haaruut iyo Maaruut (102–103)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿وَاتَّبَعُوا مَا تَتْلُو الشَّيَاطِينُ عَلَىٰ مُلْكِ سُلَيْمَانَ وَمَا كَفَرَ سُلَيْمَانُ﴾", "label_so": "Markii kitaabka la tuuray, khuraafaad iyo sixir ayaa beddelay; Nabi Sulaymaan ma gaaloobin", "kind": "evidence", "badge": "آية"}, {"label_ar": "الملكان ببابل (أرض بالعراق) أُنزلا ابتلاءً ليُعلِّما الناس الفرق بين السحر والمعجزة", "label_so": "Labada malag waxay sixirka u bari jireen si looga digo oo loo kala garto mucjisada iyo sixirka", "kind": "main_idea", "badge": "تفسير"}, {"label_ar": "﴿إِنَّمَا نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ﴾ — تعلُّم السحر والعمل به كفر", "label_so": "Sixirka barashadiisa iyo ku dhaqankiisa waa gaalnimo; qofka u taga faaliyaha iyo saaxirka", "kind": "rule", "badge": "حكم"}, {"label_ar": "سحر التفريق وسحر المحبة («madiido») و«لقمة الحجر»", "label_so": "Noocyada sixirka: kala-kaxeyn, is-jeclaysiin iyo raad-qaad", "kind": "example", "badge": "أنواع"}, {"label_ar": "﴿وَمَا هُمْ بِضَارِّينَ بِهِ مِنْ أَحَدٍ إِلَّا بِإِذْنِ اللَّهِ﴾", "label_so": "Sixirku waxba ma yeelo Alle qadartiis la'aanteed; adkaarta iyo magan-galka Alle", "kind": "rule", "badge": "عقيدة"}, {"label_ar": "﴿مَا لَهُ فِي الْآخِرَةِ مِنْ خَلَاقٍ﴾ — العلم ثلاثة: ممدوح (الوحي)، ومذموم (السحر)، وعلم دنيوي يُمدح ما لم يخالف الدين", "label_so": "Cilmigu waa saddex: la ammaano (waxyiga), la caayo (sixirka), iyo cilmi maaddi ah oo la ammaano haddaanu diinta ka hor imaan", "kind": "rule", "badge": "قاعدة"}]}]};
     const FLASHCARDS = [{"front_ar": "لماذا لا يُطمع في إيمان اليهود (٧٥)؟", "back_ar": "لأنهم حرّفوا كلام الله من بعد ما عقلوه وهم يعلمون.", "back_so": "Way beddeleen iyagoo garanaya.", "tag": "تفسير"}, {"front_ar": "على أي فرقة يُرَدّ بقوله ﴿يَسْمَعُونَ كَلَامَ اللَّهِ﴾؟", "back_ar": "على المعتزلة القائلين بخلق القرآن؛ فالقرآن كلام الله غير مخلوق.", "back_so": "Muctasilada.", "tag": "عقيدة"}, {"front_ar": "بماذا تواصى اليهود إذا خلا بعضهم إلى بعض؟", "back_ar": "ألّا يحدّثوا المؤمنين بصفة النبي ﷺ في التوراة لئلا يحاجّوهم بها عند الله.", "back_so": "Sifada Nabiga ha u sheegina mu'miniinta.", "tag": "تفسير"}, {"front_ar": "متى تكون الأمّية مدحًا؟", "back_ar": "في حق النبي ﷺ وحده، لئلا يُقال أخذ الوحي من الكتب؛ وفي غيره نقص.", "back_so": "Nabiga keliya.", "tag": "عقيدة"}, {"front_ar": "ما الفرق بين الأماني والرجاء؟", "back_ar": "الأماني رجاء بلا عمل (مذموم)، والرجاء ما صحبه عمل (محمود).", "back_so": "Amaani = camal la'aan; rajo = camal leh.", "tag": "لغة"}, {"front_ar": "ما «الثمن القليل» الذي اشتروه بتحريف الكتاب؟", "back_ar": "مصالح الدنيا: مال، أو إرضاء حاكم بتليين حكم.", "back_so": "Maslaxad adduun.", "tag": "تفسير"}, {"front_ar": "ما الأيام المعدودة في دعواهم؟", "back_ar": "الأربعون يومًا التي عبدوا فيها العجل.", "back_so": "Afartan maalmood.", "tag": "تفسير"}, {"front_ar": "ما معنى «بلى» في ﴿بَلَىٰ مَنْ كَسَبَ سَيِّئَةً﴾؟", "back_ar": "حرف جواب يُبطل النفي السابق: بل تمسّكم النار.", "back_so": "Waxay burisaa diidmada.", "tag": "لغة"}, {"front_ar": "كيف استدل الخوارج بـ﴿وَأَحَاطَتْ بِهِ خَطِيئَتُهُ﴾؟ وما جواب أهل السنة؟", "back_ar": "خلّدوا صاحب الكبيرة؛ وأهل السنة: الإحاطة هي الكفر، والآية في الكفار.", "back_so": "Khawaarij vs Ahlus-Sunnah.", "tag": "عقيدة"}, {"front_ar": "ما الأصول المأخوذة في ميثاق بني إسرائيل (٨٣)؟", "back_ar": "التوحيد، بر الوالدين، ذو القربى، اليتامى، المساكين، القول الحسن، الصلاة، الزكاة.", "back_so": "Siddeed arrimood oo aan la nasakhin.", "tag": "أصول"}, {"front_ar": "من اليتيم؟", "back_ar": "من مات أبوه قبل البلوغ؛ «لا يُتمَ بعد احتلام».", "back_so": "Qaangaar ka dib agoonnimo ma jirto.", "tag": "فقه"}, {"front_ar": "هل ﴿وَقُولُوا لِلنَّاسِ حُسْنًا﴾ خاصّ بالمسلمين؟", "back_ar": "لا، عامّ في المسلم والكافر.", "back_so": "Dadka oo dhan.", "tag": "أدب"}, {"front_ar": "ماذا قال النبي ﷺ لعائشة لما ردّت على اليهودي؟", "back_ar": "«إِنَّ اللَّهَ لَا يُحِبُّ الْفُحْشَ وَلَا التَّفَحُّشَ».", "back_so": "Alle ma jecla xumaanta.", "tag": "حديث"}, {"front_ar": "ما الأمور الثلاثة في ميثاق الدماء (٨٤–٨٥)؟", "back_ar": "لا تسفكوا دماءكم، ولا تُخرجوا أنفسكم من دياركم، وفادوا أسراكم.", "back_so": "Saddex ballan.", "tag": "تفسير"}, {"front_ar": "ما قبائل اليهود بالمدينة؟", "back_ar": "بنو قينقاع، وبنو قريظة، وبنو النضير.", "back_so": "Saddex qabiil.", "tag": "أعلام"}, {"front_ar": "ما الدليل العقدي في ﴿أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ﴾؟", "back_ar": "دخول الأعمال في مسمّى الإيمان؛ إذ سمّى الفداء إيمانًا.", "back_so": "Camalku waa iimaan.", "tag": "عقيدة"}, {"front_ar": "ما «روح القدس» وما «البيّنات» في الآية ٨٧؟", "back_ar": "روح القدس: جبريل؛ البينات: معجزات عيسى عليه السلام.", "back_so": "Jibriil; mucjisooyinka Ciise.", "tag": "تفسير"}, {"front_ar": "ما معنى «كلّما» في ﴿أَفَكُلَّمَا جَاءَكُمْ رَسُولٌ﴾؟", "back_ar": "تفيد التكرار.", "back_so": "Markasta.", "tag": "لغة"}, {"front_ar": "ما سبب كفر اليهود بالنبي ﷺ مع معرفتهم به؟", "back_ar": "البغي والحسد أن يُنزل الله فضله على من يشاء (من العرب).", "back_so": "Xasad.", "tag": "تفسير"}, {"front_ar": "ما الغضبان في ﴿فَبَاءُوا بِغَضَبٍ عَلَىٰ غَضَبٍ﴾؟", "back_ar": "غضب لكفرهم بمحمد ﷺ والقرآن، على غضب لقتلهم الأنبياء.", "back_so": "Laba cadho.", "tag": "تفسير"}, {"front_ar": "ما الذي قالوه لما رُفع فوقهم الطور؟", "back_ar": "﴿سَمِعْنَا وَعَصَيْنَا﴾.", "back_so": "Waan maqalnay oo waan diidnay.", "tag": "قصص"}, {"front_ar": "بماذا تحدّاهم الله في دعوى أن الآخرة خالصة لهم؟", "back_ar": "بتمنّي الموت؛ ﴿وَلَنْ يَتَمَنَّوْهُ أَبَدًا﴾.", "back_so": "Geeri codsada.", "tag": "تفسير"}, {"front_ar": "لماذا عادى اليهود جبريل؟", "back_ar": "زعموا أنه ينزل بالعذاب، ولو كان ميكائيل لآمنوا.", "back_so": "Jibriil = halaag, sida ay sheegeen.", "tag": "سبب النزول"}, {"front_ar": "كيف نبذوا الكتاب وقد زيّنوه بالذهب؟", "back_ar": "بترك العمل به؛ والعبرة بالعمل لا بالقول.", "back_so": "Camal la'aan = tuuris.", "tag": "تنبيه"}, {"front_ar": "لماذا أُنزل الملكان هاروت وماروت؟", "back_ar": "ابتلاءً، يُعلّمان السحر تحذيرًا ليُفرّق الناس بينه وبين المعجزة.", "back_so": "Digniin iyo imtixaan.", "tag": "عقيدة"}, {"front_ar": "ما حكم تعلّم السحر والعمل به؟", "back_ar": "كفر؛ ﴿إِنَّمَا نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ﴾.", "back_so": "Gaalnimo.", "tag": "فقه"}, {"front_ar": "ما أقسام العلم الثلاثة في ختام الدرس؟", "back_ar": "ممدوح (الوحي)، ومذموم (السحر)، وعلم دنيوي يُمدح ما لم يخالف الدين.", "back_so": "Saddex cilmi.", "tag": "تفسير"}];
     const QUIZZES = [{"question_ar": "[ومنهم أمّيون]:", "options": ["أي: يجهلون القراءة والكتابة", "غافلون", "كذابون"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "«الأمّيون»: الذين لا يقرؤون ولا يكتبون. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب مأخوذ من شرح الشيخ.", "explanation_so": "Ummiyiin = aan wax qorin waxna akhrin (⏱ 04:10).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "الميثاق:", "options": ["العهد المؤكد", "الوعود المحققة", "كلاهما صحيح"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "«الميثاق»: العهد المؤكَّد. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب مأخوذ من شرح الشيخ.", "explanation_so": "Ballan adag (⏱ 12:45).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "[وقالوا لن تمسّنا النّار إلا أيامًا معدودة]مرادهم بتلك الأيام:", "options": ["خمسة أيام", "الأيام التي عبدوا فيها العجل", "خمسون يوما"], "correct_index": 1, "question_type": "غريب", "explanation_ar": "مرادهم الأربعون يومًا التي عبدوا فيها العجل. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب مأخوذ من شرح الشيخ.", "explanation_so": "Sheekhu: «afartankii maalmood ee aan dibiga caabudnay» (⏱ 07:50).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "معنى قوله تعالى: [وقفّينا]:", "options": ["أتبعنا", "أوحينا", "أرسلنا"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "«قفّينا»: أتبعنا. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب مأخوذ من شرح الشيخ.", "explanation_so": "Waxaan raacinnay — rusushu way is daba socdeen (⏱ 24:20).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "معنى قوله تعالى: [يستفتحون على الذين كفروا]:", "options": ["يستنصرون به على المشركين", "يفاخرون بهم", "كلاهما خطأ"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "«يستفتحون»: يستنصرون بالنبي المنتظر على المشركين. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب مأخوذ من شرح الشيخ.", "explanation_so": "Alle ayay ka baryi jireen gargaar (⏱ 29:00).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "بابِل:", "options": ["أرض في مصر", "أرض بالعراق", "قرية في مكة"], "correct_index": 1, "question_type": "غريب", "explanation_ar": "بابل: أرض بالعراق. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب مأخوذ من شرح الشيخ.", "explanation_so": "Sheekhu: «Baabil waa meel Ciraaq ku taal» (⏱ 50:40).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "المراد بالكتاب في قوله تعالى: [ولمّا جاءهم كتابٌ من عند الله مصدّق لما معهم]:", "options": ["التوراة", "الإنجيل", "القرآن الكريم", "جميع الكتب المنزلة"], "correct_index": 2, "question_type": "غريب", "explanation_ar": "الكتاب المصدِّق لما معهم هو القرآن الكريم. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب مأخوذ من شرح الشيخ.", "explanation_so": "Qur'aanka — «waa kan aynu akhrinayno» (⏱ 29:00).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "معنى قوله تعالى: [بِمُزَحزِه من العذاب]:", "options": ["بِمُنقِذِه", "بمخرِجِه", "بمُدخلِهِ"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "«بمزحزحه»: بمُنقِذه ومُبعِده. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب مأخوذ من شرح الشيخ.", "explanation_so": "Sheekhu: «bi-munqidihi», ka badbaadiya (⏱ 43:40).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "الفاسِقُون:", "options": ["الخارجون عن طاعة الله", "الهالكون", "الذين يفسدون في الأرض"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "«الفاسقون»: الخارجون عن طاعة الله. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب مأخوذ من شرح الشيخ.", "explanation_so": "Kuwa Alle ka fogaaday ee adeecidda ka baxay (⏱ 46:05).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "هاروت وماروت؛ ملكان أنزلهما الله لتعليم السحر؛ ابتلاء منه.", "options": ["عبارة صحيحة", "عبارة خاطئة"], "correct_index": 0, "question_type": "عقيدة", "explanation_ar": "عبارة صحيحة على ما قرّره الشيخ: ملكان أُنزلا ببابل ابتلاءً، يُعلّمان السحر تحذيرًا ﴿إِنَّمَا نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ﴾. تنبيه: من المفسرين من نفى أن يكونا ملكين أو جعل «ما» نافية، والشيخ على القول الأول. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب مأخوذ من شرح الشيخ.", "explanation_so": "Sheekhu: Alle wuxuu soo diray laba malag oo sixirka bara si looga digo (⏱ 50:40–53:05). N.B.: culimada qaar way ka duwan yihiin; imtixaanka u raac jawaabta rasmiga ah markay soo baxdo.", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "الأمّية مدحٌ في حق:", "options": ["كل الأنبياء", "النبي محمد ﷺ وحده", "أهل الكتاب"], "correct_index": 1, "question_type": "عقيدة", "explanation_ar": "مدح في حقه ﷺ لئلا يُقال أخذ الوحي من الكتب، ونقص في غيره.", "explanation_so": "Nabiga ﷺ keliya.", "source": "ai_exam_prep"}, {"question_ar": "الفرق بين «الأماني» و«الرجاء»:", "options": ["الأماني بلا عمل، والرجاء معه عمل", "لا فرق", "الرجاء بلا عمل، والأماني معها عمل"], "correct_index": 0, "question_type": "لغة", "explanation_ar": "الأماني مذمومة لأنها بلا عمل، والرجاء محمود.", "explanation_so": "Amaani = camal la'aan.", "source": "ai_exam_prep"}, {"question_ar": "«بلى» في ﴿بَلَىٰ مَنْ كَسَبَ سَيِّئَةً﴾ تفيد:", "options": ["تأكيد النفي", "الاستفهام", "إبطال النفي السابق"], "correct_index": 2, "question_type": "معاني الحروف", "explanation_ar": "حرف جواب يُبطل النفي: بل تمسّكم النار.", "explanation_so": "Diidmada ayay burisaa.", "source": "ai_exam_prep"}, {"question_ar": "استدلّ بقوله ﴿وَأَحَاطَتْ بِهِ خَطِيئَتُهُ﴾ على تخليد صاحب الكبيرة:", "options": ["الخوارج", "أهل السنة", "المرجئة"], "correct_index": 0, "question_type": "عقيدة", "explanation_ar": "الخوارج؛ وأهل السنة يحملون الإحاطة على الكفر.", "explanation_so": "Khawaarijta.", "source": "ai_exam_prep"}, {"question_ar": "اليتيم شرعًا:", "options": ["من مات أبواه", "من مات أبوه قبل البلوغ", "من مات أبوه ولو كان بالغًا"], "correct_index": 1, "question_type": "فقه", "explanation_ar": "«لا يُتمَ بعد احتلام».", "explanation_so": "Ka hor qaangaarka.", "source": "ai_exam_prep"}, {"question_ar": "﴿وَقُولُوا لِلنَّاسِ حُسْنًا﴾ تشمل:", "options": ["المسلمين فقط", "أهل الكتاب فقط", "المسلم والكافر"], "correct_index": 2, "question_type": "أدب", "explanation_ar": "لفظ «الناس» عامّ.", "explanation_so": "Dadka oo dhan.", "source": "ai_exam_prep"}, {"question_ar": "قال النبي ﷺ لعائشة لما ردّت على اليهودي:", "options": ["«إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ»", "«إِنَّ اللَّهَ لَا يُحِبُّ الْفُحْشَ وَلَا التَّفَحُّشَ»", "«لَا تَغْضَبْ»"], "correct_index": 1, "question_type": "حديث", "explanation_ar": "كما ذكر الشيخ في الدرس.", "explanation_so": "⏱ 16:15.", "source": "ai_exam_prep"}, {"question_ar": "ما الذي وفى به اليهود من ميثاق الدماء؟", "options": ["فداء الأسرى", "ترك القتل", "ترك الإخراج من الديار"], "correct_index": 0, "question_type": "تفسير", "explanation_ar": "نقضوا الأوّلين ووفوا بالفداء: ﴿أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ﴾.", "explanation_so": "Maxaabiista ayay furan jireen.", "source": "ai_exam_prep"}, {"question_ar": "ليست من قبائل اليهود بالمدينة:", "options": ["بنو قريظة", "بنو النضير", "بنو قينقاع", "بنو ثقيف"], "correct_index": 3, "question_type": "أعلام", "explanation_ar": "ثقيف قبيلة عربية بالطائف.", "explanation_so": "Thaqiif waa Carab.", "source": "ai_exam_prep"}, {"question_ar": "استُدلّ بآية ﴿أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ﴾ على:", "options": ["زيادة الإيمان ونقصانه", "النسخ", "دخول الأعمال في مسمى الإيمان"], "correct_index": 2, "question_type": "عقيدة", "explanation_ar": "سمّى الله فداءهم الأسرى إيمانًا.", "explanation_so": "Camalku iimaanka ayuu ka mid yahay.", "source": "ai_exam_prep"}, {"question_ar": "«كلّما» في ﴿أَفَكُلَّمَا جَاءَكُمْ رَسُولٌ﴾ تفيد:", "options": ["الشرط فقط", "التكرار", "النفي"], "correct_index": 1, "question_type": "معاني الحروف", "explanation_ar": "تفيد التكرار.", "explanation_so": "Markasta.", "source": "ai_exam_prep"}, {"question_ar": "معنى ﴿قُلُوبُنَا غُلْفٌ﴾:", "options": ["واسعة", "طاهرة", "مغطاة لا تعي"], "correct_index": 2, "question_type": "غريب", "explanation_ar": "عليها أغطية.", "explanation_so": "Xiran.", "source": "ai_exam_prep"}, {"question_ar": "سبب كفر اليهود بالنبي ﷺ كما في الآية ٩٠:", "options": ["البغي والحسد", "الجهل بصفته", "الخوف من قريش"], "correct_index": 0, "question_type": "تفسير", "explanation_ar": "﴿بَغْيًا أَنْ يُنَزِّلَ اللَّهُ مِنْ فَضْلِهِ عَلَىٰ مَنْ يَشَاءُ﴾.", "explanation_so": "Xasad.", "source": "ai_exam_prep"}, {"question_ar": "الغضب الأول في ﴿بِغَضَبٍ عَلَىٰ غَضَبٍ﴾ على ما ذكر الشيخ:", "options": ["قتل الأنبياء", "عبادة العجل فقط", "ترك السبت"], "correct_index": 0, "question_type": "تفسير", "explanation_ar": "غضب الكفر بمحمد ﷺ على غضب سابق لقتلهم الأنبياء.", "explanation_so": "Dilkii anbiyada.", "source": "ai_exam_prep"}, {"question_ar": "قال بنو إسرائيل لما رُفع فوقهم الطور:", "options": ["سمعنا وأطعنا", "غفرانك ربنا", "سمعنا وعصينا"], "correct_index": 2, "question_type": "قصص", "explanation_ar": "﴿قَالُوا سَمِعْنَا وَعَصَيْنَا﴾.", "explanation_so": "Waan maqalnay oo waan diidnay.", "source": "ai_exam_prep"}, {"question_ar": "معنى ﴿وَأُشْرِبُوا فِي قُلُوبِهِمُ الْعِجْلَ﴾:", "options": ["شربوا من نهر", "خالط حبّ العجل قلوبهم", "سُقوا الماء بعد العجل"], "correct_index": 1, "question_type": "غريب", "explanation_ar": "تمكّن حبه من قلوبهم.", "explanation_so": "Jacaylka dibiga.", "source": "ai_exam_prep"}, {"question_ar": "الملك الذي زعم اليهود أنهم كانوا سيؤمنون لو كان هو صاحب الوحي:", "options": ["إسرافيل", "ميكائيل", "مالك"], "correct_index": 1, "question_type": "سبب النزول", "explanation_ar": "قالوا: ميكائيل ينزل بالرحمة والمطر.", "explanation_so": "Mikaa'iil.", "source": "ai_exam_prep"}, {"question_ar": "معنى «خلاق» في ﴿مَا لَهُ فِي الْآخِرَةِ مِنْ خَلَاقٍ﴾:", "options": ["خُلُق", "خَلْق", "نصيب"], "correct_index": 2, "question_type": "غريب", "explanation_ar": "النصيب.", "explanation_so": "Nasiib.", "source": "ai_exam_prep"}, {"question_ar": "المراد بـ«روح القدس» في ﴿وَأَيَّدْنَاهُ بِرُوحِ الْقُدُسِ﴾:", "options": ["جبريل", "الإنجيل", "روح عيسى"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "روح القدس: جبريل عليه السلام.", "explanation_so": "Jibriil.", "source": "ai_exam_prep"}, {"question_ar": "في ﴿يَسْمَعُونَ كَلَامَ اللَّهِ﴾ ردٌّ على:", "options": ["الخوارج", "المعتزلة", "المرجئة"], "correct_index": 1, "question_type": "عقيدة", "explanation_ar": "الرد على المعتزلة القائلين بخلق القرآن.", "explanation_so": "Muctasilada.", "source": "ai_exam_prep"}, {"question_ar": "«أم» في ﴿أَمْ تَقُولُونَ عَلَى اللَّهِ مَا لَا تَعْلَمُونَ﴾ بمعنى:", "options": ["أو", "هل", "بل"], "correct_index": 2, "question_type": "معاني الحروف", "explanation_ar": "«أم» هنا منقطعة بمعنى «بل».", "explanation_so": "«بل».", "source": "ai_exam_prep"}];
     const TOTAL_SECTIONS = 9;
@@ -1211,6 +1039,60 @@
       t.classList.add("show");
       clearTimeout(showToast._tid);
       showToast._tid = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    /* ===== Lesson completion: "Waa qaatay / أتممتُ" (this device only) ===== */
+
+    const DONE_PREFIX = "zaad_done_";
+    const SO_MONTHS = ["Jan","Feb","Mar","Abr","May","Jun","Lul","Ago","Seb","Okt","Nof","Dis"];
+    const SO_DAYS = ["Axad","Isniin","Talaado","Arbaco","Khamiis","Jimce","Sabti"];
+    function zTodayISO() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+    function zParse(iso) { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); }
+    function zDaysBetween(a, b) { return Math.round((zParse(b) - zParse(a)) / 86400000); }
+    function zFmt(iso) { const d = zParse(iso); return SO_DAYS[d.getDay()] + " " + d.getDate() + " " + SO_MONTHS[d.getMonth()]; }
+    function zGetDone(lid) { try { return localStorage.getItem(DONE_PREFIX + lid) || ""; } catch (e) { return ""; } }
+    function zSetDone(lid, iso) { try { if (iso) localStorage.setItem(DONE_PREFIX + lid, iso); else localStorage.removeItem(DONE_PREFIX + lid); } catch (e) {} }
+    function zLateText(officialIso, doneIso) {
+      const diff = zDaysBetween(officialIso, doneIso);
+      if (diff <= 0) return "waqtigiisii · في وقته";
+      return diff + " maalmood ka dib · متأخر " + diff + " يوم";
+    }
+
+    const OFFICIAL = {"lesson_id": "L09", "date": "2026-12-05", "week": 3, "label_so": "Sabti · Toddobaadka 3 · 5 Dis", "label_ar": "السبت · الأسبوع ٣"};
+    function renderDone() {
+      const done = zGetDone(LESSON_ID);
+      const btn = document.getElementById("doneBtn");
+      btn.setAttribute("aria-pressed", done ? "true" : "false");
+      document.getElementById("doneLblSo").textContent = done ? "Waa qaatay" : "Calaamadee: Waa qaatay";
+      document.getElementById("doneLblAr").textContent = done ? "أتممتُ الدرس" : "أتممتُ الدرس؟";
+      const st = document.getElementById("doneStatus");
+      const edit = document.getElementById("doneEdit");
+      edit.hidden = !done;
+      if (done) {
+        document.getElementById("doneDate").value = done;
+        let lateHtml = "";
+        if (OFFICIAL) {
+          const late = zDaysBetween(OFFICIAL.date, done) > 0;
+          lateHtml = ` · <span class="${late ? "late" : "ontime"}">${zLateText(OFFICIAL.date, done)}</span>`;
+        }
+        st.innerHTML = "La calaamadeeyay " + zFmt(done) + lateHtml;
+      } else if (OFFICIAL) {
+        const diff = zDaysBetween(OFFICIAL.date, zTodayISO());
+        st.textContent = diff > 0 ? `Rasmi ahaan wuxuu ahaa ${zFmt(OFFICIAL.date)} (${diff} maalmood ka hor)` : (diff === 0 ? "Rasmi ahaan waa maanta" : `Rasmi ahaan: ${zFmt(OFFICIAL.date)}`);
+      } else {
+        st.textContent = "";
+      }
+    }
+    function toggleLessonDone() {
+      const done = zGetDone(LESSON_ID);
+      zSetDone(LESSON_ID, done ? "" : zTodayISO());
+      renderDone();
+      showToast(done ? "Calaamadda waa la qaaday" : "Waa qaatay · أتممتُ ✓");
+    }
+    function changeDoneDate(v) {
+      if (!v) return;
+      zSetDone(LESSON_ID, v);
+      renderDone();
     }
 
     /* ===== Theme & Arabic Scale ===== */
@@ -1238,9 +1120,6 @@
       const next = Math.min(1.35, Math.max(0.85, Math.round((cur + delta) * 100) / 100));
       document.documentElement.style.setProperty("--ar-scale", String(next));
       try { localStorage.setItem("zaad_ar_scale", String(next)); } catch {}
-      if (document.getElementById("tab-mindmap").classList.contains("active")) {
-        requestAnimationFrame(() => { layoutMindMap(); });
-      }
     }
 
     /* ===== Tab Navigation (Desktop + Mobile Dock + Keyboard 1-6) ===== */
@@ -1253,9 +1132,6 @@
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       const panel = document.getElementById("tab-" + tabName);
       if (panel) panel.classList.add("active");
-      if (tabName === "mindmap") {
-        requestAnimationFrame(() => { layoutMindMap(); mmFit(); });
-      }
       window.scrollTo({ top: 0, behavior: "instant" });
     }
     document.querySelectorAll("[data-tab]").forEach(btn => {
@@ -1323,581 +1199,43 @@
       navigator.clipboard?.writeText(el.textContent.trim()).then(() => showToast("Copied to clipboard")).catch(() => showToast("Copy failed"));
     }
 
-    /* ===== Graphic Branching Mind Map (Mind-Elixir Pro) ===== */
-    const BRANCH_COLORS = ["#38D399", "#60A5FA", "#EAB34D", "#B197FC", "#FB7185", "#38BDF8", "#FB923C"];
-    let mmLayoutMode = "both";
-    let mmFocusedBranchId = null;
-    let mmSelectedId = null;
+    /* ===== Big-picture outline: search + concept-type filter ===== */
+    // The graphic branch map was retired 2026-12-06 (hard to use on phones); MIND_MAP data stays in lesson.json.
     let mmKindFilter = null;
     let mmSearchQuery = "";
-    let mmScale = 1, mmTx = 0, mmTy = 0;
-
-    function assignNodeIds(node, prefix = "n") {
-      node._id = prefix;
-      if (node._collapsed === undefined) node._collapsed = false;
-      (node.children || []).forEach((c, idx) => assignNodeIds(c, prefix + "_" + idx));
-    }
-    assignNodeIds(MIND_MAP);
-
-    function setMindmapMode(mode) {
-      const gw = document.getElementById("mmGraphicWrap");
-      const ow = document.getElementById("mmOutlineWrap");
-      const gc = document.getElementById("mmGraphicControls");
-      document.getElementById("btnGraphicView").classList.toggle("active", mode === "graphic");
-      document.getElementById("btnOutlineView").classList.toggle("active", mode === "outline");
-      if (mode === "outline") {
-        gw.classList.add("hide"); ow.classList.add("show"); gc.style.display = "none";
-      } else {
-        gw.classList.remove("hide"); ow.classList.remove("show"); gc.style.display = "flex";
-        requestAnimationFrame(() => { layoutMindMap(); mmFit(); });
-      }
-    }
-
-    function mmToggleLayout() {
-      mmLayoutMode = mmLayoutMode === "both" ? "rtl" : "both";
-      document.getElementById("btnLayout").textContent = mmLayoutMode === "both" ? "Both Sides ↔" : "RTL Tree ←";
-      layoutMindMap();
-      mmFit();
-    }
-
-    function mmExpandAll(expand) {
-      function walk(n, d) {
-        if (d >= 1) n._collapsed = !expand && d >= 2 && (n.children || []).length > 0;
-        if (expand) n._collapsed = false;
-        (n.children || []).forEach(c => walk(c, d + 1));
-      }
-      walk(MIND_MAP, 0);
-      document.querySelectorAll("#mmOutlineWrap details.mm-branch").forEach(det => { det.open = expand; });
-      layoutMindMap();
-      mmFit();
-    }
-
-    function mmFocusBranch(node) {
-      if (!node || (MIND_MAP.children || []).length <= 1) return;
-      mmFocusedBranchId = node._id;
-      document.getElementById("btnUnfocus").style.display = "inline-flex";
-      const pill = document.getElementById("mmFocusPill");
-      document.getElementById("mmFocusLabel").textContent = node.label_so || node.label_ar || "Focused Branch";
-      pill.classList.add("show");
-      layoutMindMap();
-      mmFit();
-    }
-
-    function mmClearFocus() {
-      mmFocusedBranchId = null;
-      document.getElementById("btnUnfocus").style.display = "none";
-      document.getElementById("mmFocusPill").classList.remove("show");
-      layoutMindMap();
-      mmFit();
-    }
-
-    let mmInFs = false;
-    let mmLastFsExitAt = 0;
-
-    function syncFullscreenUI() {
-      const wrap = document.getElementById("mmGraphicWrap");
-      const isFs = Boolean(document.fullscreenElement === wrap || wrap.classList.contains("mm-fullscreen"));
-      if (mmInFs && !isFs) mmLastFsExitAt = Date.now();
-      mmInFs = isFs;
-      const btn = document.getElementById("btnFullscreen");
-      const hudBtn = document.getElementById("mmHudFsBtn");
-      if (btn) {
-        btn.innerHTML = (isFs ? ICON_EXIT_FS : ICON_FS) + `<span>${isFs ? "Exit Fullscreen" : "Fullscreen"}</span>`;
-        btn.setAttribute("aria-pressed", isFs ? "true" : "false");
-        btn.classList.toggle("active", isFs);
-      }
-      if (hudBtn) {
-        hudBtn.innerHTML = isFs ? ICON_EXIT_FS : ICON_FS;
-        hudBtn.setAttribute("aria-label", isFs ? "Exit fullscreen mind map" : "Enter fullscreen mind map");
-      }
-      requestAnimationFrame(() => { mmFit(); });
-    }
-
-    function mmToggleFullscreen() {
-      const wrap = document.getElementById("mmGraphicWrap");
-      if (document.fullscreenElement === wrap) {
-        mmLastFsExitAt = Date.now();
-        document.exitFullscreen().catch(() => {});
-        wrap.classList.remove("mm-fullscreen");
-        syncFullscreenUI();
-        return;
-      }
-      if (wrap.classList.contains("mm-fullscreen")) {
-        mmLastFsExitAt = Date.now();
-        wrap.classList.remove("mm-fullscreen");
-        syncFullscreenUI();
-        return;
-      }
-      if (wrap.requestFullscreen) {
-        wrap.requestFullscreen().then(syncFullscreenUI).catch(() => {
-          wrap.classList.add("mm-fullscreen");
-          syncFullscreenUI();
-        });
-      } else {
-        wrap.classList.add("mm-fullscreen");
-        syncFullscreenUI();
-      }
-    }
-    document.addEventListener("fullscreenchange", syncFullscreenUI);
-
     function toggleKindFilter(kind, btn) {
       mmKindFilter = mmKindFilter === kind ? null : kind;
       document.querySelectorAll(".mm-legend-btn").forEach(b => b.classList.remove("active"));
       if (mmKindFilter && btn) btn.classList.add("active");
       applyMindFilters();
     }
-
     function filterMindMap(val) {
       mmSearchQuery = (val || "").trim().toLowerCase();
-      if (mmSearchQuery) {
-        // Expand collapsed nodes so matches are visible
-        function expandAll(n) { n._collapsed = false; (n.children || []).forEach(expandAll); }
-        expandAll(MIND_MAP);
-        layoutMindMap();
-      }
       applyMindFilters();
-      // Filter outline cards too
-      document.querySelectorAll("#mmOutlineWrap .mm-branch").forEach(br => {
-        const match = !mmSearchQuery || br.textContent.toLowerCase().includes(mmSearchQuery);
-        br.style.display = match ? "" : "none";
-      });
     }
-
     function applyMindFilters() {
-      const nodes = document.querySelectorAll(".mm-node");
       const active = Boolean(mmSearchQuery || mmKindFilter);
       let matchCount = 0;
-      let firstMatch = null;
-      nodes.forEach(el => {
-        el.classList.remove("dimmed", "matched");
-        if (!active) return;
-        const textOk = !mmSearchQuery || el.dataset.search.includes(mmSearchQuery);
-        const kindOk = !mmKindFilter || el.dataset.kind === mmKindFilter;
-        if (textOk && kindOk) {
-          el.classList.add("matched");
-          matchCount += 1;
-          if (!firstMatch) firstMatch = el;
-        } else if (el.dataset.id !== "n") {
-          el.classList.add("dimmed");
-        }
+      const items = document.querySelectorAll("#mmOutlineWrap .mm-leaf, #mmOutlineWrap .mm-branch");
+      items.forEach(el => el.classList.remove("mm-hit", "mm-dim"));
+      document.querySelectorAll("#mmOutlineWrap .mm-branch").forEach(br => {
+        let branchHit = false;
+        const selfText = (br.querySelector(".mm-branch-head")?.textContent || "").toLowerCase();
+        const selfOk = (!mmSearchQuery || selfText.includes(mmSearchQuery)) && (!mmKindFilter || br.dataset.kind === mmKindFilter);
+        br.querySelectorAll(".mm-leaf").forEach(leaf => {
+          const own = Array.from(leaf.children).filter(c => !c.classList.contains("mm-subleaves")).map(c => c.textContent).join(" ").toLowerCase();
+          const ok = (!mmSearchQuery || own.includes(mmSearchQuery)) && (!mmKindFilter || leaf.dataset.kind === mmKindFilter);
+          if (active && ok) { leaf.classList.add("mm-hit"); matchCount += 1; branchHit = true; }
+          else if (active) leaf.classList.add("mm-dim");
+        });
+        if (active && selfOk) { br.classList.add("mm-hit"); matchCount += 1; branchHit = true; }
+        br.style.display = (!active || branchHit) ? "" : "none";
+        if (active && branchHit) br.open = true;
       });
       const badge = document.getElementById("mmSearchCount");
-      if (active) {
-        badge.style.display = "inline-flex";
-        badge.textContent = `${matchCount} match${matchCount === 1 ? "" : "es"}`;
-        if (firstMatch && mmSearchQuery) centerOnNodeEl(firstMatch);
-      } else {
-        badge.style.display = "none";
-      }
+      badge.style.display = active ? "inline-flex" : "none";
+      badge.textContent = `${matchCount} match${matchCount === 1 ? "" : "es"}`;
     }
-
-    function centerOnNodeEl(el) {
-      const vp = document.getElementById("mmViewport");
-      const x = parseFloat(el.style.left || "0") + el.offsetWidth / 2;
-      const y = parseFloat(el.style.top || "0") + el.offsetHeight / 2;
-      mmTx = vp.clientWidth / 2 - x * mmScale;
-      mmTy = vp.clientHeight / 2 - y * mmScale;
-      applyTransform();
-    }
-
-    function applyTransform() {
-      document.getElementById("mmWorld").style.transform = `translate(${mmTx}px, ${mmTy}px) scale(${mmScale})`;
-      const pctEl = document.getElementById("mmZoomPct");
-      if (pctEl) pctEl.textContent = Math.round(mmScale * 100) + "%";
-    }
-
-    function mmResetZoom() {
-      const vp = document.getElementById("mmViewport");
-      const world = document.getElementById("mmWorld");
-      const w = parseFloat(world.dataset.w || "900");
-      const h = parseFloat(world.dataset.h || "560");
-      mmScale = 1;
-      mmTx = (vp.clientWidth - w) / 2;
-      mmTy = (vp.clientHeight - h) / 2;
-      applyTransform();
-    }
-
-    function mmZoom(factor, cxOverride, cyOverride) {
-      const vp = document.getElementById("mmViewport");
-      const cx = cxOverride ?? vp.clientWidth / 2;
-      const cy = cyOverride ?? vp.clientHeight / 2;
-      const next = Math.min(2.6, Math.max(0.25, mmScale * factor));
-      const ratio = next / mmScale;
-      mmTx = cx - (cx - mmTx) * ratio;
-      mmTy = cy - (cy - mmTy) * ratio;
-      mmScale = next;
-      applyTransform();
-    }
-
-    function mmFit() {
-      const vp = document.getElementById("mmViewport");
-      const world = document.getElementById("mmWorld");
-      const w = parseFloat(world.dataset.w || "900");
-      const h = parseFloat(world.dataset.h || "560");
-      if (!vp.clientWidth || !w || !h) return;
-      const pad = 28;
-      mmScale = Math.min(1.04, Math.min((vp.clientWidth - pad) / w, (vp.clientHeight - pad) / h));
-      mmTx = (vp.clientWidth - w * mmScale) / 2;
-      mmTy = (vp.clientHeight - h * mmScale) / 2;
-      applyTransform();
-    }
-
-    function selectMindNode(node, path, depth) {
-      mmSelectedId = node._id;
-      document.querySelectorAll(".mm-node.selected").forEach(el => el.classList.remove("selected"));
-      const el = document.querySelector(`.mm-node[data-id="${node._id}"]`);
-      if (el) el.classList.add("selected");
-      document.getElementById("mmInspPath").textContent = path.join(" › ");
-      document.getElementById("mmInspAr").textContent = node.label_ar || "";
-      document.getElementById("mmInspSo").textContent = node.label_so || "";
-      document.getElementById("mmInspSummary").textContent = node.summary_so || "";
-      const act = document.getElementById("mmInspActions");
-      act.innerHTML = "";
-      if (depth === 1 && (MIND_MAP.children || []).length > 1) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "ctrl-btn sm";
-        if (mmFocusedBranchId === node._id) {
-          b.textContent = "Exit Focus";
-          b.onclick = mmClearFocus;
-        } else {
-          b.textContent = "Focus Branch";
-          b.onclick = () => mmFocusBranch(node);
-        }
-        act.appendChild(b);
-      }
-    }
-
-    function layoutMindMap() {
-      const world = document.getElementById("mmWorld");
-      const svg = document.getElementById("mmWires");
-      world.querySelectorAll(".mm-node").forEach(n => n.remove());
-      svg.innerHTML = "";
-
-      const rootChildren = (MIND_MAP.children || []).filter(
-        c => !mmFocusedBranchId || c._id === mmFocusedBranchId
-      );
-
-      const nodeMap = new Map();
-      function createDom(node, depth, color, path) {
-        const kids = node.children || [];
-        const div = document.createElement("div");
-        div.className = "mm-node" + (depth === 0 ? " root-node" : depth === 1 ? " lvl1" : "");
-        div.dataset.id = node._id;
-        div.dataset.kind = node.kind || "division";
-        div.dataset.search = `${node.label_ar || ""} ${node.label_so || ""} ${node.summary_so || ""}`.toLowerCase();
-        div.tabIndex = 0;
-        div.setAttribute("role", "button");
-        div.setAttribute("aria-label", `${node.badge ? node.badge + ": " : ""}${node.label_ar || ""} — ${node.label_so || ""}`);
-        if (kids.length > 0 && depth >= 1) {
-          div.setAttribute("aria-expanded", node._collapsed ? "false" : "true");
-        }
-        if (depth >= 1) div.style.borderColor = color;
-        if (mmSelectedId === node._id) div.classList.add("selected");
-
-        const head = document.createElement("div");
-        head.className = "mm-node-head";
-        if (node.badge) {
-          const tag = document.createElement("span");
-          tag.className = "mm-tag kind-" + (node.kind || "division");
-          tag.textContent = node.badge;
-          head.appendChild(tag);
-        }
-        const rightCtrls = document.createElement("div");
-        rightCtrls.style.display = "flex";
-        rightCtrls.style.gap = "4px";
-        if (depth === 1 && !mmFocusedBranchId && (MIND_MAP.children || []).length > 1) {
-          const fbtn = document.createElement("button");
-          fbtn.type = "button";
-          fbtn.className = "mm-focus-btn";
-          fbtn.title = "Focus on this branch (or double-click node)";
-          fbtn.textContent = "Focus";
-          fbtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            mmFocusBranch(node);
-          });
-          rightCtrls.appendChild(fbtn);
-        }
-        if (depth >= 1 && kids.length > 0) {
-          const tbtn = document.createElement("button");
-          tbtn.type = "button";
-          tbtn.className = "mm-toggle";
-          tbtn.setAttribute("aria-label", node._collapsed ? "Expand branch" : "Collapse branch");
-          tbtn.textContent = node._collapsed ? `+${kids.length}` : "−";
-          tbtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            node._collapsed = !node._collapsed;
-            layoutMindMap();
-          });
-          rightCtrls.appendChild(tbtn);
-        }
-        if (rightCtrls.childNodes.length) head.appendChild(rightCtrls);
-        if (head.childNodes.length) div.appendChild(head);
-
-        const arDiv = document.createElement("div");
-        arDiv.className = "mm-node-ar";
-        arDiv.dir = "rtl";
-        arDiv.textContent = node.label_ar || "";
-        div.appendChild(arDiv);
-
-        if (node.label_so) {
-          const soDiv = document.createElement("div");
-          soDiv.className = "mm-node-so";
-          soDiv.dir = "ltr";
-          soDiv.textContent = node.label_so;
-          div.appendChild(soDiv);
-        }
-
-        div.addEventListener("click", (e) => {
-          e.stopPropagation();
-          selectMindNode(node, path, depth);
-        });
-        div.addEventListener("dblclick", (e) => {
-          e.stopPropagation();
-          if (depth === 1 && (MIND_MAP.children || []).length > 1) {
-            if (mmFocusedBranchId === node._id) mmClearFocus();
-            else mmFocusBranch(node);
-          } else if (depth >= 2 && kids.length > 0) {
-            node._collapsed = !node._collapsed;
-            layoutMindMap();
-          } else if (depth === 0) {
-            mmFit();
-          }
-        });
-        div.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            selectMindNode(node, path, depth);
-          } else if (e.code === "Space" && depth >= 1 && kids.length > 0) {
-            e.preventDefault();
-            node._collapsed = !node._collapsed;
-            layoutMindMap();
-          } else if ((e.key === "f" || e.key === "F") && depth === 1) {
-            e.preventDefault();
-            if (mmFocusedBranchId === node._id) mmClearFocus();
-            else mmFocusBranch(node);
-          }
-        });
-
-        world.appendChild(div);
-        nodeMap.set(node._id, { node, div, w: div.offsetWidth, h: div.offsetHeight, color, depth });
-        if (!node._collapsed) {
-          const nextKids = depth === 0 ? rootChildren : kids;
-          nextKids.forEach((c, idx) => {
-            const bColor = depth === 0 ? BRANCH_COLORS[idx % BRANCH_COLORS.length] : color;
-            createDom(c, depth + 1, bColor, path.concat([c.label_ar || c.label_so || ""]));
-          });
-        }
-      }
-      createDom(MIND_MAP, 0, "#38D399", [MIND_MAP.label_ar || "Root"]);
-
-      const GAP_Y = 15, GAP_X = 54;
-      function subtreeHeight(node, isRootChild = false) {
-        const info = nodeMap.get(node._id);
-        if (!info) return 0;
-        const kids = isRootChild ? rootChildren : (node._collapsed ? [] : (node.children || []));
-        if (!kids.length) { info.subH = info.h; return info.h; }
-        let total = 0;
-        kids.forEach((c, i) => {
-          total += subtreeHeight(c, false) + (i > 0 ? GAP_Y : 0);
-        });
-        info.subH = Math.max(info.h, total);
-        return info.subH;
-      }
-
-      const rightBranches = [];
-      const leftBranches = [];
-      if (mmLayoutMode === "rtl" || rootChildren.length === 1) {
-        rootChildren.forEach(c => leftBranches.push(c));
-      } else {
-        const mid = Math.ceil(rootChildren.length / 2);
-        rootChildren.forEach((c, i) => (i < mid ? rightBranches : leftBranches).push(c));
-      }
-
-      const rightH = rightBranches.reduce((acc, c, i) => acc + subtreeHeight(c, false) + (i > 0 ? GAP_Y * 1.4 : 0), 0);
-      const leftH = leftBranches.reduce((acc, c, i) => acc + subtreeHeight(c, false) + (i > 0 ? GAP_Y * 1.4 : 0), 0);
-      const rootInfo = nodeMap.get(MIND_MAP._id);
-
-      const edges = [];
-      function placeSubtree(node, xEdge, cy, dir) {
-        const info = nodeMap.get(node._id);
-        info.x = dir > 0 ? xEdge : xEdge - info.w;
-        info.y = cy - info.h / 2;
-        const kids = node._collapsed ? [] : (node.children || []);
-        if (!kids.length) return;
-        const totalH = kids.reduce((acc, c, i) => acc + nodeMap.get(c._id).subH + (i > 0 ? GAP_Y : 0), 0);
-        let cursorY = cy - totalH / 2;
-        const childEdgeX = dir > 0 ? (info.x + info.w + GAP_X) : (info.x - GAP_X);
-        kids.forEach(c => {
-          const cInfo = nodeMap.get(c._id);
-          const cCy = cursorY + cInfo.subH / 2;
-          placeSubtree(c, childEdgeX, cCy, dir);
-          edges.push({
-            x1: dir > 0 ? info.x + info.w : info.x,
-            y1: cy,
-            x2: dir > 0 ? cInfo.x : cInfo.x + cInfo.w,
-            y2: cCy,
-            color: cInfo.color,
-            width: info.depth === 0 ? 3 : 2,
-          });
-          cursorY += cInfo.subH + GAP_Y;
-        });
-      }
-
-      rootInfo.x = 0;
-      rootInfo.y = -rootInfo.h / 2;
-
-      let rCursor = -rightH / 2;
-      rightBranches.forEach(b => {
-        const bInfo = nodeMap.get(b._id);
-        const bCy = rCursor + bInfo.subH / 2;
-        placeSubtree(b, rootInfo.x + rootInfo.w + GAP_X * 1.25, bCy, 1);
-        edges.push({ x1: rootInfo.x + rootInfo.w, y1: 0, x2: bInfo.x, y2: bCy, color: bInfo.color, width: 3.2 });
-        rCursor += bInfo.subH + GAP_Y * 1.4;
-      });
-
-      let lCursor = -leftH / 2;
-      leftBranches.forEach(b => {
-        const bInfo = nodeMap.get(b._id);
-        const bCy = lCursor + bInfo.subH / 2;
-        placeSubtree(b, rootInfo.x - GAP_X * 1.25, bCy, -1);
-        edges.push({ x1: rootInfo.x, y1: 0, x2: bInfo.x + bInfo.w, y2: bCy, color: bInfo.color, width: 3.2 });
-        lCursor += bInfo.subH + GAP_Y * 1.4;
-      });
-
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      nodeMap.forEach(info => {
-        minX = Math.min(minX, info.x);
-        minY = Math.min(minY, info.y);
-        maxX = Math.max(maxX, info.x + info.w);
-        maxY = Math.max(maxY, info.y + info.h);
-      });
-      const PAD = 34;
-      const shiftX = PAD - minX;
-      const shiftY = PAD - minY;
-      const totalW = (maxX - minX) + PAD * 2;
-      const totalH = (maxY - minY) + PAD * 2;
-
-      world.style.width = totalW + "px";
-      world.style.height = totalH + "px";
-      world.dataset.w = String(totalW);
-      world.dataset.h = String(totalH);
-      svg.setAttribute("width", String(totalW));
-      svg.setAttribute("height", String(totalH));
-
-      nodeMap.forEach(info => {
-        info.div.style.left = (info.x + shiftX) + "px";
-        info.div.style.top = (info.y + shiftY) + "px";
-      });
-
-      edges.forEach(e => {
-        const x1 = e.x1 + shiftX, y1 = e.y1 + shiftY;
-        const x2 = e.x2 + shiftX, y2 = e.y2 + shiftY;
-        const dx = (x2 - x1) * 0.52;
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
-        path.setAttribute("fill", "none");
-        path.setAttribute("stroke", e.color);
-        path.setAttribute("stroke-width", String(e.width));
-        path.setAttribute("stroke-linecap", "round");
-        path.setAttribute("opacity", "0.86");
-        svg.appendChild(path);
-      });
-
-      if (mmSearchQuery || mmKindFilter) applyMindFilters();
-    }
-
-    function mmExportSVG() {
-      const world = document.getElementById("mmWorld");
-      const w = parseFloat(world.dataset.w || "1000");
-      const h = parseFloat(world.dataset.h || "600");
-      const isLight = document.documentElement.dataset.theme === "light";
-      const bg = isLight ? "#F7F4EC" : "#0B121D";
-      const cardFill = isLight ? "#FFFFFF" : "#172436";
-      const inkMain = isLight ? "#16212C" : "#F3EFE6";
-      const inkMuted = isLight ? "#4E5E6E" : "#9FB2C7";
-      const wires = document.getElementById("mmWires").innerHTML;
-      const escXml = s => (s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-      const nodes = Array.from(world.querySelectorAll(".mm-node")).map(el => {
-        const x = parseFloat(el.style.left), y = parseFloat(el.style.top);
-        const bw = el.offsetWidth, bh = el.offsetHeight;
-        const border = el.style.borderColor || "#38D399";
-        const ar = (el.querySelector(".mm-node-ar") || {}).textContent || "";
-        const so = (el.querySelector(".mm-node-so") || {}).textContent || "";
-        return `<g transform="translate(${x},${y})">` +
-          `<rect width="${bw}" height="${bh}" rx="12" fill="${cardFill}" stroke="${border}" stroke-width="1.6"/>` +
-          `<text x="${bw/2}" y="${so ? bh/2 - 4 : bh/2 + 5}" text-anchor="middle" fill="${inkMain}" font-size="13" font-weight="700" font-family="IBM Plex Sans Arabic,Amiri,Segoe UI,sans-serif">${escXml(ar.slice(0, 56))}</text>` +
-          (so ? `<text x="${bw/2}" y="${bh - 10}" text-anchor="middle" fill="${inkMuted}" font-size="10.5" font-family="Plus Jakarta Sans,Segoe UI,sans-serif">${escXml(so.slice(0, 54))}</text>` : "") +
-          `</g>`;
-      }).join("");
-      const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:${bg}">${wires}${nodes}</svg>`;
-      const blob = new Blob([svgStr], { type: "image/svg+xml" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${LESSON_ID}-mindmap.svg`;
-      a.click();
-      showToast("SVG Mind Map exported");
-    }
-
-    // Pan, Wheel Zoom & 2-Finger Touch Pinch-Zoom
-    (function setupPanZoom() {
-      const vp = document.getElementById("mmViewport");
-      const activePointers = new Map();
-      let dragging = false, sx = 0, sy = 0, stx = 0, sty = 0, lastPinchDist = null;
-
-      vp.addEventListener("pointerdown", e => {
-        if (e.target.closest(".mm-node") || e.target.closest("button")) return;
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        vp.setPointerCapture(e.pointerId);
-        if (activePointers.size === 1) {
-          dragging = true; sx = e.clientX; sy = e.clientY; stx = mmTx; sty = mmTy;
-          vp.classList.add("panning");
-        } else if (activePointers.size === 2) {
-          dragging = false;
-          const pts = Array.from(activePointers.values());
-          lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-        }
-      });
-      vp.addEventListener("pointermove", e => {
-        if (!activePointers.has(e.pointerId)) return;
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (activePointers.size === 2 && lastPinchDist) {
-          const pts = Array.from(activePointers.values());
-          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-          const rect = vp.getBoundingClientRect();
-          const cx = ((pts[0].x + pts[1].x) / 2) - rect.left;
-          const cy = ((pts[0].y + pts[1].y) / 2) - rect.top;
-          if (dist > 0) mmZoom(dist / lastPinchDist, cx, cy);
-          lastPinchDist = dist;
-        } else if (dragging && activePointers.size === 1) {
-          mmTx = stx + (e.clientX - sx);
-          mmTy = sty + (e.clientY - sy);
-          applyTransform();
-        }
-      });
-      function endPtr(e) {
-        activePointers.delete(e.pointerId);
-        if (activePointers.size < 2) lastPinchDist = null;
-        if (activePointers.size === 0) { dragging = false; vp.classList.remove("panning"); }
-      }
-      vp.addEventListener("pointerup", endPtr);
-      vp.addEventListener("pointercancel", endPtr);
-      vp.addEventListener("wheel", e => {
-        e.preventDefault();
-        const rect = vp.getBoundingClientRect();
-        let dy = e.deltaY;
-        if (e.deltaMode === 1) dy *= 28;
-        else if (e.deltaMode === 2) dy *= 200;
-        const factor = Math.min(1.06, Math.max(0.94, Math.exp(-dy * 0.00042)));
-        mmZoom(factor, e.clientX - rect.left, e.clientY - rect.top);
-      }, { passive: false });
-      vp.addEventListener("dblclick", e => {
-        if (!e.target.closest(".mm-node") && !e.target.closest("button")) mmFit();
-      });
-    })();
-
-    requestAnimationFrame(() => { layoutMindMap(); mmFit(); });
-    window.addEventListener("resize", () => { if (document.getElementById("tab-mindmap").classList.contains("active")) mmFit(); });
 
     /* ===== Active-Recall Flashcards & Vocab ===== */
     let fcOrder = FLASHCARDS.map((_, i) => i);
@@ -2232,23 +1570,6 @@
         const inp = activePanel && activePanel.querySelector("input[type='search']");
         if (inp) inp.focus();
       }
-      if (document.getElementById("tab-mindmap").classList.contains("active")) {
-        if (e.key === "Escape") {
-          const wrap = document.getElementById("mmGraphicWrap");
-          if (document.fullscreenElement === wrap || wrap.classList.contains("mm-fullscreen") || mmInFs) {
-            mmToggleFullscreen();
-            return;
-          }
-          if (Date.now() - mmLastFsExitAt < 600) return;
-          if (mmFocusedBranchId) { mmClearFocus(); return; }
-        }
-        if ((e.key === "f" || e.key === "F") && !e.target.closest(".mm-node")) {
-          mmToggleFullscreen(); return;
-        }
-        if (e.key === "+" || e.key === "=") { mmZoom(1.16); return; }
-        if (e.key === "-") { mmZoom(0.86); return; }
-        if (e.key === "0") { mmFit(); return; }
-      }
       if (document.getElementById("tab-vocab").classList.contains("active")) {
         if (e.code === "Space") { e.preventDefault(); flipCard(); }
         if (e.key === "ArrowRight") fcMove(1);
@@ -2262,6 +1583,8 @@
         }
       }
     });
+
+    renderDone();
 
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("../sw.js").catch(() => {});

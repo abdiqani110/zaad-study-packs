@@ -274,6 +274,45 @@
     .prog-stats { display: flex; gap: 12px; flex-wrap: wrap; }
     .prog-stats strong { color: var(--text); }
 
+    .ayah-links { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--raised); }
+    .ayah-links > summary { cursor: pointer; list-style: none; min-height: 44px; padding: 8px 14px; display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--mint); }
+    .ayah-links > summary::-webkit-details-marker { display: none; }
+    .ayah-links > summary::before { content: "+"; display: inline-flex; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--mint); align-items: center; justify-content: center; font-size: 0.9rem; }
+    .ayah-links[open] > summary::before { content: "−"; }
+    .al-sum-ar { font-family: "IBM Plex Sans Arabic", sans-serif; }
+    .al-count { margin-inline-start: auto; font-size: 0.75rem; background: rgba(56, 211, 153, 0.14); border-radius: 999px; padding: 2px 9px; }
+    .al-list { list-style: none; margin: 0; padding: 0 14px 10px; }
+    .al-item { padding: 12px 0; border-top: 1px solid var(--line); }
+    .al-ref { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-family: "IBM Plex Sans Arabic", sans-serif; }
+    .al-ref-name { font-weight: 700; color: var(--gold); }
+    .al-explains { font-size: 0.78rem; color: var(--muted); }
+    .al-ayah { font-family: "Amiri", serif; font-size: calc(1.22rem * var(--ar-scale)); line-height: 2; margin: 6px 0; }
+    .al-why { margin: 0 0 8px; font-size: 0.92rem; }
+    .al-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .al-src { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; }
+    .al-src-sheikh { color: var(--mint); border-color: rgba(56, 211, 153, 0.4); }
+    .al-src-adwa { color: var(--gold); border-color: rgba(234, 179, 77, 0.4); }
+    .al-src-ibnkathir { color: var(--blue); border-color: rgba(96, 165, 250, 0.4); }
+    a.al-time:hover { color: var(--mint); }
+    .al-lesson { margin-inline-start: auto; font-size: 0.8rem; font-weight: 700; color: var(--mint); text-decoration: none; }
+
+    .done-row { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 0 0 14px; position: relative; z-index: 1; }
+    .done-btn {
+      min-height: 46px; padding: 8px 16px 8px 10px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px; font-family: inherit; font-weight: 700; font-size: 0.95rem;
+      border: 1.5px dashed var(--mint); background: transparent; color: var(--text);
+    }
+    .done-btn:hover { background: rgba(56, 211, 153, 0.08); }
+    .done-box { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--mint); display: inline-flex; align-items: center; justify-content: center; color: transparent; }
+    .done-btn[aria-pressed="true"] { border-style: solid; background: rgba(56, 211, 153, 0.14); color: var(--mint); }
+    .done-btn[aria-pressed="true"] .done-box { background: var(--mint); color: #062b1f; }
+    .done-ar { font-family: "IBM Plex Sans Arabic", sans-serif; font-weight: 600; opacity: 0.85; }
+    .done-status { font-size: 0.86rem; color: var(--muted); }
+    .done-status .late { color: var(--gold); font-weight: 700; }
+    .done-status .ontime { color: var(--mint); font-weight: 700; }
+    .done-edit { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+    .done-edit input { min-height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); color: var(--text); font-family: inherit; padding: 4px 8px; }
+
     /* Navigation Tabs (Desktop) & Bottom Dock (Mobile) */
     .tabs {
       display: flex;
@@ -377,7 +416,7 @@
       .split-toggle-btn { display: none !important; }
     }
 
-    /* Mind Map (Mind-Elixir Pro) */
+    /* Big-picture outline (Sawirka Guud) */
     .mm-toolbar {
       display: flex;
       gap: 8px;
@@ -455,189 +494,12 @@
     .kind-division, .kind-main_idea { color: var(--blue); }
     .kind-example { color: var(--orange); }
 
-    .mm-viewport {
-      position: relative;
-      width: 100%;
-      height: clamp(460px, 66vh, 680px);
-      background:
-        radial-gradient(circle at 50% 45%, rgba(56, 211, 153, 0.06), transparent 65%),
-        radial-gradient(var(--line) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px;
-      background-color: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      overflow: hidden;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-      box-shadow: var(--shadow);
-    }
-    .mm-viewport.panning { cursor: grabbing; }
-    .mm-hud {
-      position: absolute;
-      inset-block-end: 12px;
-      inset-inline-end: 12px;
-      z-index: 15;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      opacity: 0.96;
-    }
-    .mm-hud button {
-      min-width: 36px;
-      min-height: 36px;
-      padding: 0 9px;
-      border: 0;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-    .mm-hud button:hover { background: var(--raised); color: var(--mint); }
-    .mm-hud-sep { width: 1px; height: 20px; background: var(--line); }
-    .mm-focus-pill {
-      position: absolute;
-      inset-block-start: 12px;
-      inset-inline-start: 12px;
-      z-index: 15;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1.5px solid var(--mint);
-      box-shadow: var(--shadow-sm);
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .mm-focus-pill.show { display: inline-flex; }
-    .mm-focus-pill button {
-      border: 0;
-      background: var(--mint);
-      color: var(--on-mint);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .mm-graphic-wrap.mm-fullscreen,
-    .mm-graphic-wrap:fullscreen {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: var(--bg);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100vw;
-      height: 100vh;
-    }
-    .mm-graphic-wrap.mm-fullscreen .mm-viewport,
-    .mm-graphic-wrap:fullscreen .mm-viewport {
-      flex: 1 1 auto;
-      height: auto;
-      min-height: 300px;
-    }
-    .mm-graphic-wrap.mm-fullscreen .mm-inspector,
-    .mm-graphic-wrap:fullscreen .mm-inspector {
-      margin-top: 0;
-      flex-shrink: 0;
-    }
-    .mm-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-    .mm-wires { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
-    .mm-node {
-      position: absolute;
-      border-radius: 14px;
-      padding: 10px 13px;
-      background: var(--raised);
-      border: 1.5px solid var(--line);
-      box-shadow: var(--shadow-sm);
-      max-width: 300px;
-      min-width: 150px;
-      cursor: pointer;
-      transition: box-shadow 150ms ease, border-color 150ms ease, opacity 180ms ease;
-    }
-    .mm-node:hover, .mm-node.selected {
-      border-color: var(--mint);
-      box-shadow: 0 0 0 2.5px rgba(56, 211, 153, 0.34);
-    }
-    .mm-node.dimmed { opacity: 0.24; }
-    .mm-node.matched {
-      box-shadow: 0 0 0 3px rgba(234, 179, 77, 0.55);
-      border-color: var(--gold) !important;
-    }
-    .mm-node.root-node {
-      background: linear-gradient(145deg, #102B27, #13253C);
-      border: 2px solid var(--mint);
-      max-width: 325px;
-      text-align: center;
-      padding: 15px 20px;
-    }
-    html[data-theme="light"] .mm-node.root-node {
-      background: linear-gradient(145deg, #E5F4EE, #E7EFFA);
-    }
-    .mm-node.lvl1 { font-weight: 700; border-width: 2px; }
-    .mm-node-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
-    .mm-node-ar {
-      font-size: calc(1.06rem * var(--ar-scale));
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--text);
-    }
-    .mm-node.root-node .mm-node-ar { font-size: calc(1.24rem * var(--ar-scale)); }
-    .mm-node-so { font-size: 0.8rem; color: var(--muted); line-height: 1.38; margin-top: 3px; }
-    .mm-toggle, .mm-focus-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 26px;
-      height: 24px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0 7px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .mm-focus-btn { color: var(--muted); }
-    .mm-focus-btn:hover, .mm-toggle:hover { color: var(--mint); border-color: var(--mint); }
-
-    .mm-inspector {
-      margin-top: 10px;
-      padding: 14px 18px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .mm-inspector-path { font-size: 0.79rem; color: var(--muted); margin-bottom: 5px; }
-
     /* Outline fallback */
+    .mm-intro { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; }
+    #mmOutlineWrap .mm-hit { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+    #mmOutlineWrap .mm-dim { opacity: 0.38; }
     .mm-outline-wrap { display: none; }
     .mm-outline-wrap.show { display: block; }
-    .mm-graphic-wrap.hide { display: none; }
     .mm-root-card {
       background: var(--surface);
       border: 1.5px solid var(--mint);
@@ -923,7 +785,7 @@
 
     @media print {
       body { background: #fff !important; color: #111 !important; }
-      .topbar, .tabs, .mobile-dock, .mm-toolbar, .mm-search-row, .mm-graphic-wrap, .mm-inspector, .fc-controls, .fc-rate-row, .sec-done-btn, .ctrl-btn, .search-input, .search-box, .score-bar { display: none !important; }
+      .topbar, .tabs, .mobile-dock, .mm-toolbar, .mm-search-row, .mm-legend, .done-btn, .done-edit, .fc-controls, .fc-rate-row, .sec-done-btn, .ctrl-btn, .search-input, .search-box, .score-bar { display: none !important; }
       .panel { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
       .mm-outline-wrap { display: block !important; }
       .card, .quiz-card { box-shadow: none !important; border-color: #ccc !important; background: #fff !important; color: #111 !important; }
@@ -951,12 +813,22 @@
       <div class="meta-row">
         <span class="badge mint">L10</span>
         <span class="badge">تفسير القرآن (الأجزاء ١-٦)</span>
-        <span class="badge gold">Kitab: <bdi dir="rtl">— (درس تفسير مباشر من المصحف؛ المراجع بالآيات والدقائق)</bdi></span>
+        
         <span class="badge">1:02:37</span>
-        <span class="badge">2023-12-17</span>
+        <span class="badge gold" title="Jadwalka rasmiga ah · الموعد الرسمي"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Axad · Toddobaadka 3 · 6 Dis</span><bdi dir="rtl">· الأحد · الأسبوع ٣</bdi></span>
       </div>
       <h1 class="ar-title" dir="rtl">تفسير سورة البقرة: الآيات ١٠٤–١٤١ (النسخ وملة إبراهيم)</h1>
       <p class="subtitle" dir="ltr">Casharka 5aad ee Tafsiirka: Suuratul Baqara, aayadaha 104–141 (naskhiga iyo diinta Nabi Ibraahim) · Sheikh Maxamed Sheekh Cumar Dirir</p>
+      <div class="done-row" id="doneRow">
+        <button class="done-btn" id="doneBtn" type="button" aria-pressed="false" onclick="toggleLessonDone()">
+          <span class="done-box" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="done-lbl"><span id="doneLblSo">Calaamadee: Waa qaatay</span> <bdi dir="rtl" class="done-ar" id="doneLblAr">أتممتُ الدرس</bdi></span>
+        </button>
+        <span class="done-status" id="doneStatus" aria-live="polite"></span>
+        <label class="done-edit" id="doneEdit" hidden><span>Taariikhda · التاريخ</span>
+          <input type="date" id="doneDate" onchange="changeDoneDate(this.value)">
+        </label>
+      </div>
       <div class="hero-progress">
         <div class="prog-track" aria-hidden="true"><div class="prog-fill" id="heroProgFill"></div></div>
         <div class="prog-stats" id="heroProgStats">
@@ -968,7 +840,7 @@
     </header>
 
     <nav class="tabs" role="tablist" aria-label="Study sections">
-      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-mindmap" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>1. Mind Map</span></button>
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-mindmap" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>1. Sawirka Guud</span></button>
       <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-somali" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>2. Somali Summary</span></button>
       <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-arabic" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>3. الملخص العربي</span></button>
       <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-vocab" data-tab="vocab" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="16" height="13" rx="2"/><path d="M7 3h13a2 2 0 0 1 2 2v10"/></svg><span>4. Vocab &amp; Cards (34/28)</span></button>
@@ -978,25 +850,11 @@
 
     <main id="mainContent">
     <section id="tab-mindmap" class="panel active" role="tabpanel">
-      <div class="mm-toolbar">
-        <div class="mm-toolbar-group">
-          <button class="ctrl-btn active" id="btnGraphicView" type="button" onclick="setMindmapMode('graphic')">Graphic Branches</button>
-          <button class="ctrl-btn" id="btnOutlineView" type="button" onclick="setMindmapMode('outline')">Outline Cards</button>
-          <button class="ctrl-btn" type="button" onclick="mmToggleLayout()" id="btnLayout">Both Sides ↔</button>
-          <button class="ctrl-btn" type="button" onclick="mmClearFocus()" id="btnUnfocus" style="display:none;">Exit Focus</button>
-        </div>
-        <div class="mm-toolbar-group" id="mmGraphicControls">
-          <button class="ctrl-btn sm" type="button" onclick="mmExpandAll(true)">Expand All</button>
-          <button class="ctrl-btn sm" type="button" onclick="mmExpandAll(false)">Collapse Sub</button>
-          <button class="ctrl-btn sm" type="button" onclick="mmExportSVG()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>SVG</span></button>
-          <button class="ctrl-btn sm" id="btnFullscreen" type="button" onclick="mmToggleFullscreen()" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>Fullscreen</span></button>
-        </div>
-      </div>
-
+      <p class="mm-intro" dir="ltr">Sawirka guud ee casharka: qaybaha waaweyn iyo waxa ku hoos jira. Taabo qayb si aad u furto ama u xirto. · <bdi dir="rtl">الصورة الكبرى للدرس</bdi></p>
       <div class="mm-search-row">
         <div class="search-box">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input class="search-input" id="mmSearch" type="search" placeholder="Search Mind Map nodes (Arabic or Somali)..." oninput="filterMindMap(this.value)">
+          <input class="search-input" id="mmSearch" type="search" placeholder="Raadi · ابحث (Arabic or Somali)..." oninput="filterMindMap(this.value)">
         </div>
         <span class="badge" id="mmSearchCount" style="display:none;"></span>
       </div>
@@ -1011,36 +869,7 @@
         <button type="button" class="mm-tag mm-legend-btn kind-example" onclick="toggleKindFilter('example', this)">مثال / Example</button>
       </div>
 
-      <div id="mmGraphicWrap" class="mm-graphic-wrap">
-        <div class="mm-viewport" id="mmViewport" role="region" aria-label="Interactive Lesson Mind Map Canvas">
-          <div class="mm-focus-pill" id="mmFocusPill">
-            <span id="mmFocusLabel">Branch Focus</span>
-            <button type="button" onclick="mmClearFocus()">Exit Focus</button>
-          </div>
-          <div class="mm-world" id="mmWorld">
-            <svg class="mm-wires" id="mmWires"></svg>
-          </div>
-          <div class="mm-hud" role="toolbar" aria-label="Mind map zoom and view controls">
-            <button type="button" onclick="mmZoom(0.90)" aria-label="Zoom out" title="Zoom out (−)">−</button>
-            <button type="button" id="mmZoomPct" onclick="mmResetZoom()" aria-label="Reset zoom to 100 percent" title="Reset zoom to 100%">100%</button>
-            <button type="button" onclick="mmZoom(1.11)" aria-label="Zoom in" title="Zoom in (+)">+</button>
-            <span class="mm-hud-sep" aria-hidden="true"></span>
-            <button type="button" onclick="mmFit()" aria-label="Fit entire mind map" title="Fit to screen">Fit</button>
-            <button type="button" id="mmHudFsBtn" onclick="mmToggleFullscreen()" aria-label="Toggle fullscreen mind map" title="Fullscreen (F)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
-          </div>
-        </div>
-        <div class="mm-inspector" id="mmInspector" aria-live="polite">
-          <div style="flex:1 1 320px;">
-            <div class="mm-inspector-path" id="mmInspPath">Click or Tab to a node to inspect · Double-click a main branch to focus · Mouse wheel or pinch to zoom.</div>
-            <div class="ar-body" dir="rtl" id="mmInspAr" style="font-weight:700;"></div>
-            <div dir="ltr" id="mmInspSo" style="color:var(--blue);font-size:0.97rem;font-weight:600;margin-top:2px;"></div>
-            <div dir="ltr" id="mmInspSummary" style="color:var(--muted);font-size:0.92rem;margin-top:4px;"></div>
-          </div>
-          <div id="mmInspActions" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-        </div>
-      </div>
-
-      <div id="mmOutlineWrap" class="mm-outline-wrap">
+      <div id="mmOutlineWrap" class="mm-outline-wrap show">
         <div class="mm-outline-root"><div class="mm-root-card"><div class="ar-title" dir="rtl">تفسير سورة البقرة ١٠٤–١٤١</div><div class="so-sub" dir="ltr">Al-Baqara 104–141: naskhiga, xasadka Ahlul-Kitaabka iyo diinta Nabi Ibraahim</div><p class="so-sub" dir="ltr" style="margin-top:8px;">Aayadaha 104–141 waxay mu&#x27;miniinta baraan edebta hadalka (104), waxay muujiyaan xasadka Ahlul-Kitaabka iyo mushrikiinta (105, 109), waxay ka jawaabaan dhaleeceynta naskhiga (106–108), waxay burinayaan sheegashada <bdi dir="rtl" class="ar-inline">«Jannada annaga keliya»</bdi> (111–113), dulmiga masaajidda laga celiyo iyo beddelka qiblada (114–115), sheegashada <bdi dir="rtl" class="ar-inline">«Alle ilmo buu yeeshay»</bdi> (116–117), dalabka calaamadaha (118–119), raalli-ahaansho la&#x27;aanta Yahuudda iyo Nasaarada (120–121), ka dibna qisada Nabi Ibraahim, Kacbada, ducooyinkiisa iyo diintiisa xaniifka ah (124–141).</p></div><div class="mm-outline-grid"><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">١. أدب الخطاب: ﴿لَا تَقُولُوا رَاعِنَا﴾ (١٠٤)</span></div><span class="mm-so" dir="ltr">1. Edebta hadalka: <bdi dir="rtl" class="ar-inline">«raacinaa»</bdi> ha dhihina (104)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَقُولُوا رَاعِنَا وَقُولُوا انْظُرْنَا وَاسْمَعُوا﴾</span></div><span class="mm-leaf-so" dir="ltr">Kuwa rumeeyayow, <bdi dir="rtl" class="ar-inline">«raacinaa»</bdi> ha dhihina, ee dhaha <bdi dir="rtl" class="ar-inline">«unburnaa»</bdi> (noo kaadi), dhegaysta</span></li><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">سبب</span><span class="mm-leaf-ar" dir="rtl">اليهود حرّفوا «راعنا» إلى معنى السبّ، فنُهي المؤمنون عنها</span></div><span class="mm-leaf-so" dir="ltr">Yahuuddu ereyga waxay u isticmaali jireen caay; sidaas darteed waa la mamnuucay</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">قاعدة</span><span class="mm-leaf-ar" dir="rtl">سدّ الذرائع: المباح إذا صار وسيلة إلى باطل يُمنع</span></div><span class="mm-leaf-so" dir="ltr">Wixii bannaan ee waddo u noqda xumaan waa la xiraa</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٢. حسد أهل الكتاب والمشركين (١٠٥، ١٠٩–١١٠)</span></div><span class="mm-so" dir="ltr">2. Xasadka Ahlul-Kitaabka iyo mushrikiinta (105, 109–110)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿مَا يَوَدُّ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَلَا الْمُشْرِكِينَ أَنْ يُنَزَّلَ عَلَيْكُمْ مِنْ خَيْرٍ مِنْ رَبِّكُمْ﴾</span></div><span class="mm-leaf-so" dir="ltr">Ma jecla in khayr (diin ama adduun) laydiin soo dejiyo</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">عقيدة</span><span class="mm-leaf-ar" dir="rtl">﴿وَاللَّهُ يَخْتَصُّ بِرَحْمَتِهِ مَنْ يَشَاءُ﴾ — وأعظم الرحمة الوحي</span></div><span class="mm-leaf-so" dir="ltr">Naxariista ugu weyn waa waxyiga; Alle ayaa og meesha uu risaaladiisa dhigo</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿وَدَّ كَثِيرٌ مِنْ أَهْلِ الْكِتَابِ لَوْ يَرُدُّونَكُمْ مِنْ بَعْدِ إِيمَانِكُمْ كُفَّارًا حَسَدًا مِنْ عِنْدِ أَنْفُسِهِمْ﴾</span></div><span class="mm-leaf-so" dir="ltr">Waxay jecel yihiin inay idinka celiyaan iimaanka — xasad naftooda ka yimid</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">منهج</span><span class="mm-leaf-ar" dir="rtl">﴿فَاعْفُوا وَاصْفَحُوا حَتَّىٰ يَأْتِيَ اللَّهُ بِأَمْرِهِ﴾ ثم ﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ﴾</span></div><span class="mm-leaf-so" dir="ltr">Iska cafiya ilaa amarka Alle yimaado; magangalkiinnu waa salaadda iyo zakada</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٣. النسخ والرد على الطاعنين (١٠٦–١٠٨)</span></div><span class="mm-so" dir="ltr">3. Naskhiga iyo jawaabta kuwa ku dhaleeceeyay (106–108)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">النسخ: الرفع والإزالة</span></div><span class="mm-leaf-so" dir="ltr">Naskh = kor u qaadid iyo meel ka saarid (xukun hore oo mid dambe beddelay)</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿مَا نَنْسَخْ مِنْ آيَةٍ أَوْ نُنْسِهَا نَأْتِ بِخَيْرٍ مِنْهَا أَوْ مِثْلِهَا﴾</span></div><span class="mm-leaf-so" dir="ltr">Aayad aan nasakhno ama aan illowsiinno, mid ka khayr badan ama la mid ah ayaan keenaynaa</span></li><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">أمثلة</span><span class="mm-leaf-ar" dir="rtl">أمثلة: زواج الإخوة زمن آدم، ذبح ابن إبراهيم، تحريم الشحوم على بني إسرائيل</span></div><span class="mm-leaf-so" dir="ltr">Tusaalooyin naskhi ah oo shareecooyinkii hore ku jiray</span></li><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">مثال</span><span class="mm-leaf-ar" dir="rtl">صوم عاشوراء ← رمضان: الأثقل خيرٌ في الأجر</span></div><span class="mm-leaf-so" dir="ltr">Caashuuraa → Ramadaan: kan culus wuxuu ka khayr badan yahay ajarka</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تنبيه</span><span class="mm-leaf-ar" dir="rtl">﴿أَمْ تُرِيدُونَ أَنْ تَسْأَلُوا رَسُولَكُمْ كَمَا سُئِلَ مُوسَىٰ مِنْ قَبْلُ﴾ — المذموم سؤال التعنت لا سؤال التعلم</span></div><span class="mm-leaf-so" dir="ltr">Su&#x27;aasha la diiday waa tan murmka iyo madax-adayga; tan wax-barashada waa la amray: <bdi dir="rtl" class="ar-inline">﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ﴾</bdi></span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">«سواء السبيل»: الصراط المستقيم</span></div><span class="mm-leaf-so" dir="ltr">Jidka toosan</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٤. دعاوى أهل الكتاب في الجنة (١١١–١١٣)</span></div><span class="mm-so" dir="ltr">4. Sheegashada <bdi dir="rtl" class="ar-inline">«Jannada annaga keliya»</bdi> (111–113)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿تِلْكَ أَمَانِيُّهُمْ قُلْ هَاتُوا بُرْهَانَكُمْ إِنْ كُنْتُمْ صَادِقِينَ﴾</span></div><span class="mm-leaf-so" dir="ltr">Waa rajo been ah; keena daliilkiinna</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">شرط</span><span class="mm-leaf-ar" dir="rtl">﴿بَلَىٰ مَنْ أَسْلَمَ وَجْهَهُ لِلَّهِ وَهُوَ مُحْسِنٌ﴾ = الإخلاص + الإحسان</span></div><span class="mm-leaf-so" dir="ltr">Jannada waxaa gala qofka labada isku daray: daacadnimo (Alle u hoggaansamid) iyo samafal</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تزكية</span><span class="mm-leaf-ar" dir="rtl">تكفير اليهود للنصارى والعكس — تحذير للأمة من التنابز والتكفير</span></div><span class="mm-leaf-so" dir="ltr">Digniin: ummaddu yaanay is-gaalaysiin, qabiil iyo koox isku nacdalin</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">حديث</span><span class="mm-leaf-ar" dir="rtl">«مَنْ قَالَ هَلَكَ النَّاسُ فَهُوَ أَهْلَكُهُمْ»</span></div><span class="mm-leaf-so" dir="ltr">Kii yiraahda <bdi dir="rtl" class="ar-inline">«dadkii way halaagsameen»</bdi> isagaa ugu halaagsan</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٥. منع المساجد والقبلة (١١٤–١١٥)</span></div><span class="mm-so" dir="ltr">5. Ka celinta masaajidda iyo jihada qiblada (114–115)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿وَمَنْ أَظْلَمُ مِمَّنْ مَنَعَ مَسَاجِدَ اللَّهِ أَنْ يُذْكَرَ فِيهَا اسْمُهُ وَسَعَىٰ فِي خَرَابِهَا﴾</span></div><span class="mm-leaf-so" dir="ltr">Dulmiga ugu weyn: dadka in laga celiyo cibaadada Alle iyo masaajidda</span></li><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">سبب النزول</span><span class="mm-leaf-ar" dir="rtl">ذكر الشيخ منع المشركين النبيَّ ﷺ عام الحديبية</span></div><span class="mm-leaf-so" dir="ltr">Sheekhu wuxuu xusay Xudaybiya: gaaladu waxay Nabiga ka celiyeen cumrada</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">قاعدة</span><span class="mm-leaf-ar" dir="rtl">العبرة بعموم اللفظ لا بخصوص السبب</span></div><span class="mm-leaf-so" dir="ltr">Xukunku waa guud, ma aha sababta keliya</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">«الخزي»: الذل والصغار</span></div><span class="mm-leaf-so" dir="ltr">Dullinimo iyo hoos-u-dhac</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿وَلِلَّهِ الْمَشْرِقُ وَالْمَغْرِبُ فَأَيْنَمَا تُوَلُّوا فَثَمَّ وَجْهُ اللَّهِ﴾</span></div><span class="mm-leaf-so" dir="ltr">Bari iyo galbeed Alle ayaa leh; arrintu waa amarka Alle, ma aha jihada</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">فقه</span><span class="mm-leaf-ar" dir="rtl">حالات الصلاة إلى غير القبلة: اشتباه الجهة، النافلة في السفر، شدة القتال</span></div><span class="mm-leaf-so" dir="ltr">Marka jihada la garan waayo, sunnada safarka, iyo dagaalka adag</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٦. دعوى الولد والمطالبة بالآيات (١١٦–١١٩)</span></div><span class="mm-so" dir="ltr">6. Sheegashada <bdi dir="rtl" class="ar-inline">«Alle ilmo buu yeeshay»</bdi> iyo dalabka calaamadaha (116–119)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿وَقَالُوا اتَّخَذَ اللَّهُ وَلَدًا سُبْحَانَهُ بَلْ لَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ كُلٌّ لَهُ قَانِتُونَ﴾</span></div><span class="mm-leaf-so" dir="ltr">Cusayr, Ciise iyo malaa&#x27;igta ayay Alle u yeeleen ilmo — Alle wuu ka nadiif yahay</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تقسيم</span><span class="mm-leaf-ar" dir="rtl">القنوت قنوتان: عامّ (خضوع قهري لكل الخلق) وخاصّ (طاعة المؤمنين)</span></div><span class="mm-leaf-so" dir="ltr">Qunuud guud (qasab) iyo qunuud gaar ah (addeecid ikhtiyaar)</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">«البديع»: الخالق على غير مثال سابق</span></div><span class="mm-leaf-so" dir="ltr">Abuuraha wax aan tusaale hore lahayn</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">سنة</span><span class="mm-leaf-ar" dir="rtl">﴿تَشَابَهَتْ قُلُوبُهُمْ﴾ — الجاهلية واحدة في كل زمان</span></div><span class="mm-leaf-so" dir="ltr">Qalbiyadoodu baadilka ayay ku mideysan yihiin</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">دعوة</span><span class="mm-leaf-ar" dir="rtl">﴿إِنَّا أَرْسَلْنَاكَ بِالْحَقِّ بَشِيرًا وَنَذِيرًا وَلَا تُسْأَلُ عَنْ أَصْحَابِ الْجَحِيمِ﴾</span></div><span class="mm-leaf-so" dir="ltr">Waajibka Nabigu waa gaarsiinta; lagama weydiin doono kuwa naarta gala</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٧. لن ترضى عنك اليهود ولا النصارى (١٢٠–١٢٣)</span></div><span class="mm-so" dir="ltr">7. Yahuud iyo Nasaara raalli kaama noqonayaan (120–123)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿وَلَنْ تَرْضَىٰ عَنْكَ الْيَهُودُ وَلَا النَّصَارَىٰ حَتَّىٰ تَتَّبِعَ مِلَّتَهُمْ﴾ — أصل الصراع عقدي</span></div><span class="mm-leaf-so" dir="ltr">Dagaal kasta oo siyaasi ama dhaqaale ah, hoostiisa waa caqiido</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">مقابلة</span><span class="mm-leaf-ar" dir="rtl">﴿هُدَى اللَّهِ﴾ مقابل ﴿أَهْوَاءَهُمْ﴾</span></div><span class="mm-leaf-so" dir="ltr">Hanuunka Alle iyo hawada dadka ayaa la isbarbardhigay</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تفسير</span><span class="mm-leaf-ar" dir="rtl">﴿يَتْلُونَهُ حَقَّ تِلَاوَتِهِ﴾: قراءة اللفظ وفهم المعنى والعمل به — قال الشيخ: هم الصحابة</span></div><span class="mm-leaf-so" dir="ltr">Akhris + fahan + camal; Sheekhu wuxuu yiri: waa asxaabta (iyo kuwii Ahlul-Kitaabka ka islaamay)</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">﴿لَا يُقْبَلُ مِنْهَا عَدْلٌ﴾: العدل = الفداء</span></div><span class="mm-leaf-so" dir="ltr">Cadl = madax-furasho; qiyaamaha lagama aqbalo</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٨. إبراهيم عليه السلام والبيت (١٢٤–١٢٩)</span></div><span class="mm-so" dir="ltr">8. Nabi Ibraahim iyo Kacbada (124–129)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿وَإِذِ ابْتَلَىٰ إِبْرَاهِيمَ رَبُّهُ بِكَلِمَاتٍ فَأَتَمَّهُنَّ قَالَ إِنِّي جَاعِلُكَ لِلنَّاسِ إِمَامًا﴾</span></div><span class="mm-leaf-so" dir="ltr">Markuu fuliyay amarradii Alle ayuu mutaystay hoggaaminta</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">سياسة</span><span class="mm-leaf-ar" dir="rtl">﴿لَا يَنَالُ عَهْدِي الظَّالِمِينَ﴾ — أصل في الفقه السياسي: الإمامة للعادل</span></div><span class="mm-leaf-so" dir="ltr">Daalim madax lagama dhigo; caddaaladdu waa shardi hoggaanka</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">«مثابة للناس»: مرجعًا لهم يثوبون إليه</span></div><span class="mm-leaf-so" dir="ltr">Meel ay dadku ku soo noqnoqdaan</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">فقه</span><span class="mm-leaf-ar" dir="rtl">﴿وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى﴾ — ركعتا الطواف</span></div><span class="mm-leaf-so" dir="ltr">Labada rakcadood ee dawaafka halkaas ayaa lagu tukadaa haddii la awoodo</span></li><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">تاريخ</span><span class="mm-leaf-ar" dir="rtl">﴿أَنْ طَهِّرَا بَيْتِيَ﴾ من الشرك والأصنام — كسر ٣٦٠ صنمًا يوم الفتح</span></div><span class="mm-leaf-so" dir="ltr">Nadiifin shirkiga iyo sanamyada; Fathu Makka 360 sanam</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">فرق</span><span class="mm-leaf-ar" dir="rtl">﴿وَمَنْ كَفَرَ فَأُمَتِّعُهُ قَلِيلًا﴾ — الرزق للجميع والإمامة للمؤمنين</span></div><span class="mm-leaf-so" dir="ltr">Risqiga waa la wada helaa; hoggaamintu waa cid gaar ah</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">«القواعد من البيت»: أسس الكعبة</span></div><span class="mm-leaf-so" dir="ltr">Aasaaska Kacbada; Ibraahim iyo Ismaaciil ayaa dhisay</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">دعاء</span><span class="mm-leaf-ar" dir="rtl">﴿رَبَّنَا تَقَبَّلْ مِنَّا﴾ … ﴿وَابْعَثْ فِيهِمْ رَسُولًا مِنْهُمْ﴾ — «دَعْوَةُ أَبِي إِبْرَاهِيمَ»</span></div><span class="mm-leaf-so" dir="ltr">Ducooyinka Ibraahim: aqbalaad, ubad muslim ah, manaasik, iyo rasuul — Nabi Muxammad ﷺ</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">٩. ملة إبراهيم ووصية يعقوب (١٣٠–١٣٤)</span></div><span class="mm-so" dir="ltr">9. Diinta Ibraahim iyo dardaarankii Yacquub (130–134)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">﴿وَمَنْ يَرْغَبُ عَنْ مِلَّةِ إِبْرَاهِيمَ إِلَّا مَنْ سَفِهَ نَفْسَهُ﴾ — يرغب عن = يُعرض عن؛ استفهام بمعنى النفي</span></div><span class="mm-leaf-so" dir="ltr">Cid ka jeedsata diinta Ibraahim ma jirto, kan naftiisa nacasay mooyee</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿وَوَصَّىٰ بِهَا إِبْرَاهِيمُ بَنِيهِ وَيَعْقُوبُ … فَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ﴾</span></div><span class="mm-leaf-so" dir="ltr">Dardaaranka anbiyadu waa diin, ma aha xoolo</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">لغة</span><span class="mm-leaf-ar" dir="rtl">﴿نَعْبُدُ إِلَٰهَكَ وَإِلَٰهَ آبَائِكَ إِبْرَاهِيمَ وَإِسْمَاعِيلَ وَإِسْحَاقَ﴾ — العمّ يُسمّى أبًا</span></div><span class="mm-leaf-so" dir="ltr">Ismaaciil waa adeerkii Yacquub, haddana <bdi dir="rtl" class="ar-inline">«aabbe»</bdi> ayaa lagu tiriyay</span></li><li class="mm-leaf" data-kind="consideration"><div class="mm-leaf-top"><span class="mm-tag kind-consideration">تزكية</span><span class="mm-leaf-ar" dir="rtl">﴿تِلْكَ أُمَّةٌ قَدْ خَلَتْ﴾ + «مَنْ بَطَّأَ بِهِ عَمَلُهُ لَمْ يُسْرِعْ بِهِ نَسَبُهُ»</span></div><span class="mm-leaf-so" dir="ltr">Abtirsiga anbiyada waxba idin tari maayo — camalkaaga ayaa ku anfaca</span></li></ul></div></details><details class="mm-branch" data-kind="main_idea" open><summary class="mm-branch-head"><div class="mm-head-top"><span class="mm-tag kind-main_idea">محور</span><span class="mm-ar" dir="rtl">١٠. الإيمان الجامع وصبغة الله (١٣٥–١٤١)</span></div><span class="mm-so" dir="ltr">10. Iimaanka dhammaystiran iyo <bdi dir="rtl" class="ar-inline">«Sibghatallaah»</bdi> (135–141)</span></summary><div class="mm-branch-body"><ul class="mm-leaves"><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">تعريف</span><span class="mm-leaf-ar" dir="rtl">﴿بَلْ مِلَّةَ إِبْرَاهِيمَ حَنِيفًا﴾ — الحنيف: المائل عن الباطل إلى الحق</span></div><span class="mm-leaf-so" dir="ltr">Xaniif = ka leexday baadilka, u leexday xaqa</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">عقيدة</span><span class="mm-leaf-ar" dir="rtl">﴿لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْهُمْ وَنَحْنُ لَهُ مُسْلِمُونَ﴾ — الإسلام: الاستسلام لله</span></div><span class="mm-leaf-so" dir="ltr">Anbiyada oo dhan waan rumaynaa; Islaam = Alle isu dhiibid</span></li><li class="mm-leaf" data-kind="rule"><div class="mm-leaf-top"><span class="mm-tag kind-rule">منهج</span><span class="mm-leaf-ar" dir="rtl">﴿فَإِنْ آمَنُوا بِمِثْلِ مَا آمَنْتُمْ بِهِ فَقَدِ اهْتَدَوْا﴾ — إيمان الصحابة هو الميزان</span></div><span class="mm-leaf-so" dir="ltr">Iimaanka asxaabta ayaa cabbirka ah; caqiidada salafka ayaa loo noqdaa</span></li><li class="mm-leaf" data-kind="example"><div class="mm-leaf-top"><span class="mm-tag kind-example">تاريخ</span><span class="mm-leaf-ar" dir="rtl">﴿فَسَيَكْفِيكَهُمُ اللَّهُ﴾ — بنو قينقاع والنضير وقريظة</span></div><span class="mm-leaf-so" dir="ltr">Alle wuu ka filnaaday: qabiilooyinkii Yahuudda Madiina way tageen</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">«صبغة الله»: دين الله</span></div><span class="mm-leaf-so" dir="ltr">Diinta Alle — ka soo horjeedda biyaha midabaysan ee Nasaaradu carruurta ku dhex gelin jireen</span></li><li class="mm-leaf" data-kind="definition"><div class="mm-leaf-top"><span class="mm-tag kind-definition">غريب</span><span class="mm-leaf-ar" dir="rtl">«الأسباط»: الأنبياء من ولد يعقوب (المفتاح الرسمي)</span></div><span class="mm-leaf-so" dir="ltr">Anbiyada ka dhashay Yacquub (jawaabta rasmiga ah)</span></li><li class="mm-leaf" data-kind="evidence"><div class="mm-leaf-top"><span class="mm-tag kind-evidence">آية</span><span class="mm-leaf-ar" dir="rtl">﴿وَمَنْ أَظْلَمُ مِمَّنْ كَتَمَ شَهَادَةً عِنْدَهُ مِنَ اللَّهِ﴾</span></div><span class="mm-leaf-so" dir="ltr">Kii qariya markhaatiga Alle u dhiibay ayaa ugu dulmi badan</span></li></ul></div></details></div></div>
       </div>
     </section>
@@ -1177,7 +1006,7 @@
   </div>
 
   <nav class="mobile-dock" aria-label="Mobile study navigation">
-    <button class="dock-btn active" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>Map</span></button>
+    <button class="dock-btn active" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>Guud</span></button>
     <button class="dock-btn" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Somali</span></button>
     <button class="dock-btn" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>عربي</span></button>
     <button class="dock-btn" data-tab="vocab" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="16" height="13" rx="2"/><path d="M7 3h13a2 2 0 0 1 2 2v10"/></svg><span>Cards</span></button>
@@ -1189,7 +1018,6 @@
 
   <script>
     const LESSON_ID = "L10";
-    const MIND_MAP = {"label_ar": "تفسير سورة البقرة ١٠٤–١٤١", "label_so": "Al-Baqara 104–141: naskhiga, xasadka Ahlul-Kitaabka iyo diinta Nabi Ibraahim", "kind": "root", "summary_so": "Aayadaha 104–141 waxay mu'miniinta baraan edebta hadalka (104), waxay muujiyaan xasadka Ahlul-Kitaabka iyo mushrikiinta (105, 109), waxay ka jawaabaan dhaleeceynta naskhiga (106–108), waxay burinayaan sheegashada «Jannada annaga keliya» (111–113), dulmiga masaajidda laga celiyo iyo beddelka qiblada (114–115), sheegashada «Alle ilmo buu yeeshay» (116–117), dalabka calaamadaha (118–119), raalli-ahaansho la'aanta Yahuudda iyo Nasaarada (120–121), ka dibna qisada Nabi Ibraahim, Kacbada, ducooyinkiisa iyo diintiisa xaniifka ah (124–141).", "children": [{"label_ar": "١. أدب الخطاب: ﴿لَا تَقُولُوا رَاعِنَا﴾ (١٠٤)", "label_so": "1. Edebta hadalka: «raacinaa» ha dhihina (104)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَقُولُوا رَاعِنَا وَقُولُوا انْظُرْنَا وَاسْمَعُوا﴾", "label_so": "Kuwa rumeeyayow, «raacinaa» ha dhihina, ee dhaha «unburnaa» (noo kaadi), dhegaysta", "kind": "evidence", "badge": "آية"}, {"label_ar": "اليهود حرّفوا «راعنا» إلى معنى السبّ، فنُهي المؤمنون عنها", "label_so": "Yahuuddu ereyga waxay u isticmaali jireen caay; sidaas darteed waa la mamnuucay", "kind": "example", "badge": "سبب"}, {"label_ar": "سدّ الذرائع: المباح إذا صار وسيلة إلى باطل يُمنع", "label_so": "Wixii bannaan ee waddo u noqda xumaan waa la xiraa", "kind": "rule", "badge": "قاعدة"}]}, {"label_ar": "٢. حسد أهل الكتاب والمشركين (١٠٥، ١٠٩–١١٠)", "label_so": "2. Xasadka Ahlul-Kitaabka iyo mushrikiinta (105, 109–110)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿مَا يَوَدُّ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَلَا الْمُشْرِكِينَ أَنْ يُنَزَّلَ عَلَيْكُمْ مِنْ خَيْرٍ مِنْ رَبِّكُمْ﴾", "label_so": "Ma jecla in khayr (diin ama adduun) laydiin soo dejiyo", "kind": "evidence", "badge": "آية"}, {"label_ar": "﴿وَاللَّهُ يَخْتَصُّ بِرَحْمَتِهِ مَنْ يَشَاءُ﴾ — وأعظم الرحمة الوحي", "label_so": "Naxariista ugu weyn waa waxyiga; Alle ayaa og meesha uu risaaladiisa dhigo", "kind": "rule", "badge": "عقيدة"}, {"label_ar": "﴿وَدَّ كَثِيرٌ مِنْ أَهْلِ الْكِتَابِ لَوْ يَرُدُّونَكُمْ مِنْ بَعْدِ إِيمَانِكُمْ كُفَّارًا حَسَدًا مِنْ عِنْدِ أَنْفُسِهِمْ﴾", "label_so": "Waxay jecel yihiin inay idinka celiyaan iimaanka — xasad naftooda ka yimid", "kind": "evidence", "badge": "آية"}, {"label_ar": "﴿فَاعْفُوا وَاصْفَحُوا حَتَّىٰ يَأْتِيَ اللَّهُ بِأَمْرِهِ﴾ ثم ﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ﴾", "label_so": "Iska cafiya ilaa amarka Alle yimaado; magangalkiinnu waa salaadda iyo zakada", "kind": "consideration", "badge": "منهج"}]}, {"label_ar": "٣. النسخ والرد على الطاعنين (١٠٦–١٠٨)", "label_so": "3. Naskhiga iyo jawaabta kuwa ku dhaleeceeyay (106–108)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "النسخ: الرفع والإزالة", "label_so": "Naskh = kor u qaadid iyo meel ka saarid (xukun hore oo mid dambe beddelay)", "kind": "definition", "badge": "تعريف"}, {"label_ar": "﴿مَا نَنْسَخْ مِنْ آيَةٍ أَوْ نُنْسِهَا نَأْتِ بِخَيْرٍ مِنْهَا أَوْ مِثْلِهَا﴾", "label_so": "Aayad aan nasakhno ama aan illowsiinno, mid ka khayr badan ama la mid ah ayaan keenaynaa", "kind": "evidence", "badge": "آية"}, {"label_ar": "أمثلة: زواج الإخوة زمن آدم، ذبح ابن إبراهيم، تحريم الشحوم على بني إسرائيل", "label_so": "Tusaalooyin naskhi ah oo shareecooyinkii hore ku jiray", "kind": "example", "badge": "أمثلة"}, {"label_ar": "صوم عاشوراء ← رمضان: الأثقل خيرٌ في الأجر", "label_so": "Caashuuraa → Ramadaan: kan culus wuxuu ka khayr badan yahay ajarka", "kind": "example", "badge": "مثال"}, {"label_ar": "﴿أَمْ تُرِيدُونَ أَنْ تَسْأَلُوا رَسُولَكُمْ كَمَا سُئِلَ مُوسَىٰ مِنْ قَبْلُ﴾ — المذموم سؤال التعنت لا سؤال التعلم", "label_so": "Su'aasha la diiday waa tan murmka iyo madax-adayga; tan wax-barashada waa la amray: ﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ﴾", "kind": "consideration", "badge": "تنبيه"}, {"label_ar": "«سواء السبيل»: الصراط المستقيم", "label_so": "Jidka toosan", "kind": "definition", "badge": "غريب"}]}, {"label_ar": "٤. دعاوى أهل الكتاب في الجنة (١١١–١١٣)", "label_so": "4. Sheegashada «Jannada annaga keliya» (111–113)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿تِلْكَ أَمَانِيُّهُمْ قُلْ هَاتُوا بُرْهَانَكُمْ إِنْ كُنْتُمْ صَادِقِينَ﴾", "label_so": "Waa rajo been ah; keena daliilkiinna", "kind": "evidence", "badge": "آية"}, {"label_ar": "﴿بَلَىٰ مَنْ أَسْلَمَ وَجْهَهُ لِلَّهِ وَهُوَ مُحْسِنٌ﴾ = الإخلاص + الإحسان", "label_so": "Jannada waxaa gala qofka labada isku daray: daacadnimo (Alle u hoggaansamid) iyo samafal", "kind": "rule", "badge": "شرط"}, {"label_ar": "تكفير اليهود للنصارى والعكس — تحذير للأمة من التنابز والتكفير", "label_so": "Digniin: ummaddu yaanay is-gaalaysiin, qabiil iyo koox isku nacdalin", "kind": "consideration", "badge": "تزكية"}, {"label_ar": "«مَنْ قَالَ هَلَكَ النَّاسُ فَهُوَ أَهْلَكُهُمْ»", "label_so": "Kii yiraahda «dadkii way halaagsameen» isagaa ugu halaagsan", "kind": "evidence", "badge": "حديث"}]}, {"label_ar": "٥. منع المساجد والقبلة (١١٤–١١٥)", "label_so": "5. Ka celinta masaajidda iyo jihada qiblada (114–115)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿وَمَنْ أَظْلَمُ مِمَّنْ مَنَعَ مَسَاجِدَ اللَّهِ أَنْ يُذْكَرَ فِيهَا اسْمُهُ وَسَعَىٰ فِي خَرَابِهَا﴾", "label_so": "Dulmiga ugu weyn: dadka in laga celiyo cibaadada Alle iyo masaajidda", "kind": "evidence", "badge": "آية"}, {"label_ar": "ذكر الشيخ منع المشركين النبيَّ ﷺ عام الحديبية", "label_so": "Sheekhu wuxuu xusay Xudaybiya: gaaladu waxay Nabiga ka celiyeen cumrada", "kind": "example", "badge": "سبب النزول"}, {"label_ar": "العبرة بعموم اللفظ لا بخصوص السبب", "label_so": "Xukunku waa guud, ma aha sababta keliya", "kind": "rule", "badge": "قاعدة"}, {"label_ar": "«الخزي»: الذل والصغار", "label_so": "Dullinimo iyo hoos-u-dhac", "kind": "definition", "badge": "غريب"}, {"label_ar": "﴿وَلِلَّهِ الْمَشْرِقُ وَالْمَغْرِبُ فَأَيْنَمَا تُوَلُّوا فَثَمَّ وَجْهُ اللَّهِ﴾", "label_so": "Bari iyo galbeed Alle ayaa leh; arrintu waa amarka Alle, ma aha jihada", "kind": "evidence", "badge": "آية"}, {"label_ar": "حالات الصلاة إلى غير القبلة: اشتباه الجهة، النافلة في السفر، شدة القتال", "label_so": "Marka jihada la garan waayo, sunnada safarka, iyo dagaalka adag", "kind": "rule", "badge": "فقه"}]}, {"label_ar": "٦. دعوى الولد والمطالبة بالآيات (١١٦–١١٩)", "label_so": "6. Sheegashada «Alle ilmo buu yeeshay» iyo dalabka calaamadaha (116–119)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿وَقَالُوا اتَّخَذَ اللَّهُ وَلَدًا سُبْحَانَهُ بَلْ لَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ كُلٌّ لَهُ قَانِتُونَ﴾", "label_so": "Cusayr, Ciise iyo malaa'igta ayay Alle u yeeleen ilmo — Alle wuu ka nadiif yahay", "kind": "evidence", "badge": "آية"}, {"label_ar": "القنوت قنوتان: عامّ (خضوع قهري لكل الخلق) وخاصّ (طاعة المؤمنين)", "label_so": "Qunuud guud (qasab) iyo qunuud gaar ah (addeecid ikhtiyaar)", "kind": "definition", "badge": "تقسيم"}, {"label_ar": "«البديع»: الخالق على غير مثال سابق", "label_so": "Abuuraha wax aan tusaale hore lahayn", "kind": "definition", "badge": "غريب"}, {"label_ar": "﴿تَشَابَهَتْ قُلُوبُهُمْ﴾ — الجاهلية واحدة في كل زمان", "label_so": "Qalbiyadoodu baadilka ayay ku mideysan yihiin", "kind": "consideration", "badge": "سنة"}, {"label_ar": "﴿إِنَّا أَرْسَلْنَاكَ بِالْحَقِّ بَشِيرًا وَنَذِيرًا وَلَا تُسْأَلُ عَنْ أَصْحَابِ الْجَحِيمِ﴾", "label_so": "Waajibka Nabigu waa gaarsiinta; lagama weydiin doono kuwa naarta gala", "kind": "rule", "badge": "دعوة"}]}, {"label_ar": "٧. لن ترضى عنك اليهود ولا النصارى (١٢٠–١٢٣)", "label_so": "7. Yahuud iyo Nasaara raalli kaama noqonayaan (120–123)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿وَلَنْ تَرْضَىٰ عَنْكَ الْيَهُودُ وَلَا النَّصَارَىٰ حَتَّىٰ تَتَّبِعَ مِلَّتَهُمْ﴾ — أصل الصراع عقدي", "label_so": "Dagaal kasta oo siyaasi ama dhaqaale ah, hoostiisa waa caqiido", "kind": "evidence", "badge": "آية"}, {"label_ar": "﴿هُدَى اللَّهِ﴾ مقابل ﴿أَهْوَاءَهُمْ﴾", "label_so": "Hanuunka Alle iyo hawada dadka ayaa la isbarbardhigay", "kind": "rule", "badge": "مقابلة"}, {"label_ar": "﴿يَتْلُونَهُ حَقَّ تِلَاوَتِهِ﴾: قراءة اللفظ وفهم المعنى والعمل به — قال الشيخ: هم الصحابة", "label_so": "Akhris + fahan + camal; Sheekhu wuxuu yiri: waa asxaabta (iyo kuwii Ahlul-Kitaabka ka islaamay)", "kind": "definition", "badge": "تفسير"}, {"label_ar": "﴿لَا يُقْبَلُ مِنْهَا عَدْلٌ﴾: العدل = الفداء", "label_so": "Cadl = madax-furasho; qiyaamaha lagama aqbalo", "kind": "definition", "badge": "غريب"}]}, {"label_ar": "٨. إبراهيم عليه السلام والبيت (١٢٤–١٢٩)", "label_so": "8. Nabi Ibraahim iyo Kacbada (124–129)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿وَإِذِ ابْتَلَىٰ إِبْرَاهِيمَ رَبُّهُ بِكَلِمَاتٍ فَأَتَمَّهُنَّ قَالَ إِنِّي جَاعِلُكَ لِلنَّاسِ إِمَامًا﴾", "label_so": "Markuu fuliyay amarradii Alle ayuu mutaystay hoggaaminta", "kind": "evidence", "badge": "آية"}, {"label_ar": "﴿لَا يَنَالُ عَهْدِي الظَّالِمِينَ﴾ — أصل في الفقه السياسي: الإمامة للعادل", "label_so": "Daalim madax lagama dhigo; caddaaladdu waa shardi hoggaanka", "kind": "rule", "badge": "سياسة"}, {"label_ar": "«مثابة للناس»: مرجعًا لهم يثوبون إليه", "label_so": "Meel ay dadku ku soo noqnoqdaan", "kind": "definition", "badge": "غريب"}, {"label_ar": "﴿وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى﴾ — ركعتا الطواف", "label_so": "Labada rakcadood ee dawaafka halkaas ayaa lagu tukadaa haddii la awoodo", "kind": "rule", "badge": "فقه"}, {"label_ar": "﴿أَنْ طَهِّرَا بَيْتِيَ﴾ من الشرك والأصنام — كسر ٣٦٠ صنمًا يوم الفتح", "label_so": "Nadiifin shirkiga iyo sanamyada; Fathu Makka 360 sanam", "kind": "example", "badge": "تاريخ"}, {"label_ar": "﴿وَمَنْ كَفَرَ فَأُمَتِّعُهُ قَلِيلًا﴾ — الرزق للجميع والإمامة للمؤمنين", "label_so": "Risqiga waa la wada helaa; hoggaamintu waa cid gaar ah", "kind": "rule", "badge": "فرق"}, {"label_ar": "«القواعد من البيت»: أسس الكعبة", "label_so": "Aasaaska Kacbada; Ibraahim iyo Ismaaciil ayaa dhisay", "kind": "definition", "badge": "غريب"}, {"label_ar": "﴿رَبَّنَا تَقَبَّلْ مِنَّا﴾ … ﴿وَابْعَثْ فِيهِمْ رَسُولًا مِنْهُمْ﴾ — «دَعْوَةُ أَبِي إِبْرَاهِيمَ»", "label_so": "Ducooyinka Ibraahim: aqbalaad, ubad muslim ah, manaasik, iyo rasuul — Nabi Muxammad ﷺ", "kind": "evidence", "badge": "دعاء"}]}, {"label_ar": "٩. ملة إبراهيم ووصية يعقوب (١٣٠–١٣٤)", "label_so": "9. Diinta Ibraahim iyo dardaarankii Yacquub (130–134)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿وَمَنْ يَرْغَبُ عَنْ مِلَّةِ إِبْرَاهِيمَ إِلَّا مَنْ سَفِهَ نَفْسَهُ﴾ — يرغب عن = يُعرض عن؛ استفهام بمعنى النفي", "label_so": "Cid ka jeedsata diinta Ibraahim ma jirto, kan naftiisa nacasay mooyee", "kind": "definition", "badge": "غريب"}, {"label_ar": "﴿وَوَصَّىٰ بِهَا إِبْرَاهِيمُ بَنِيهِ وَيَعْقُوبُ … فَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ﴾", "label_so": "Dardaaranka anbiyadu waa diin, ma aha xoolo", "kind": "evidence", "badge": "آية"}, {"label_ar": "﴿نَعْبُدُ إِلَٰهَكَ وَإِلَٰهَ آبَائِكَ إِبْرَاهِيمَ وَإِسْمَاعِيلَ وَإِسْحَاقَ﴾ — العمّ يُسمّى أبًا", "label_so": "Ismaaciil waa adeerkii Yacquub, haddana «aabbe» ayaa lagu tiriyay", "kind": "rule", "badge": "لغة"}, {"label_ar": "﴿تِلْكَ أُمَّةٌ قَدْ خَلَتْ﴾ + «مَنْ بَطَّأَ بِهِ عَمَلُهُ لَمْ يُسْرِعْ بِهِ نَسَبُهُ»", "label_so": "Abtirsiga anbiyada waxba idin tari maayo — camalkaaga ayaa ku anfaca", "kind": "consideration", "badge": "تزكية"}]}, {"label_ar": "١٠. الإيمان الجامع وصبغة الله (١٣٥–١٤١)", "label_so": "10. Iimaanka dhammaystiran iyo «Sibghatallaah» (135–141)", "kind": "main_idea", "badge": "محور", "children": [{"label_ar": "﴿بَلْ مِلَّةَ إِبْرَاهِيمَ حَنِيفًا﴾ — الحنيف: المائل عن الباطل إلى الحق", "label_so": "Xaniif = ka leexday baadilka, u leexday xaqa", "kind": "definition", "badge": "تعريف"}, {"label_ar": "﴿لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْهُمْ وَنَحْنُ لَهُ مُسْلِمُونَ﴾ — الإسلام: الاستسلام لله", "label_so": "Anbiyada oo dhan waan rumaynaa; Islaam = Alle isu dhiibid", "kind": "rule", "badge": "عقيدة"}, {"label_ar": "﴿فَإِنْ آمَنُوا بِمِثْلِ مَا آمَنْتُمْ بِهِ فَقَدِ اهْتَدَوْا﴾ — إيمان الصحابة هو الميزان", "label_so": "Iimaanka asxaabta ayaa cabbirka ah; caqiidada salafka ayaa loo noqdaa", "kind": "rule", "badge": "منهج"}, {"label_ar": "﴿فَسَيَكْفِيكَهُمُ اللَّهُ﴾ — بنو قينقاع والنضير وقريظة", "label_so": "Alle wuu ka filnaaday: qabiilooyinkii Yahuudda Madiina way tageen", "kind": "example", "badge": "تاريخ"}, {"label_ar": "«صبغة الله»: دين الله", "label_so": "Diinta Alle — ka soo horjeedda biyaha midabaysan ee Nasaaradu carruurta ku dhex gelin jireen", "kind": "definition", "badge": "غريب"}, {"label_ar": "«الأسباط»: الأنبياء من ولد يعقوب (المفتاح الرسمي)", "label_so": "Anbiyada ka dhashay Yacquub (jawaabta rasmiga ah)", "kind": "definition", "badge": "غريب"}, {"label_ar": "﴿وَمَنْ أَظْلَمُ مِمَّنْ كَتَمَ شَهَادَةً عِنْدَهُ مِنَ اللَّهِ﴾", "label_so": "Kii qariya markhaatiga Alle u dhiibay ayaa ugu dulmi badan", "kind": "evidence", "badge": "آية"}]}]};
     const FLASHCARDS = [{"front_ar": "لماذا نُهي المؤمنون عن قول «راعنا» (١٠٤)؟", "back_ar": "لأن اليهود اتخذوها وسيلة لسبّ النبي ﷺ؛ فسُدّت الذريعة.", "back_so": "Yahuuddu caay ayay u isticmaali jireen.", "tag": "تفسير"}, {"front_ar": "ما القاعدة المستفادة من النهي عن «راعنا»؟", "back_ar": "سدّ الذرائع: المباح إذا صار وسيلة إلى باطل مُنع.", "back_so": "Wixii bannaan ee xumaan u horseeda waa la xiraa.", "tag": "أصول"}, {"front_ar": "ما أعظم الرحمة في ﴿يَخْتَصُّ بِرَحْمَتِهِ مَنْ يَشَاءُ﴾؟", "back_ar": "الوحي والرسالة.", "back_so": "Waxyiga.", "tag": "تفسير"}, {"front_ar": "ما معنى النسخ لغةً كما في التمرين؟", "back_ar": "الرفع والإزالة.", "back_so": "Kor u qaadid iyo meel ka saarid.", "tag": "أصول"}, {"front_ar": "اذكر ثلاثة أمثلة للنسخ في الشرائع السابقة كما ذكرها الشيخ.", "back_ar": "زواج الإخوة زمن آدم، وذبح ابن إبراهيم ثم الفداء، وتحريم الشحوم على بني إسرائيل.", "back_so": "Aadam, Ibraahim, Banii Israa'iil.", "tag": "أصول"}, {"front_ar": "كيف يكون صوم رمضان «خيرًا» من صوم عاشوراء وهو أثقل؟", "back_ar": "خير في الأجر والثواب.", "back_so": "Ajarka ayuu ka badan yahay.", "tag": "فقه"}, {"front_ar": "أيّ سؤال ذُمّ في ﴿أَمْ تُرِيدُونَ أَنْ تَسْأَلُوا رَسُولَكُمْ﴾؟", "back_ar": "سؤال التعنت والجدال، لا سؤال التعلم.", "back_so": "Su'aasha madax-adayga.", "tag": "أدب"}, {"front_ar": "ما شرطا دخول الجنة في ﴿بَلَىٰ مَنْ أَسْلَمَ وَجْهَهُ لِلَّهِ وَهُوَ مُحْسِنٌ﴾؟", "back_ar": "الإخلاص لله، والإحسان في العمل.", "back_so": "Daacadnimo + samafal.", "tag": "عقيدة"}, {"front_ar": "أكمل الحديث: «مَنْ قَالَ هَلَكَ النَّاسُ …»", "back_ar": "«… فَهُوَ أَهْلَكُهُمْ».", "back_so": "Isagaa ugu halaagsan.", "tag": "حديث"}, {"front_ar": "مَن ﴿الَّذِينَ لَا يَعْلَمُونَ﴾ في الآية ١١٣ كما قال الشيخ؟", "back_ar": "مشركو العرب.", "back_so": "Mushrikiinta Carabta.", "tag": "تفسير"}, {"front_ar": "أيّ حادثة ذكرها الشيخ عند ﴿وَمَنْ أَظْلَمُ مِمَّنْ مَنَعَ مَسَاجِدَ اللَّهِ﴾؟", "back_ar": "صدّ المشركين النبيَّ ﷺ وأصحابه عن العمرة عام الحديبية.", "back_so": "Xudaybiya.", "tag": "سبب النزول"}, {"front_ar": "ما القاعدة: العبرة بـ…؟", "back_ar": "بعموم اللفظ لا بخصوص السبب.", "back_so": "Erayga guud ayaa la eegaa.", "tag": "أصول"}, {"front_ar": "على أيّ الحالات تُحمل ﴿فَأَيْنَمَا تُوَلُّوا فَثَمَّ وَجْهُ اللَّهِ﴾ في الصلاة؟", "back_ar": "اشتباه القبلة، والنافلة في السفر، وشدة القتال.", "back_so": "Jihada oo la garan waayo, sunnada safarka, dagaalka.", "tag": "فقه"}, {"front_ar": "ما نوعا القنوت؟ وأيّهما في ﴿كُلٌّ لَهُ قَانِتُونَ﴾؟", "back_ar": "عامّ (خضوع جميع الخلق قهرًا) وخاصّ (طاعة المؤمنين)؛ والآية في العامّ.", "back_so": "Guud iyo gaar; halkan waa guud.", "tag": "عقيدة"}, {"front_ar": "ما معنى «البديع»؟", "back_ar": "الخالق على غير مثال سابق.", "back_so": "Abuure aan tusaale hore lahayn.", "tag": "لغة"}, {"front_ar": "ما معنى ﴿يَتْلُونَهُ حَقَّ تِلَاوَتِهِ﴾؟ ومَن هم عند الشيخ؟", "back_ar": "يقرؤونه ويفهمونه ويعملون به؛ هم الصحابة، ويدخل من أسلم من أهل الكتاب.", "back_so": "Akhris + fahan + camal; asxaabta.", "tag": "تفسير"}, {"front_ar": "ما «العدل» في ﴿وَلَا يُقْبَلُ مِنْهَا عَدْلٌ﴾؟", "back_ar": "الفداء.", "back_so": "Madax-furasho.", "tag": "لغة"}, {"front_ar": "ما الأصل السياسي المستفاد من ﴿لَا يَنَالُ عَهْدِي الظَّالِمِينَ﴾؟", "back_ar": "الإمامة للعادل لا للظالم.", "back_so": "Daalim madax lagama dhigo.", "tag": "فقه"}, {"front_ar": "ما معنى ﴿مَثَابَةً لِلنَّاسِ﴾؟", "back_ar": "مرجعًا يرجعون إليه.", "back_so": "Meel lagu soo noqnoqdo.", "tag": "لغة"}, {"front_ar": "أين تُصلّى ركعتا الطواف؟", "back_ar": "خلف مقام إبراهيم عند الإمكان: ﴿وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى﴾.", "back_so": "Maqaamka Ibraahim.", "tag": "فقه"}, {"front_ar": "ما الفرق بين الرزق والإمامة في دعاء إبراهيم؟", "back_ar": "الرزق للمؤمن والكافر، والإمامة لا ينالها الظالم.", "back_so": "Risqi waa guud, hoggaan waa gaar.", "tag": "تفسير"}, {"front_ar": "ما «القواعد» في ﴿يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ﴾؟", "back_ar": "أسس الكعبة.", "back_so": "Aasaaska Kacbada.", "tag": "لغة"}, {"front_ar": "ما الحديث الذي يدل على أن النبي ﷺ دعوة إبراهيم؟", "back_ar": "«دَعْوَةُ أَبِي إِبْرَاهِيمَ».", "back_so": "Ducadii Ibraahim.", "tag": "حديث"}, {"front_ar": "لماذا عُدّ إسماعيل من آباء يعقوب وهو عمّه؟", "back_ar": "لأن العمّ صنو الأب، فيُسمّى أبًا.", "back_so": "Adeerku waa sida aabbe.", "tag": "لغة"}, {"front_ar": "أكمل: «مَنْ بَطَّأَ بِهِ عَمَلُهُ …»", "back_ar": "«… لَمْ يُسْرِعْ بِهِ نَسَبُهُ».", "back_so": "Abtirsiin kuma badbaadid.", "tag": "حديث"}, {"front_ar": "ما معنى «حنيفًا»؟", "back_ar": "مائلًا عن الباطل إلى الحق.", "back_so": "Ka leexday baadilka, u leexday xaqa.", "tag": "لغة"}, {"front_ar": "ما «صبغة الله»؟ ولماذا عُبّر بالصبغة؟", "back_ar": "دين الله؛ مقابلةً لما كان النصارى يصبغون به أولادهم من الماء الملوّن.", "back_so": "Diinta Alle.", "tag": "تفسير"}, {"front_ar": "ما الذي قاله النبي ﷺ لما وُضعت التوراة على الوسادة؟", "back_ar": "«آمَنْتُ بِكِ وَبِمَنْ أَنْزَلَكِ».", "back_so": "Waan rumeeyay adiga iyo kan ku soo dejiyay.", "tag": "قصص"}];
     const QUIZZES = [{"question_ar": "النّسخ:", "options": ["الرفع والإزالة", "النقل", "التغيير"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "«النسخ» لغةً: الرفع والإزالة، وهو المعنى الذي شرحه الشيخ عند آية ١٠٦. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب من شرح الشيخ.", "explanation_so": "Naskh = kor u qaadid iyo meel ka saarid (⏱ 05:25–09:50).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "سواء السّبيل:", "options": ["الصراط المستقيم", "الضلال المبين", "الطريق البعيد"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "﴿فَقَدْ ضَلَّ سَوَاءَ السَّبِيلِ﴾: وسط الطريق، أي الصراط المستقيم. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب من شرح الشيخ.", "explanation_so": "Jidka toosan (⏱ 10:50).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "الخزي:", "options": ["الذلّ والصّغار", "العذاب", "الرّجز"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "«الخزي» في ﴿لَهُمْ فِي الدُّنْيَا خِزْيٌ﴾: الذلّ والهوان والصغار. لم يُنشر مفتاح الإجابة الرسمي بعد؛ لم يفصّله الشيخ، والجواب من كتب التفسير.", "explanation_so": "Dullinimo iyo hoos-u-dhac (aayadda 114).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "البديع:", "options": ["الخالق", "الخالق على غير مثال سابق", "القادر على كلّ شيء"], "correct_index": 1, "question_type": "غريب", "explanation_ar": "«البديع»: الخالق على غير مثال سابق؛ قال الشيخ: لم يسبقه أحد، هو الذي ابتدأها. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب من شرح الشيخ.", "explanation_so": "Abuure aan tusaale hore lahayn (⏱ 29:25).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "المقصودون في قوله تعالى: {الذين آتيناهم الكتاب يتلونه..الخ]:", "options": ["اليهود والنصارى", "أصحاب رسول الله ﷺ", "مؤمنوا بني إسرائيل"], "correct_index": 1, "question_type": "تفسير", "explanation_ar": "قال الشيخ: هم الصحابة الذين تلقّوا القرآن وتلوه حق تلاوته، ويدخل فيهم من أسلم من أهل الكتاب. وهو الجواب الرسمي (مفتاح التمارين).", "explanation_so": "Sheekhu: waa asxaabta (⏱ 34:50). Jawaabta rasmiga ah ayay la mid tahay.", "source": "telegram", "official_answer_confirmed": true}, {"question_ar": "معنى قوله تعالى: [ مثابةً للنّاس]:", "options": ["مرحِعًا لهم", "مقامًا لهم", "مستقرًا لهم"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "﴿مَثَابَةً لِلنَّاسِ﴾: مرجعًا يثوبون إليه ويرجعون إليه كلّما انصرفوا. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب من شرح الشيخ.", "explanation_so": "Meel dadku ku soo noqnoqdaan (⏱ 40:20).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "القواعد من البيت:", "options": ["أسس مقام إبراهيم", "أسس الكعبة", "كلاهما صحيح"], "correct_index": 1, "question_type": "غريب", "explanation_ar": "«القواعد»: الأسس، أي أسس الكعبة التي رفعها إبراهيم وإسماعيل. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب من شرح الشيخ.", "explanation_so": "Aasaaska Kacbada (⏱ 44:00).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "معنى قوله تعالى: [ ومن يرغب عن ملة إبراهيم]:", "options": ["يحبُّ ملة إبراهيم", "يتبّع ملة إبراهيم", "يُعرِضُ عنها"], "correct_index": 2, "question_type": "غريب", "explanation_ar": "«يرغب عن الشيء»: يُعرض عنه ويزهد فيه؛ والاستفهام بمعنى النفي. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب من شرح الشيخ.", "explanation_so": "Ka jeedsada (⏱ 47:30).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "الأسباط:", "options": ["الأنبياء", "أولاد يعقوب", "الأنبياء من ولد يعقوب", "أولاد بني إسرائيل"], "correct_index": 2, "question_type": "غريب", "explanation_ar": "الجواب الرسمي: الأنبياء من ولد يعقوب. تنبيه / N.B.: قال الشيخ في الدرس «أولاد يعقوب» (⏱ 1:00:13)، والرسمي أدقّ: فالمقصود في الآية مَن أوحي إليهم من ذرية يعقوب.", "explanation_so": "Jawaabta rasmiga ah: anbiyada ka dhashay Yacquub. N.B.: casharka Sheekhu wuxuu yiri «awlaadu Yacquub» (⏱ 1:00:13).", "source": "telegram", "official_answer_confirmed": true, "note_disagreement": true}, {"question_ar": "صِبغة الله:", "options": ["دين الله", "حكمة الله", "شريعة الله"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "«صبغة الله»: دين الله؛ قال الشيخ: كان النصارى يغمسون المولود في ماء ملوّن، فبيّن الله أن صبغته دينه. لم يُنشر مفتاح الإجابة الرسمي بعد؛ الجواب من شرح الشيخ.", "explanation_so": "Diinta Alle (⏱ 59:20).", "source": "telegram", "official_answer_confirmed": false}, {"question_ar": "نُهي المؤمنون عن قول «راعنا» لأنّ:", "options": ["اليهود اتخذوها وسيلة لسبّ النبي ﷺ", "معناها غير عربي", "النبي ﷺ كرهها لثقلها"], "correct_index": 0, "question_type": "تفسير", "explanation_ar": "كان اليهود يقصدون بها السبّ، فنُهي عنها سدًّا للذريعة.", "explanation_so": "Yahuuddu caay ayay u isticmaali jireen (⏱ 01:51).", "source": "ai_exam_prep"}, {"question_ar": "القاعدة الأصولية المستفادة من آية «راعنا»:", "options": ["الأصل في الأشياء الإباحة", "سدّ الذرائع", "المشقة تجلب التيسير"], "correct_index": 1, "question_type": "أصول", "explanation_ar": "المباح إذا صار وسيلة إلى باطل مُنع.", "explanation_so": "Sadd adh-dharaa'ic (⏱ 02:43).", "source": "ai_exam_prep"}, {"question_ar": "أعظم الرحمة التي يختص الله بها من يشاء كما قرّر الشيخ:", "options": ["المال والولد", "النصر على الأعداء", "الوحي والرسالة"], "correct_index": 2, "question_type": "تفسير", "explanation_ar": "قال الشيخ: رحمة الوحي أغلى الرحمات.", "explanation_so": "Waxyiga (⏱ 04:50).", "source": "ai_exam_prep"}, {"question_ar": "صوم رمضان بعد صوم عاشوراء مثالٌ على نسخٍ:", "options": ["بالأخفّ", "بالأثقل، وهو خير في الأجر", "بلا بدل"], "correct_index": 1, "question_type": "أصول", "explanation_ar": "الناسخ أثقل، لكنه خير من جهة الأجر والثواب.", "explanation_so": "Kan culus, ajar ahaan khayr (⏱ 08:35).", "source": "ai_exam_prep"}, {"question_ar": "السؤال المذموم في ﴿أَمْ تُرِيدُونَ أَنْ تَسْأَلُوا رَسُولَكُمْ كَمَا سُئِلَ مُوسَىٰ مِنْ قَبْلُ﴾ هو:", "options": ["كل سؤال عن الدين", "سؤال التعلم", "سؤال التعنت والجدال"], "correct_index": 2, "question_type": "أدب", "explanation_ar": "أما سؤال التعلم فمأمور به: ﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ﴾.", "explanation_so": "Su'aasha madax-adayga (⏱ 10:20).", "source": "ai_exam_prep"}, {"question_ar": "الحامل لأهل الكتاب على تمنّي ردّ المؤمنين كفارًا:", "options": ["الجهل بالحق", "الحسد من عند أنفسهم", "الخوف على دينهم"], "correct_index": 1, "question_type": "تفسير", "explanation_ar": "﴿حَسَدًا مِنْ عِنْدِ أَنْفُسِهِمْ مِنْ بَعْدِ مَا تَبَيَّنَ لَهُمُ الْحَقُّ﴾.", "explanation_so": "Xasad (⏱ 12:00).", "source": "ai_exam_prep"}, {"question_ar": "شرطا دخول الجنة في ﴿بَلَىٰ مَنْ أَسْلَمَ وَجْهَهُ لِلَّهِ وَهُوَ مُحْسِنٌ﴾:", "options": ["النسب والعمل", "الإخلاص والإحسان", "العلم والجهاد"], "correct_index": 1, "question_type": "عقيدة", "explanation_ar": "إسلام الوجه لله هو الإخلاص، و«محسن» الإحسان في العمل.", "explanation_so": "Daacadnimo + samafal (⏱ 17:05).", "source": "ai_exam_prep"}, {"question_ar": "«بلى» في ﴿بَلَىٰ مَنْ أَسْلَمَ وَجْهَهُ لِلَّهِ﴾ تفيد:", "options": ["إبطال النفي السابق", "الاستفهام", "التمني"], "correct_index": 0, "question_type": "معاني الحروف", "explanation_ar": "«بلى» حرف جواب يُبطل النفي في قولهم ﴿لَنْ يَدْخُلَ الْجَنَّةَ إِلَّا …﴾.", "explanation_so": "Waxay burisaa sheegashadooda (⏱ 17:05).", "source": "ai_exam_prep"}, {"question_ar": "من القائل: «مَنْ قَالَ هَلَكَ النَّاسُ فَهُوَ أَهْلَكُهُمْ»؟", "options": ["عمر بن الخطاب", "النبي ﷺ", "الحسن البصري"], "correct_index": 1, "question_type": "حديث", "explanation_ar": "حديث نبوي رواه مسلم بلفظ «إِذَا قَالَ الرَّجُلُ هَلَكَ النَّاسُ فَهُوَ أَهْلَكُهُمْ»، ذكره الشيخ تحذيرًا من التكفير والتنابز.", "explanation_so": "Nabiga ﷺ (⏱ 20:58).", "source": "ai_exam_prep"}, {"question_ar": "﴿الَّذِينَ لَا يَعْلَمُونَ﴾ في ﴿كَذَٰلِكَ قَالَ الَّذِينَ لَا يَعْلَمُونَ مِثْلَ قَوْلِهِمْ﴾ هم عند الشيخ:", "options": ["مشركو العرب", "المنافقون", "النصارى"], "correct_index": 0, "question_type": "تفسير", "explanation_ar": "قال الشيخ: هم مشركو العرب الذين لا كتاب لهم.", "explanation_so": "Mushrikiinta Carabta (⏱ 21:31).", "source": "ai_exam_prep"}, {"question_ar": "الحادثة التي ذكرها الشيخ عند ﴿وَمَنْ أَظْلَمُ مِمَّنْ مَنَعَ مَسَاجِدَ اللَّهِ﴾:", "options": ["تحويل القبلة", "غزوة بدر", "صدّ المشركين النبيَّ ﷺ عام الحديبية"], "correct_index": 2, "question_type": "سبب النزول", "explanation_ar": "منعوه وأصحابه من العمرة عام الحديبية.", "explanation_so": "Xudaybiya (⏱ 22:30).", "source": "ai_exam_prep"}, {"question_ar": "إذا نزلت الآية على سبب خاص فالقاعدة:", "options": ["العبرة بخصوص السبب", "العبرة بعموم اللفظ لا بخصوص السبب", "لا يُحتجّ بها إلا في سببها"], "correct_index": 1, "question_type": "أصول", "explanation_ar": "قرّرها الشيخ عند آية ١١٤.", "explanation_so": "Erayga guud ayaa la eegaa (⏱ 23:30).", "source": "ai_exam_prep"}, {"question_ar": "من الحالات التي تُحمل عليها ﴿فَأَيْنَمَا تُوَلُّوا فَثَمَّ وَجْهُ اللَّهِ﴾:", "options": ["صلاة الجمعة", "صلاة العيد", "النافلة في السفر"], "correct_index": 2, "question_type": "فقه", "explanation_ar": "ومنها اشتباه القبلة وشدة القتال.", "explanation_so": "Sunnada safarka (⏱ 28:25).", "source": "ai_exam_prep"}, {"question_ar": "القنوت في ﴿كُلٌّ لَهُ قَانِتُونَ﴾ هو القنوت:", "options": ["الخاصّ: طاعة المؤمنين", "العامّ: خضوع جميع الخلق قهرًا", "قنوت الصلاة"], "correct_index": 1, "question_type": "عقيدة", "explanation_ar": "القنوت عامّ وخاصّ؛ والآية في العامّ.", "explanation_so": "Qunuud guud (⏱ 29:25).", "source": "ai_exam_prep"}, {"question_ar": "معنى ﴿يَتْلُونَهُ حَقَّ تِلَاوَتِهِ﴾ كما شرح الشيخ:", "options": ["يحفظون حروفه فقط", "يقرؤونه ويفهمونه ويعملون به", "يرتّلونه بالألحان"], "correct_index": 1, "question_type": "تفسير", "explanation_ar": "لا يُكتفى باللفظ؛ بل المعنى والعمل.", "explanation_so": "Akhris + fahan + camal (⏱ 34:40).", "source": "ai_exam_prep"}, {"question_ar": "معنى «العدل» في ﴿وَلَا يُقْبَلُ مِنْهَا عَدْلٌ﴾:", "options": ["الفداء", "الإنصاف", "الشفاعة"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "العدل هنا الفداء، أي ما يُفتدى به.", "explanation_so": "Madax-furasho (⏱ 35:45).", "source": "ai_exam_prep"}, {"question_ar": "الأصل المستفاد من ﴿لَا يَنَالُ عَهْدِي الظَّالِمِينَ﴾:", "options": ["الإمامة بالوراثة", "الإمامة لا تكون للظالم", "الإمامة للأكثر مالًا"], "correct_index": 1, "question_type": "فقه", "explanation_ar": "قال الشيخ: منه خرج الفقه السياسي: يُقدَّم العادل لا الظالم.", "explanation_so": "Daalim madax lagama dhigo (⏱ 39:35).", "source": "ai_exam_prep"}, {"question_ar": "في دعاء إبراهيم ﴿وَارْزُقْ أَهْلَهُ مِنَ الثَّمَرَاتِ مَنْ آمَنَ﴾ بيّن الله أنّ:", "options": ["الرزق خاص بالمؤمنين", "الرزق للمؤمن والكافر، والإمامة لا ينالها الظالم", "الكافر لا يُرزق"], "correct_index": 1, "question_type": "تفسير", "explanation_ar": "﴿وَمَنْ كَفَرَ فَأُمَتِّعُهُ قَلِيلًا﴾.", "explanation_so": "Risqi waa guud (⏱ 42:40).", "source": "ai_exam_prep"}, {"question_ar": "«دَعْوَةُ أَبِي إِبْرَاهِيمَ» يريد بها النبي ﷺ قوله تعالى:", "options": ["﴿رَبِّ اجْعَلْ هَٰذَا بَلَدًا آمِنًا﴾", "﴿رَبَّنَا تَقَبَّلْ مِنَّا﴾", "﴿رَبَّنَا وَابْعَثْ فِيهِمْ رَسُولًا مِنْهُمْ﴾"], "correct_index": 2, "question_type": "حديث", "explanation_ar": "النبي ﷺ هو الرسول الذي دعا به إبراهيم.", "explanation_so": "Nabi Muxammad ﷺ (⏱ 46:00).", "source": "ai_exam_prep"}, {"question_ar": "«الحكمة» في ﴿وَيُعَلِّمُهُمُ الْكِتَابَ وَالْحِكْمَةَ﴾ فسّرها بعض الأئمة بـ:", "options": ["السنة", "الفلسفة", "علم الكلام"], "correct_index": 0, "question_type": "تفسير", "explanation_ar": "ذكر الشيخ أن الحكمة فُسّرت بأحاديث الرسول ﷺ.", "explanation_so": "Sunnada (⏱ 46:40).", "source": "ai_exam_prep"}, {"question_ar": "الاستفهام في ﴿وَمَنْ يَرْغَبُ عَنْ مِلَّةِ إِبْرَاهِيمَ﴾ بمعنى:", "options": ["التقرير", "النفي", "التعجب"], "correct_index": 1, "question_type": "بلاغة", "explanation_ar": "أي: لا يرغب عنها إلا من سفه نفسه.", "explanation_so": "Nafy (⏱ 47:30).", "source": "ai_exam_prep"}, {"question_ar": "عُدّ إسماعيل في ﴿وَإِلَٰهَ آبَائِكَ إِبْرَاهِيمَ وَإِسْمَاعِيلَ وَإِسْحَاقَ﴾ أبًا ليعقوب مع أنه:", "options": ["جدّه", "أخوه", "عمّه"], "correct_index": 2, "question_type": "لغة", "explanation_ar": "العمّ يُسمّى أبًا؛ وإسحاق أبوه، وإبراهيم جدّه.", "explanation_so": "Adeerkii (⏱ 50:55).", "source": "ai_exam_prep"}, {"question_ar": "معنى «حنيفًا» في ﴿بَلْ مِلَّةَ إِبْرَاهِيمَ حَنِيفًا﴾:", "options": ["مائلًا عن الباطل إلى الحق", "شديدًا في الدين", "كثير العبادة"], "correct_index": 0, "question_type": "غريب", "explanation_ar": "الحنف: الميل؛ مال عن الأديان الباطلة إلى الإسلام.", "explanation_so": "Ka leexday baadilka (⏱ 54:45).", "source": "ai_exam_prep"}, {"question_ar": "صح أم خطأ: قال الشيخ إن ﴿فَسَيَكْفِيكَهُمُ اللَّهُ﴾ تحقّقت بإجلاء بني قينقاع والنضير وقريظة.", "options": ["صح", "خطأ"], "correct_index": 0, "question_type": "تاريخ", "explanation_ar": "ذكر الشيخ القبائل الثلاث مثالًا على كفاية الله لنبيه.", "explanation_so": "Run (⏱ 58:45).", "source": "ai_exam_prep"}];
     const TOTAL_SECTIONS = 13;
@@ -1211,6 +1039,60 @@
       t.classList.add("show");
       clearTimeout(showToast._tid);
       showToast._tid = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    /* ===== Lesson completion: "Waa qaatay / أتممتُ" (this device only) ===== */
+
+    const DONE_PREFIX = "zaad_done_";
+    const SO_MONTHS = ["Jan","Feb","Mar","Abr","May","Jun","Lul","Ago","Seb","Okt","Nof","Dis"];
+    const SO_DAYS = ["Axad","Isniin","Talaado","Arbaco","Khamiis","Jimce","Sabti"];
+    function zTodayISO() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+    function zParse(iso) { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); }
+    function zDaysBetween(a, b) { return Math.round((zParse(b) - zParse(a)) / 86400000); }
+    function zFmt(iso) { const d = zParse(iso); return SO_DAYS[d.getDay()] + " " + d.getDate() + " " + SO_MONTHS[d.getMonth()]; }
+    function zGetDone(lid) { try { return localStorage.getItem(DONE_PREFIX + lid) || ""; } catch (e) { return ""; } }
+    function zSetDone(lid, iso) { try { if (iso) localStorage.setItem(DONE_PREFIX + lid, iso); else localStorage.removeItem(DONE_PREFIX + lid); } catch (e) {} }
+    function zLateText(officialIso, doneIso) {
+      const diff = zDaysBetween(officialIso, doneIso);
+      if (diff <= 0) return "waqtigiisii · في وقته";
+      return diff + " maalmood ka dib · متأخر " + diff + " يوم";
+    }
+
+    const OFFICIAL = {"lesson_id": "L10", "date": "2026-12-06", "week": 3, "label_so": "Axad · Toddobaadka 3 · 6 Dis", "label_ar": "الأحد · الأسبوع ٣"};
+    function renderDone() {
+      const done = zGetDone(LESSON_ID);
+      const btn = document.getElementById("doneBtn");
+      btn.setAttribute("aria-pressed", done ? "true" : "false");
+      document.getElementById("doneLblSo").textContent = done ? "Waa qaatay" : "Calaamadee: Waa qaatay";
+      document.getElementById("doneLblAr").textContent = done ? "أتممتُ الدرس" : "أتممتُ الدرس؟";
+      const st = document.getElementById("doneStatus");
+      const edit = document.getElementById("doneEdit");
+      edit.hidden = !done;
+      if (done) {
+        document.getElementById("doneDate").value = done;
+        let lateHtml = "";
+        if (OFFICIAL) {
+          const late = zDaysBetween(OFFICIAL.date, done) > 0;
+          lateHtml = ` · <span class="${late ? "late" : "ontime"}">${zLateText(OFFICIAL.date, done)}</span>`;
+        }
+        st.innerHTML = "La calaamadeeyay " + zFmt(done) + lateHtml;
+      } else if (OFFICIAL) {
+        const diff = zDaysBetween(OFFICIAL.date, zTodayISO());
+        st.textContent = diff > 0 ? `Rasmi ahaan wuxuu ahaa ${zFmt(OFFICIAL.date)} (${diff} maalmood ka hor)` : (diff === 0 ? "Rasmi ahaan waa maanta" : `Rasmi ahaan: ${zFmt(OFFICIAL.date)}`);
+      } else {
+        st.textContent = "";
+      }
+    }
+    function toggleLessonDone() {
+      const done = zGetDone(LESSON_ID);
+      zSetDone(LESSON_ID, done ? "" : zTodayISO());
+      renderDone();
+      showToast(done ? "Calaamadda waa la qaaday" : "Waa qaatay · أتممتُ ✓");
+    }
+    function changeDoneDate(v) {
+      if (!v) return;
+      zSetDone(LESSON_ID, v);
+      renderDone();
     }
 
     /* ===== Theme & Arabic Scale ===== */
@@ -1238,9 +1120,6 @@
       const next = Math.min(1.35, Math.max(0.85, Math.round((cur + delta) * 100) / 100));
       document.documentElement.style.setProperty("--ar-scale", String(next));
       try { localStorage.setItem("zaad_ar_scale", String(next)); } catch {}
-      if (document.getElementById("tab-mindmap").classList.contains("active")) {
-        requestAnimationFrame(() => { layoutMindMap(); });
-      }
     }
 
     /* ===== Tab Navigation (Desktop + Mobile Dock + Keyboard 1-6) ===== */
@@ -1253,9 +1132,6 @@
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       const panel = document.getElementById("tab-" + tabName);
       if (panel) panel.classList.add("active");
-      if (tabName === "mindmap") {
-        requestAnimationFrame(() => { layoutMindMap(); mmFit(); });
-      }
       window.scrollTo({ top: 0, behavior: "instant" });
     }
     document.querySelectorAll("[data-tab]").forEach(btn => {
@@ -1323,581 +1199,43 @@
       navigator.clipboard?.writeText(el.textContent.trim()).then(() => showToast("Copied to clipboard")).catch(() => showToast("Copy failed"));
     }
 
-    /* ===== Graphic Branching Mind Map (Mind-Elixir Pro) ===== */
-    const BRANCH_COLORS = ["#38D399", "#60A5FA", "#EAB34D", "#B197FC", "#FB7185", "#38BDF8", "#FB923C"];
-    let mmLayoutMode = "both";
-    let mmFocusedBranchId = null;
-    let mmSelectedId = null;
+    /* ===== Big-picture outline: search + concept-type filter ===== */
+    // The graphic branch map was retired 2026-12-06 (hard to use on phones); MIND_MAP data stays in lesson.json.
     let mmKindFilter = null;
     let mmSearchQuery = "";
-    let mmScale = 1, mmTx = 0, mmTy = 0;
-
-    function assignNodeIds(node, prefix = "n") {
-      node._id = prefix;
-      if (node._collapsed === undefined) node._collapsed = false;
-      (node.children || []).forEach((c, idx) => assignNodeIds(c, prefix + "_" + idx));
-    }
-    assignNodeIds(MIND_MAP);
-
-    function setMindmapMode(mode) {
-      const gw = document.getElementById("mmGraphicWrap");
-      const ow = document.getElementById("mmOutlineWrap");
-      const gc = document.getElementById("mmGraphicControls");
-      document.getElementById("btnGraphicView").classList.toggle("active", mode === "graphic");
-      document.getElementById("btnOutlineView").classList.toggle("active", mode === "outline");
-      if (mode === "outline") {
-        gw.classList.add("hide"); ow.classList.add("show"); gc.style.display = "none";
-      } else {
-        gw.classList.remove("hide"); ow.classList.remove("show"); gc.style.display = "flex";
-        requestAnimationFrame(() => { layoutMindMap(); mmFit(); });
-      }
-    }
-
-    function mmToggleLayout() {
-      mmLayoutMode = mmLayoutMode === "both" ? "rtl" : "both";
-      document.getElementById("btnLayout").textContent = mmLayoutMode === "both" ? "Both Sides ↔" : "RTL Tree ←";
-      layoutMindMap();
-      mmFit();
-    }
-
-    function mmExpandAll(expand) {
-      function walk(n, d) {
-        if (d >= 1) n._collapsed = !expand && d >= 2 && (n.children || []).length > 0;
-        if (expand) n._collapsed = false;
-        (n.children || []).forEach(c => walk(c, d + 1));
-      }
-      walk(MIND_MAP, 0);
-      document.querySelectorAll("#mmOutlineWrap details.mm-branch").forEach(det => { det.open = expand; });
-      layoutMindMap();
-      mmFit();
-    }
-
-    function mmFocusBranch(node) {
-      if (!node || (MIND_MAP.children || []).length <= 1) return;
-      mmFocusedBranchId = node._id;
-      document.getElementById("btnUnfocus").style.display = "inline-flex";
-      const pill = document.getElementById("mmFocusPill");
-      document.getElementById("mmFocusLabel").textContent = node.label_so || node.label_ar || "Focused Branch";
-      pill.classList.add("show");
-      layoutMindMap();
-      mmFit();
-    }
-
-    function mmClearFocus() {
-      mmFocusedBranchId = null;
-      document.getElementById("btnUnfocus").style.display = "none";
-      document.getElementById("mmFocusPill").classList.remove("show");
-      layoutMindMap();
-      mmFit();
-    }
-
-    let mmInFs = false;
-    let mmLastFsExitAt = 0;
-
-    function syncFullscreenUI() {
-      const wrap = document.getElementById("mmGraphicWrap");
-      const isFs = Boolean(document.fullscreenElement === wrap || wrap.classList.contains("mm-fullscreen"));
-      if (mmInFs && !isFs) mmLastFsExitAt = Date.now();
-      mmInFs = isFs;
-      const btn = document.getElementById("btnFullscreen");
-      const hudBtn = document.getElementById("mmHudFsBtn");
-      if (btn) {
-        btn.innerHTML = (isFs ? ICON_EXIT_FS : ICON_FS) + `<span>${isFs ? "Exit Fullscreen" : "Fullscreen"}</span>`;
-        btn.setAttribute("aria-pressed", isFs ? "true" : "false");
-        btn.classList.toggle("active", isFs);
-      }
-      if (hudBtn) {
-        hudBtn.innerHTML = isFs ? ICON_EXIT_FS : ICON_FS;
-        hudBtn.setAttribute("aria-label", isFs ? "Exit fullscreen mind map" : "Enter fullscreen mind map");
-      }
-      requestAnimationFrame(() => { mmFit(); });
-    }
-
-    function mmToggleFullscreen() {
-      const wrap = document.getElementById("mmGraphicWrap");
-      if (document.fullscreenElement === wrap) {
-        mmLastFsExitAt = Date.now();
-        document.exitFullscreen().catch(() => {});
-        wrap.classList.remove("mm-fullscreen");
-        syncFullscreenUI();
-        return;
-      }
-      if (wrap.classList.contains("mm-fullscreen")) {
-        mmLastFsExitAt = Date.now();
-        wrap.classList.remove("mm-fullscreen");
-        syncFullscreenUI();
-        return;
-      }
-      if (wrap.requestFullscreen) {
-        wrap.requestFullscreen().then(syncFullscreenUI).catch(() => {
-          wrap.classList.add("mm-fullscreen");
-          syncFullscreenUI();
-        });
-      } else {
-        wrap.classList.add("mm-fullscreen");
-        syncFullscreenUI();
-      }
-    }
-    document.addEventListener("fullscreenchange", syncFullscreenUI);
-
     function toggleKindFilter(kind, btn) {
       mmKindFilter = mmKindFilter === kind ? null : kind;
       document.querySelectorAll(".mm-legend-btn").forEach(b => b.classList.remove("active"));
       if (mmKindFilter && btn) btn.classList.add("active");
       applyMindFilters();
     }
-
     function filterMindMap(val) {
       mmSearchQuery = (val || "").trim().toLowerCase();
-      if (mmSearchQuery) {
-        // Expand collapsed nodes so matches are visible
-        function expandAll(n) { n._collapsed = false; (n.children || []).forEach(expandAll); }
-        expandAll(MIND_MAP);
-        layoutMindMap();
-      }
       applyMindFilters();
-      // Filter outline cards too
-      document.querySelectorAll("#mmOutlineWrap .mm-branch").forEach(br => {
-        const match = !mmSearchQuery || br.textContent.toLowerCase().includes(mmSearchQuery);
-        br.style.display = match ? "" : "none";
-      });
     }
-
     function applyMindFilters() {
-      const nodes = document.querySelectorAll(".mm-node");
       const active = Boolean(mmSearchQuery || mmKindFilter);
       let matchCount = 0;
-      let firstMatch = null;
-      nodes.forEach(el => {
-        el.classList.remove("dimmed", "matched");
-        if (!active) return;
-        const textOk = !mmSearchQuery || el.dataset.search.includes(mmSearchQuery);
-        const kindOk = !mmKindFilter || el.dataset.kind === mmKindFilter;
-        if (textOk && kindOk) {
-          el.classList.add("matched");
-          matchCount += 1;
-          if (!firstMatch) firstMatch = el;
-        } else if (el.dataset.id !== "n") {
-          el.classList.add("dimmed");
-        }
+      const items = document.querySelectorAll("#mmOutlineWrap .mm-leaf, #mmOutlineWrap .mm-branch");
+      items.forEach(el => el.classList.remove("mm-hit", "mm-dim"));
+      document.querySelectorAll("#mmOutlineWrap .mm-branch").forEach(br => {
+        let branchHit = false;
+        const selfText = (br.querySelector(".mm-branch-head")?.textContent || "").toLowerCase();
+        const selfOk = (!mmSearchQuery || selfText.includes(mmSearchQuery)) && (!mmKindFilter || br.dataset.kind === mmKindFilter);
+        br.querySelectorAll(".mm-leaf").forEach(leaf => {
+          const own = Array.from(leaf.children).filter(c => !c.classList.contains("mm-subleaves")).map(c => c.textContent).join(" ").toLowerCase();
+          const ok = (!mmSearchQuery || own.includes(mmSearchQuery)) && (!mmKindFilter || leaf.dataset.kind === mmKindFilter);
+          if (active && ok) { leaf.classList.add("mm-hit"); matchCount += 1; branchHit = true; }
+          else if (active) leaf.classList.add("mm-dim");
+        });
+        if (active && selfOk) { br.classList.add("mm-hit"); matchCount += 1; branchHit = true; }
+        br.style.display = (!active || branchHit) ? "" : "none";
+        if (active && branchHit) br.open = true;
       });
       const badge = document.getElementById("mmSearchCount");
-      if (active) {
-        badge.style.display = "inline-flex";
-        badge.textContent = `${matchCount} match${matchCount === 1 ? "" : "es"}`;
-        if (firstMatch && mmSearchQuery) centerOnNodeEl(firstMatch);
-      } else {
-        badge.style.display = "none";
-      }
+      badge.style.display = active ? "inline-flex" : "none";
+      badge.textContent = `${matchCount} match${matchCount === 1 ? "" : "es"}`;
     }
-
-    function centerOnNodeEl(el) {
-      const vp = document.getElementById("mmViewport");
-      const x = parseFloat(el.style.left || "0") + el.offsetWidth / 2;
-      const y = parseFloat(el.style.top || "0") + el.offsetHeight / 2;
-      mmTx = vp.clientWidth / 2 - x * mmScale;
-      mmTy = vp.clientHeight / 2 - y * mmScale;
-      applyTransform();
-    }
-
-    function applyTransform() {
-      document.getElementById("mmWorld").style.transform = `translate(${mmTx}px, ${mmTy}px) scale(${mmScale})`;
-      const pctEl = document.getElementById("mmZoomPct");
-      if (pctEl) pctEl.textContent = Math.round(mmScale * 100) + "%";
-    }
-
-    function mmResetZoom() {
-      const vp = document.getElementById("mmViewport");
-      const world = document.getElementById("mmWorld");
-      const w = parseFloat(world.dataset.w || "900");
-      const h = parseFloat(world.dataset.h || "560");
-      mmScale = 1;
-      mmTx = (vp.clientWidth - w) / 2;
-      mmTy = (vp.clientHeight - h) / 2;
-      applyTransform();
-    }
-
-    function mmZoom(factor, cxOverride, cyOverride) {
-      const vp = document.getElementById("mmViewport");
-      const cx = cxOverride ?? vp.clientWidth / 2;
-      const cy = cyOverride ?? vp.clientHeight / 2;
-      const next = Math.min(2.6, Math.max(0.25, mmScale * factor));
-      const ratio = next / mmScale;
-      mmTx = cx - (cx - mmTx) * ratio;
-      mmTy = cy - (cy - mmTy) * ratio;
-      mmScale = next;
-      applyTransform();
-    }
-
-    function mmFit() {
-      const vp = document.getElementById("mmViewport");
-      const world = document.getElementById("mmWorld");
-      const w = parseFloat(world.dataset.w || "900");
-      const h = parseFloat(world.dataset.h || "560");
-      if (!vp.clientWidth || !w || !h) return;
-      const pad = 28;
-      mmScale = Math.min(1.04, Math.min((vp.clientWidth - pad) / w, (vp.clientHeight - pad) / h));
-      mmTx = (vp.clientWidth - w * mmScale) / 2;
-      mmTy = (vp.clientHeight - h * mmScale) / 2;
-      applyTransform();
-    }
-
-    function selectMindNode(node, path, depth) {
-      mmSelectedId = node._id;
-      document.querySelectorAll(".mm-node.selected").forEach(el => el.classList.remove("selected"));
-      const el = document.querySelector(`.mm-node[data-id="${node._id}"]`);
-      if (el) el.classList.add("selected");
-      document.getElementById("mmInspPath").textContent = path.join(" › ");
-      document.getElementById("mmInspAr").textContent = node.label_ar || "";
-      document.getElementById("mmInspSo").textContent = node.label_so || "";
-      document.getElementById("mmInspSummary").textContent = node.summary_so || "";
-      const act = document.getElementById("mmInspActions");
-      act.innerHTML = "";
-      if (depth === 1 && (MIND_MAP.children || []).length > 1) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "ctrl-btn sm";
-        if (mmFocusedBranchId === node._id) {
-          b.textContent = "Exit Focus";
-          b.onclick = mmClearFocus;
-        } else {
-          b.textContent = "Focus Branch";
-          b.onclick = () => mmFocusBranch(node);
-        }
-        act.appendChild(b);
-      }
-    }
-
-    function layoutMindMap() {
-      const world = document.getElementById("mmWorld");
-      const svg = document.getElementById("mmWires");
-      world.querySelectorAll(".mm-node").forEach(n => n.remove());
-      svg.innerHTML = "";
-
-      const rootChildren = (MIND_MAP.children || []).filter(
-        c => !mmFocusedBranchId || c._id === mmFocusedBranchId
-      );
-
-      const nodeMap = new Map();
-      function createDom(node, depth, color, path) {
-        const kids = node.children || [];
-        const div = document.createElement("div");
-        div.className = "mm-node" + (depth === 0 ? " root-node" : depth === 1 ? " lvl1" : "");
-        div.dataset.id = node._id;
-        div.dataset.kind = node.kind || "division";
-        div.dataset.search = `${node.label_ar || ""} ${node.label_so || ""} ${node.summary_so || ""}`.toLowerCase();
-        div.tabIndex = 0;
-        div.setAttribute("role", "button");
-        div.setAttribute("aria-label", `${node.badge ? node.badge + ": " : ""}${node.label_ar || ""} — ${node.label_so || ""}`);
-        if (kids.length > 0 && depth >= 1) {
-          div.setAttribute("aria-expanded", node._collapsed ? "false" : "true");
-        }
-        if (depth >= 1) div.style.borderColor = color;
-        if (mmSelectedId === node._id) div.classList.add("selected");
-
-        const head = document.createElement("div");
-        head.className = "mm-node-head";
-        if (node.badge) {
-          const tag = document.createElement("span");
-          tag.className = "mm-tag kind-" + (node.kind || "division");
-          tag.textContent = node.badge;
-          head.appendChild(tag);
-        }
-        const rightCtrls = document.createElement("div");
-        rightCtrls.style.display = "flex";
-        rightCtrls.style.gap = "4px";
-        if (depth === 1 && !mmFocusedBranchId && (MIND_MAP.children || []).length > 1) {
-          const fbtn = document.createElement("button");
-          fbtn.type = "button";
-          fbtn.className = "mm-focus-btn";
-          fbtn.title = "Focus on this branch (or double-click node)";
-          fbtn.textContent = "Focus";
-          fbtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            mmFocusBranch(node);
-          });
-          rightCtrls.appendChild(fbtn);
-        }
-        if (depth >= 1 && kids.length > 0) {
-          const tbtn = document.createElement("button");
-          tbtn.type = "button";
-          tbtn.className = "mm-toggle";
-          tbtn.setAttribute("aria-label", node._collapsed ? "Expand branch" : "Collapse branch");
-          tbtn.textContent = node._collapsed ? `+${kids.length}` : "−";
-          tbtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            node._collapsed = !node._collapsed;
-            layoutMindMap();
-          });
-          rightCtrls.appendChild(tbtn);
-        }
-        if (rightCtrls.childNodes.length) head.appendChild(rightCtrls);
-        if (head.childNodes.length) div.appendChild(head);
-
-        const arDiv = document.createElement("div");
-        arDiv.className = "mm-node-ar";
-        arDiv.dir = "rtl";
-        arDiv.textContent = node.label_ar || "";
-        div.appendChild(arDiv);
-
-        if (node.label_so) {
-          const soDiv = document.createElement("div");
-          soDiv.className = "mm-node-so";
-          soDiv.dir = "ltr";
-          soDiv.textContent = node.label_so;
-          div.appendChild(soDiv);
-        }
-
-        div.addEventListener("click", (e) => {
-          e.stopPropagation();
-          selectMindNode(node, path, depth);
-        });
-        div.addEventListener("dblclick", (e) => {
-          e.stopPropagation();
-          if (depth === 1 && (MIND_MAP.children || []).length > 1) {
-            if (mmFocusedBranchId === node._id) mmClearFocus();
-            else mmFocusBranch(node);
-          } else if (depth >= 2 && kids.length > 0) {
-            node._collapsed = !node._collapsed;
-            layoutMindMap();
-          } else if (depth === 0) {
-            mmFit();
-          }
-        });
-        div.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            selectMindNode(node, path, depth);
-          } else if (e.code === "Space" && depth >= 1 && kids.length > 0) {
-            e.preventDefault();
-            node._collapsed = !node._collapsed;
-            layoutMindMap();
-          } else if ((e.key === "f" || e.key === "F") && depth === 1) {
-            e.preventDefault();
-            if (mmFocusedBranchId === node._id) mmClearFocus();
-            else mmFocusBranch(node);
-          }
-        });
-
-        world.appendChild(div);
-        nodeMap.set(node._id, { node, div, w: div.offsetWidth, h: div.offsetHeight, color, depth });
-        if (!node._collapsed) {
-          const nextKids = depth === 0 ? rootChildren : kids;
-          nextKids.forEach((c, idx) => {
-            const bColor = depth === 0 ? BRANCH_COLORS[idx % BRANCH_COLORS.length] : color;
-            createDom(c, depth + 1, bColor, path.concat([c.label_ar || c.label_so || ""]));
-          });
-        }
-      }
-      createDom(MIND_MAP, 0, "#38D399", [MIND_MAP.label_ar || "Root"]);
-
-      const GAP_Y = 15, GAP_X = 54;
-      function subtreeHeight(node, isRootChild = false) {
-        const info = nodeMap.get(node._id);
-        if (!info) return 0;
-        const kids = isRootChild ? rootChildren : (node._collapsed ? [] : (node.children || []));
-        if (!kids.length) { info.subH = info.h; return info.h; }
-        let total = 0;
-        kids.forEach((c, i) => {
-          total += subtreeHeight(c, false) + (i > 0 ? GAP_Y : 0);
-        });
-        info.subH = Math.max(info.h, total);
-        return info.subH;
-      }
-
-      const rightBranches = [];
-      const leftBranches = [];
-      if (mmLayoutMode === "rtl" || rootChildren.length === 1) {
-        rootChildren.forEach(c => leftBranches.push(c));
-      } else {
-        const mid = Math.ceil(rootChildren.length / 2);
-        rootChildren.forEach((c, i) => (i < mid ? rightBranches : leftBranches).push(c));
-      }
-
-      const rightH = rightBranches.reduce((acc, c, i) => acc + subtreeHeight(c, false) + (i > 0 ? GAP_Y * 1.4 : 0), 0);
-      const leftH = leftBranches.reduce((acc, c, i) => acc + subtreeHeight(c, false) + (i > 0 ? GAP_Y * 1.4 : 0), 0);
-      const rootInfo = nodeMap.get(MIND_MAP._id);
-
-      const edges = [];
-      function placeSubtree(node, xEdge, cy, dir) {
-        const info = nodeMap.get(node._id);
-        info.x = dir > 0 ? xEdge : xEdge - info.w;
-        info.y = cy - info.h / 2;
-        const kids = node._collapsed ? [] : (node.children || []);
-        if (!kids.length) return;
-        const totalH = kids.reduce((acc, c, i) => acc + nodeMap.get(c._id).subH + (i > 0 ? GAP_Y : 0), 0);
-        let cursorY = cy - totalH / 2;
-        const childEdgeX = dir > 0 ? (info.x + info.w + GAP_X) : (info.x - GAP_X);
-        kids.forEach(c => {
-          const cInfo = nodeMap.get(c._id);
-          const cCy = cursorY + cInfo.subH / 2;
-          placeSubtree(c, childEdgeX, cCy, dir);
-          edges.push({
-            x1: dir > 0 ? info.x + info.w : info.x,
-            y1: cy,
-            x2: dir > 0 ? cInfo.x : cInfo.x + cInfo.w,
-            y2: cCy,
-            color: cInfo.color,
-            width: info.depth === 0 ? 3 : 2,
-          });
-          cursorY += cInfo.subH + GAP_Y;
-        });
-      }
-
-      rootInfo.x = 0;
-      rootInfo.y = -rootInfo.h / 2;
-
-      let rCursor = -rightH / 2;
-      rightBranches.forEach(b => {
-        const bInfo = nodeMap.get(b._id);
-        const bCy = rCursor + bInfo.subH / 2;
-        placeSubtree(b, rootInfo.x + rootInfo.w + GAP_X * 1.25, bCy, 1);
-        edges.push({ x1: rootInfo.x + rootInfo.w, y1: 0, x2: bInfo.x, y2: bCy, color: bInfo.color, width: 3.2 });
-        rCursor += bInfo.subH + GAP_Y * 1.4;
-      });
-
-      let lCursor = -leftH / 2;
-      leftBranches.forEach(b => {
-        const bInfo = nodeMap.get(b._id);
-        const bCy = lCursor + bInfo.subH / 2;
-        placeSubtree(b, rootInfo.x - GAP_X * 1.25, bCy, -1);
-        edges.push({ x1: rootInfo.x, y1: 0, x2: bInfo.x + bInfo.w, y2: bCy, color: bInfo.color, width: 3.2 });
-        lCursor += bInfo.subH + GAP_Y * 1.4;
-      });
-
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      nodeMap.forEach(info => {
-        minX = Math.min(minX, info.x);
-        minY = Math.min(minY, info.y);
-        maxX = Math.max(maxX, info.x + info.w);
-        maxY = Math.max(maxY, info.y + info.h);
-      });
-      const PAD = 34;
-      const shiftX = PAD - minX;
-      const shiftY = PAD - minY;
-      const totalW = (maxX - minX) + PAD * 2;
-      const totalH = (maxY - minY) + PAD * 2;
-
-      world.style.width = totalW + "px";
-      world.style.height = totalH + "px";
-      world.dataset.w = String(totalW);
-      world.dataset.h = String(totalH);
-      svg.setAttribute("width", String(totalW));
-      svg.setAttribute("height", String(totalH));
-
-      nodeMap.forEach(info => {
-        info.div.style.left = (info.x + shiftX) + "px";
-        info.div.style.top = (info.y + shiftY) + "px";
-      });
-
-      edges.forEach(e => {
-        const x1 = e.x1 + shiftX, y1 = e.y1 + shiftY;
-        const x2 = e.x2 + shiftX, y2 = e.y2 + shiftY;
-        const dx = (x2 - x1) * 0.52;
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
-        path.setAttribute("fill", "none");
-        path.setAttribute("stroke", e.color);
-        path.setAttribute("stroke-width", String(e.width));
-        path.setAttribute("stroke-linecap", "round");
-        path.setAttribute("opacity", "0.86");
-        svg.appendChild(path);
-      });
-
-      if (mmSearchQuery || mmKindFilter) applyMindFilters();
-    }
-
-    function mmExportSVG() {
-      const world = document.getElementById("mmWorld");
-      const w = parseFloat(world.dataset.w || "1000");
-      const h = parseFloat(world.dataset.h || "600");
-      const isLight = document.documentElement.dataset.theme === "light";
-      const bg = isLight ? "#F7F4EC" : "#0B121D";
-      const cardFill = isLight ? "#FFFFFF" : "#172436";
-      const inkMain = isLight ? "#16212C" : "#F3EFE6";
-      const inkMuted = isLight ? "#4E5E6E" : "#9FB2C7";
-      const wires = document.getElementById("mmWires").innerHTML;
-      const escXml = s => (s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-      const nodes = Array.from(world.querySelectorAll(".mm-node")).map(el => {
-        const x = parseFloat(el.style.left), y = parseFloat(el.style.top);
-        const bw = el.offsetWidth, bh = el.offsetHeight;
-        const border = el.style.borderColor || "#38D399";
-        const ar = (el.querySelector(".mm-node-ar") || {}).textContent || "";
-        const so = (el.querySelector(".mm-node-so") || {}).textContent || "";
-        return `<g transform="translate(${x},${y})">` +
-          `<rect width="${bw}" height="${bh}" rx="12" fill="${cardFill}" stroke="${border}" stroke-width="1.6"/>` +
-          `<text x="${bw/2}" y="${so ? bh/2 - 4 : bh/2 + 5}" text-anchor="middle" fill="${inkMain}" font-size="13" font-weight="700" font-family="IBM Plex Sans Arabic,Amiri,Segoe UI,sans-serif">${escXml(ar.slice(0, 56))}</text>` +
-          (so ? `<text x="${bw/2}" y="${bh - 10}" text-anchor="middle" fill="${inkMuted}" font-size="10.5" font-family="Plus Jakarta Sans,Segoe UI,sans-serif">${escXml(so.slice(0, 54))}</text>` : "") +
-          `</g>`;
-      }).join("");
-      const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:${bg}">${wires}${nodes}</svg>`;
-      const blob = new Blob([svgStr], { type: "image/svg+xml" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${LESSON_ID}-mindmap.svg`;
-      a.click();
-      showToast("SVG Mind Map exported");
-    }
-
-    // Pan, Wheel Zoom & 2-Finger Touch Pinch-Zoom
-    (function setupPanZoom() {
-      const vp = document.getElementById("mmViewport");
-      const activePointers = new Map();
-      let dragging = false, sx = 0, sy = 0, stx = 0, sty = 0, lastPinchDist = null;
-
-      vp.addEventListener("pointerdown", e => {
-        if (e.target.closest(".mm-node") || e.target.closest("button")) return;
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        vp.setPointerCapture(e.pointerId);
-        if (activePointers.size === 1) {
-          dragging = true; sx = e.clientX; sy = e.clientY; stx = mmTx; sty = mmTy;
-          vp.classList.add("panning");
-        } else if (activePointers.size === 2) {
-          dragging = false;
-          const pts = Array.from(activePointers.values());
-          lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-        }
-      });
-      vp.addEventListener("pointermove", e => {
-        if (!activePointers.has(e.pointerId)) return;
-        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (activePointers.size === 2 && lastPinchDist) {
-          const pts = Array.from(activePointers.values());
-          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-          const rect = vp.getBoundingClientRect();
-          const cx = ((pts[0].x + pts[1].x) / 2) - rect.left;
-          const cy = ((pts[0].y + pts[1].y) / 2) - rect.top;
-          if (dist > 0) mmZoom(dist / lastPinchDist, cx, cy);
-          lastPinchDist = dist;
-        } else if (dragging && activePointers.size === 1) {
-          mmTx = stx + (e.clientX - sx);
-          mmTy = sty + (e.clientY - sy);
-          applyTransform();
-        }
-      });
-      function endPtr(e) {
-        activePointers.delete(e.pointerId);
-        if (activePointers.size < 2) lastPinchDist = null;
-        if (activePointers.size === 0) { dragging = false; vp.classList.remove("panning"); }
-      }
-      vp.addEventListener("pointerup", endPtr);
-      vp.addEventListener("pointercancel", endPtr);
-      vp.addEventListener("wheel", e => {
-        e.preventDefault();
-        const rect = vp.getBoundingClientRect();
-        let dy = e.deltaY;
-        if (e.deltaMode === 1) dy *= 28;
-        else if (e.deltaMode === 2) dy *= 200;
-        const factor = Math.min(1.06, Math.max(0.94, Math.exp(-dy * 0.00042)));
-        mmZoom(factor, e.clientX - rect.left, e.clientY - rect.top);
-      }, { passive: false });
-      vp.addEventListener("dblclick", e => {
-        if (!e.target.closest(".mm-node") && !e.target.closest("button")) mmFit();
-      });
-    })();
-
-    requestAnimationFrame(() => { layoutMindMap(); mmFit(); });
-    window.addEventListener("resize", () => { if (document.getElementById("tab-mindmap").classList.contains("active")) mmFit(); });
 
     /* ===== Active-Recall Flashcards & Vocab ===== */
     let fcOrder = FLASHCARDS.map((_, i) => i);
@@ -2232,23 +1570,6 @@
         const inp = activePanel && activePanel.querySelector("input[type='search']");
         if (inp) inp.focus();
       }
-      if (document.getElementById("tab-mindmap").classList.contains("active")) {
-        if (e.key === "Escape") {
-          const wrap = document.getElementById("mmGraphicWrap");
-          if (document.fullscreenElement === wrap || wrap.classList.contains("mm-fullscreen") || mmInFs) {
-            mmToggleFullscreen();
-            return;
-          }
-          if (Date.now() - mmLastFsExitAt < 600) return;
-          if (mmFocusedBranchId) { mmClearFocus(); return; }
-        }
-        if ((e.key === "f" || e.key === "F") && !e.target.closest(".mm-node")) {
-          mmToggleFullscreen(); return;
-        }
-        if (e.key === "+" || e.key === "=") { mmZoom(1.16); return; }
-        if (e.key === "-") { mmZoom(0.86); return; }
-        if (e.key === "0") { mmFit(); return; }
-      }
       if (document.getElementById("tab-vocab").classList.contains("active")) {
         if (e.code === "Space") { e.preventDefault(); flipCard(); }
         if (e.key === "ArrowRight") fcMove(1);
@@ -2262,6 +1583,8 @@
         }
       }
     });
+
+    renderDone();
 
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("../sw.js").catch(() => {});
