@@ -126,6 +126,8 @@
     .foot-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 8px 14px; border-radius: 11px; border: 1px solid color-mix(in srgb, var(--rose) 50%, transparent);
       color: var(--rose); background: color-mix(in srgb, var(--rose) 8%, transparent); font-weight: 700; text-decoration: none; font-family: inherit; font-size: 0.88rem; cursor: pointer; }
     .foot-btn:hover { background: color-mix(in srgb, var(--rose) 16%, transparent); }
+    .foot-back { border-color: var(--mint); color: var(--mint); background: rgba(56, 211, 153, 0.08); }
+    .foot-back:hover { background: rgba(56, 211, 153, 0.16); }
 
     .wrap { max-width: 720px; margin: 0 auto; padding: 16px 14px calc(72px + env(safe-area-inset-bottom)); }
     .back { color: var(--mint); font-weight: 700; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
@@ -165,13 +167,16 @@
     .empty h2 { margin: 0 0 6px; font-size: 1.2rem; }
     .empty p { color: var(--muted); margin: 0 0 14px; }
     .hint { color: var(--muted); font-size: 0.8rem; margin: 10px 0 0; }
+    .back-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-top: 14px; border-radius: 12px; border: 1px solid var(--mint);
+      color: var(--mint); background: rgba(56, 211, 153, 0.08); font-weight: 700; text-decoration: none; }
+    .back-btn bdi { font-family: var(--font-ar-ui); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <a class="back" href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Dhammaan casharrada</span></a>
     <h1>Muraajaco maanta · <bdi dir="rtl">مراجعة اليوم</bdi></h1>
-    <p class="sub" id="sub">Kaarar iyo su'aalo laga soo qaaday casharrada aad bilowday. Wixii aad garato waa dib u dhacayaan; wixii aad gefto waa soo noqdaan.</p>
+    <p class="sub" id="sub">Kaarar iyo su'aalo laga soo qaaday casharrada aad qaadatay. Wixii aad garato dib ayaa laguugu dhigayaa; wixii aad gefto'se waa soo noqonayaan si aad u saxdo.</p>
     <div class="stats">
       <div class="stat"><b id="sLeft">0</b><span>Maanta · اليوم</span></div>
       <div class="stat"><b id="sDone">0</b><span>La dhammeeyay · أُنجز</span></div>
@@ -180,6 +185,7 @@
     <div class="bar" aria-hidden="true"><div id="bar"></div></div>
     <main id="stage" aria-live="polite"></main>
     <p class="hint">Horumarkan wuxuu ku kaydsan yahay qalabkan oo keliya.</p>
+    <a class="back-btn" href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Ku laabo casharrada · <bdi dir="rtl">العودة إلى الدروس</bdi></span></a>
     <footer class="site-foot"><p>Macluumaadkan waxaa laga soo ururiyay kutubta, casharrada Sheekha oo qoraal loo beddelay, muraajacada iyo tamaariinta. Erayo ama macluumaad si khaldan u qoran ayaa ku jiri kara; wixii sixid u baahan nala soo socodsii.<br><bdi dir="rtl">جُمِعت هذه المادة من الكتب ودروس الشيخ المفرَّغة والمراجعات والتمارين، وقد يقع فيها خطأ في لفظ أو معلومة؛ فأخبرنا بما يحتاج إلى تصحيح.</bdi></p></footer>
   </div>
   <script>
@@ -288,7 +294,7 @@
       }
       if (!q.length) {
         const tmr = Object.values(srs).filter(x => x.due <= addDays(today, 1)).length;
-        st.innerHTML = `<div class="item empty"><h2>Maashaa Allaah${nm ? ", " + esc(nm) : ""}! Muraajacada maanta waa dhammaatay ✓</h2><p>Joogtayn: ${streak()} ${streak() === 1 ? "maalin" : "maalmood"} · بارك الله فيك. Berri: ${tmr} su'aalood/kaar.</p><a class="btn main" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:260px" href="index.html">Casharrada · الدروس</a></div>`;
+        st.innerHTML = `<div class="item empty"><h2>Maashaa Allaah, hambalyo${nm ? ", " + esc(nm) : ""}! Muraajacada maanta waad dhammaysay ✓</h2><p>Joogtayn: ${streak()} ${streak() === 1 ? "maalin" : "maalmood"} · بارك الله فيك. Berri: ${tmr} su'aalood/kaar.</p><a class="btn main" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:260px" href="index.html">Casharrada · الدروس</a></div>`;
         return;
       }
       const it = getItem(q[0]);
