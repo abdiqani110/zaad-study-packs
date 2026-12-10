@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="so" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -302,6 +302,12 @@
     .kitab-chip bdi { font-family: "IBM Plex Sans Arabic", sans-serif; }
     [data-theme="dark"] .kitab-chip { color: color-mix(in srgb, var(--k) 70%, white); }
     .kitab-new { font-size: 0.7rem; background: var(--k); color: #fff; border-radius: 999px; padding: 1px 7px; margin-inline-start: 2px; }
+    .off-chip { --k: var(--mint); display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px; border-radius: 999px; font-size: 0.82rem;
+      background: color-mix(in srgb, var(--k) 12%, transparent); color: var(--text); border: 1px solid color-mix(in srgb, var(--k) 40%, transparent); }
+    .off-chip strong { font-weight: 800; }
+    .off-chip bdi { font-family: "IBM Plex Sans Arabic", sans-serif; font-weight: 700; color: var(--k); }
+    [data-theme="dark"] .off-chip bdi { color: color-mix(in srgb, var(--k) 70%, white); }
+    .lid-chip { font-size: 0.72rem; font-weight: 700; color: var(--muted); padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); }
 
     .done-row { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 0 0 14px; position: relative; z-index: 1; }
     .done-btn {
@@ -752,6 +758,16 @@
       .hero { padding: 16px; border-radius: 16px; }
       .card { padding: 15px; }
       .tabs { display: none; }
+      .hide-phone { display: none !important; }
+      .topbar { flex-wrap: nowrap; gap: 8px; margin-bottom: 10px; }
+      .crumbs a span { display: none; }
+      .top-actions { flex-wrap: nowrap; gap: 6px; }
+      .top-actions .btn-outline span { display: none; }
+      .top-actions .btn-outline { min-width: 40px; padding-inline: 10px; justify-content: center; }
+      .hero .meta-row { gap: 6px; margin-bottom: 8px; }
+      .hero .ar-title { font-size: 1.35rem; margin-bottom: 4px; }
+      .hero .subtitle { font-size: 0.9rem; margin-bottom: 10px; }
+      .done-row { margin: 8px 0; }
       .mm-legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
       .mm-legend::-webkit-scrollbar { display: none; }
       .mm-legend-btn { flex-shrink: 0; }
@@ -805,28 +821,28 @@
   <a class="skip-link" href="#mainContent">U bood casharka</a>
   <div class="wrap">
     <div class="topbar">
-      <div class="crumbs"><a href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Dhammaan casharrada</span></a></div>
+      <div class="crumbs"><a href="../index.html" aria-label="Dhammaan casharrada"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Dhammaan casharrada</span></a></div>
       <div class="top-actions">
-        <a class="btn-outline" href="https://www.youtube.com/watch?v=oG0WYnSmM-M" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Daawo</span></a>
-        <div class="font-ctl" role="group" aria-label="Arabic text size">
-          <button type="button" onclick="stepArabicScale(-0.1)" title="Carabiga yaree" aria-label="Decrease Arabic font size">ع−</button>
-          <button type="button" onclick="stepArabicScale(0.1)" title="Carabiga weynee" aria-label="Increase Arabic font size">ع+</button>
+        <a class="btn-outline" href="https://www.youtube.com/watch?v=oG0WYnSmM-M" target="_blank" rel="noopener noreferrer" aria-label="Daawo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Daawo</span></a>
+        <div class="font-ctl" role="group" aria-label="Cabbirka qoraalka Carabiga">
+          <button type="button" onclick="stepArabicScale(-0.1)" title="Carabiga yaree" aria-label="Carabiga yaree">ع−</button>
+          <button type="button" onclick="stepArabicScale(0.1)" title="Carabiga weynee" aria-label="Carabiga weynee">ع+</button>
         </div>
-        <button class="btn-outline" type="button" onclick="window.print()" title="Daabac ama PDF ka dhig"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Daabac</span></button>
+        <button class="btn-outline hide-phone" type="button" onclick="window.print()" title="Daabac ama PDF ka dhig" aria-label="Daabac"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Daabac</span></button>
         <button class="btn-outline" id="themeBtn" type="button" aria-label="Beddel midabka"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Habeen</span></button>
       </div>
     </div>
 
     <header class="hero" style="border-top-color:#2F6FDB;--k:#2F6FDB">
       <div class="meta-row">
-        <span class="badge mint">L03</span>
-        <span class="kitab-chip" style="--k:#2F6FDB" title="Culuumul Qur&#x27;aan"><bdi dir="rtl">علوم القرآن</bdi><span>· Culuumul Qur&#x27;aan</span></span>
+        <span class="off-chip" style="--k:#2F6FDB" title="Culuumul Qur&#x27;aan · Casharka 3aad · الدرس ٣"><strong>Culuumul Qur&#x27;aan · Casharka 3aad</strong><bdi dir="rtl">الدرس ٣</bdi></span><span class="lid-chip" title="Lambarka barnaamijka">L03</span>
+        
         <span class="badge">Kitaabka: <bdi dir="rtl">علوم القرآن (ص ٣٥-٣٧، ٥١-٥٣)</bdi></span>
-        <span class="badge">41:04</span>
+        <span class="badge hide-phone">41:04</span>
         <span class="badge gold" title="Jadwalka rasmiga ah · الموعد الرسمي"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Isniin · Toddobaadka 1 · 23 Nof</span><bdi dir="rtl">· الاثنين · الأسبوع ١</bdi></span>
       </div>
       <h1 class="ar-title" dir="rtl">إعجاز القرآن الكريم وتناسق الآيات والسور والخاتمة في الاستغناء بالقرآن</h1>
-      <p class="subtitle" dir="ltr">Mucjisada Qur&#x27;aanka, Isku xirnaanta Aayadaha iyo Suuradaha, iyo Ku filnaanshaha Qur&#x27;aanka · Sheikh Maxamed Sheekh Cumar Dirir</p>
+      <p class="subtitle" dir="ltr">Mucjisada Qur&#x27;aanka, Isku xirnaanta Aayadaha iyo Suuradaha, iyo Ku filnaanshaha Qur&#x27;aanka<span class="hide-phone"> · Sheikh Maxamed Sheekh Cumar Dirir</span></p>
       <div class="done-row" id="doneRow">
         <button class="done-btn" id="doneBtn" type="button" aria-pressed="false" onclick="toggleLessonDone()">
           <span class="done-box" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -847,7 +863,7 @@
       </div>
     </header>
 
-    <nav class="tabs" role="tablist" aria-label="Study sections">
+    <nav class="tabs" role="tablist" aria-label="Qaybaha casharka">
       <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-mindmap" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>1. Sawirka Guud</span></button>
       <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-somali" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>2. Faahfaahin Soomaali</span></button>
       <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-arabic" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>3. الملخص العربي</span></button>
@@ -867,7 +883,7 @@
         <span class="badge" id="mmSearchCount" style="display:none;"></span>
       </div>
 
-      <div class="mm-legend" aria-label="Filter mind map by concept type">
+      <div class="mm-legend" aria-label="Kala sooc nooca fikradda">
         <button type="button" class="mm-tag mm-legend-btn kind-main_idea" onclick="toggleKindFilter('main_idea', this)">محور · Fikrad</button>
         <button type="button" class="mm-tag mm-legend-btn kind-definition" onclick="toggleKindFilter('definition', this)">تعريف · Qeexid</button>
         <button type="button" class="mm-tag mm-legend-btn kind-scholar_quote" onclick="toggleKindFilter('scholar_quote', this)">قول عالم · Qowl</button>
@@ -934,9 +950,9 @@
           <span class="badge gold" id="fcMasteredBadge">La xafiday: 0</span>
         </div>
         <div class="fc-progress-track"><div class="fc-progress-fill" id="fcMasteryBar"></div></div>
-        <div class="fc-stage" id="fcStage" tabindex="0" role="button" aria-label="Flashcard stage. Press Space or click to flip." onclick="flipCard()">
+        <div class="fc-stage" id="fcStage" tabindex="0" role="button" aria-label="Kaarka xusuusta: taabo si aad u rogto" onclick="flipCard()">
           <span class="fc-dir-pill" id="fcDirPill">العربية ← المفهوم والشرح</span>
-          <div class="fc-front ar-body" dir="rtl" id="fcFront">Tap to start</div>
+          <div class="fc-front ar-body" dir="rtl" id="fcFront">Taabo si aad u bilowdo</div>
           <div class="fc-back" id="fcBack">
             <div class="ar-body" dir="rtl" id="fcBackAr" style="color:var(--mint);font-weight:700;"></div>
             <div dir="ltr" id="fcBackSo" style="color:var(--text);margin-top:8px;font-size:0.98rem;"></div>
@@ -1013,7 +1029,7 @@
     </main>
   </div>
 
-  <nav class="mobile-dock" aria-label="Mobile study navigation">
+  <nav class="mobile-dock" aria-label="Qaybaha casharka">
     <button class="dock-btn active" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>Guud</span></button>
     <button class="dock-btn" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Soomaali</span></button>
     <button class="dock-btn" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>عربي</span></button>
@@ -1026,6 +1042,7 @@
 
   <script>
     const LESSON_ID = "L03";
+    try { localStorage.setItem("zaad_last_lesson", LESSON_ID); } catch (e) {}
     const FLASHCARDS = [{"front_ar": "ما هي مراتب التحدي التي وردت في إعجاز القرآن الكريم؟", "back_ar": "ثلاث مراتب: ١) بحديث مثله [الطور: ٣٤]. ٢) بعشر سور مفتريات [هود: ١٣]. ٣) بسورة واحدة [يونس: ٣٨، البقرة: ٢٣]. ثم لما عجزوا نادى عليهم بإظهار العجز: ﴿قُلْ لَئِنِ اجْتَمَعَتِ الْإِنْسُ وَالْجِنُّ...﴾ [الإسراء: ٨٨].", "back_so": "Saddex heer: 1) dhan (At-Tuur), 2) 10 suuradood (Huud), 3) 1 suurad (Yuunus, Al-Baqarah). Al-Israa 88 waa ku dhawaaqidda daalkooda kaddib.", "tag": "قواعد وضوابط"}, {"front_ar": "من القائل: «إن التحدي إنما وقع بنظمه، وصحة معانيه، وتوالي فصاحة ألفاظه»؟", "back_ar": "الإمام ابن عطية في مقدمة تفسيره «المحرر الوجيز».", "back_so": "Imaam Ibnu Cadiyah (hordhaca Al-Muxarrar Al-Wajiiz).", "tag": "أقوال العلماء"}, {"front_ar": "ما حكم القول بـ«الصَّرْفة» في إعجاز القرآن؟", "back_ar": "قول باطل؛ والصحيح أن الإتيان بمثل القرآن لم يكن قط في قدرة أحد من المخلوقين.", "back_so": "Waa hadal baadil ah; xaqiiqadu waa inaanay weligeed ku jirin awoodda makhluuq kasta.", "tag": "قواعد وضوابط"}, {"front_ar": "بماذا شبّه ابن عطية معجزة نبينا محمد ﷺ ومعجزتي موسى وعيسى عليهما السلام؟", "back_ar": "جعل الله معجزة كل نبي بأبرع ما اشتهر في عصره: السحر لموسى، والطب لعيسى، والفصاحة لمحمد ﷺ.", "back_so": "Nebi walba waxaa la siiyay mucjiso xilligiisa ugu caansan: Muuse (Sixir), Ciise (Daawayn), Muxammad ﷺ (Fasaaxad).", "tag": "أقوال العلماء"}, {"front_ar": "من القائل: «الناس يسألون ما يستدلون به على وجود النظم في القرآن، أما أنا فأشاهده بعيني»؟", "back_ar": "الشيخ المفسّر شهباز الإصلاحي (شيخ المصنف).", "back_so": "Sheekh Shahbaaz Al-Islaaxii.", "tag": "أقوال العلماء"}, {"front_ar": "كيف فسّر وكيع بن الجراح وسفيان بن عيينة وابن حجر حديث: «ليس منا من لم يتغنَّ بالقرآن»؟", "back_ar": "قالا: معناه «يستغني به». وقال ابن حجر: «الحث على ملازمة القرآن، وأن لا يتعدى إلى غيره»، ويؤول إلى ما اختاره البخاري: «أن يستغني به عن غيره من الكتب».", "back_so": "Macnihiisu waa in Qur'aanka la joogteeyo lagana kaaftoomo kutubta kale.", "tag": "أقوال العلماء"}, {"front_ar": "ما المقصود بعلم تناسق الآيات والسور في القرآن الكريم؟", "back_ar": "معرفة التناسب والارتباط الوثيق بين كل آية وما قبلها وما بعدها، وبين كل سورة وما قبلها وما بعدها، مما يدل على اتساق القرآن الكامل (ص ٣٧).", "back_so": "Waa garashada xiriirka ka dhexeeya aayad kasta iyo tan ka horreysa/dambaysa, iyo suurad kasta iyo tan ku xigta. Sheekhu: waa wanaag, se qasab ma aha — takalluf laga fogaado.", "tag": "تعريفات"}, {"front_ar": "ما خلاصة الخاتمة في وجوب الاستغناء بالقرآن الكريم؟", "back_ar": "يجب على المسلم الاستغناء بهداية القرآن وعدم إخضاع آياته للعلوم الوضعية أو الفلسفة الغربية المتغيرة (ص ٥١-٥٣).", "back_so": "Muslimka waxaa ku waajib ah inuu ku kaafiyo hanuunka Qur'aanka oo aanu aayadihiisa hoos geyn falsafadda ama cilmiyada reer galbeedka ee isbedbeddela (Muraaja'a Q14).", "tag": "قواعد وضوابط"}, {"front_ar": "ما معنى الإعجاز لغةً كما شرحه الشيخ؟", "back_ar": "من «أعجزه يُعجزه إعجازًا»: أن تطلب من غيرك ما لا يقدر عليه فيظهر عجزه.", "back_so": "In qof laga dalbado wax aanu kari karin si uu u garto inuu daalay (Sheekha).", "tag": "تعريفات"}, {"front_ar": "ما الذي يكون مع البشر فيمنعهم من الإحاطة بالكلام، عند ابن عطية؟", "back_ar": "«والبشر معهم الجهل، والنسيان، والذهول، ومعلوم ضرورة أن بشرًا لم يكن قط محيطًا».", "back_so": "Jahli, ilow iyo is-moogaysi (الذهول); bini-aadam ma jiro wax walba koobay.", "tag": "أقوال العلماء"}, {"front_ar": "بماذا استدل ابن عطية على قصور البشر في صناعة الكلام؟", "back_ar": "أن الفصيح يصنع خطبة أو قصيدة ثم ينقّحها حولًا كاملًا، ثم تُعطى لآخر نظيره فيأخذها بقريحة جامّة فيبدل فيها وينقح، وكتاب الله «لو نُزعت منه لفظة... لم يوجد» أحسن منها.", "back_so": "Khudbad/gabay sanad la shaandheeyo weli waa la sixi karaa; erayga Qur'aanka se ma jiro mid ka wanaagsan.", "tag": "قواعد وضوابط"}, {"front_ar": "ما المثال الذي ضربه الشيخ على تناسب السور؟", "back_ar": "آخر سورة الفيل ﴿فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ﴾ مع أول سورة قريش ﴿لِإِيلَافِ قُرَيْشٍ﴾.", "back_so": "Al-Fiil → Quraysh: ciidankii maroodiga waxaa loo baabbi'iyay si Quraysh u sii joogaan (Sheekha).", "tag": "أمثلة"}, {"front_ar": "لماذا قامت الحجة على العالم كله بعجز العرب؟", "back_ar": "«إذ كانوا أرباب الفصاحة، ومظنة المعارضة»؛ فإذا عجزوا فغيرهم أعجز.", "back_so": "Carabtu waxay ahaayeen milkiilayaasha fasaaxadda; haddii ay daaleen, caalamka kale waa ka sii daran yahay.", "tag": "قواعد وضوابط"}];
     const QUIZZES = [{"question_ar": "الإتيان بمثل القرآن لم يكن قطُّ في قدرة أحد المخلوقين:", "options": ["عبارة صحيحة", "عبارة خاطئة"], "correct_index": 0, "question_type": "صح/خطأ", "explanation_ar": "عبارة صحيحة؛ قال ابن عطية: والصحيح أن الإتيان بمثل القرآن لم يكن قط في قدرة أحد من المخلوقين (ص ٣٦).", "explanation_so": "Sax: Ibnu Cadiyah wuxuu caddeeyay in keenista wax Qur'aanka la mid ah aanay weligeed ku jirin awoodda makhluuq kasta.", "source": "telegram"}, {"question_ar": "مما يجب على المفسّر معرفة تناسب الآيات والسُّور:", "options": ["عبارة صحيحة", "عبارة خاطئة"], "correct_index": 0, "question_type": "صح/خطأ", "explanation_ar": "عبارة صحيحة؛ لأن كتاب الله متسق اتساقًا كاملاً في آيه وسوره (ص ٣٧). ونبّه الشيخ أن ذلك يكون «من دون تكلف».", "explanation_so": "Sax: Kitaabka Alle aayadihiisa iyo suuradihiisuba waa isku xiran yihiin. Sheekhu se wuxuu xusay in aan lagu kalliifin (takalluf).", "source": "telegram"}, {"question_ar": "قولهم: \"العرب كان في قدرتها أن تأتي بمثل القرآن، فلما جاء النبيّ صلى الله عليه وسلّم صرفوا عن ذلك\":", "options": ["باطل", "صحيح وله شواهد"], "correct_index": 0, "question_type": "نقد/رد", "explanation_ar": "قول باطل (وهو مذهب الصَّرْفة)، وأبطله ابن عطية والجمهور (ص ٣٦).", "explanation_so": "Waa hadal baadil ah (aragtidii Al-Sarfah); Ibnu Cadiyah iyo jumhuurka culimadu way buriyeen.", "source": "telegram"}, {"question_ar": "من القائل: «إن التحدي إنما وقع بنظمه، وصحة معانيه، وتوالي فصاحة ألفاظه»؟", "options": ["الزركشي", "السيوطي", "ابن عطية", "شهباز الإصلاحي"], "correct_index": 2, "question_type": "من القائل", "explanation_ar": "القائل هو الإمام ابن عطية في مقدمة تفسيره «المحرر الوجيز» (ص ٣٥-٣٧).", "explanation_so": "Waxaa yiri Imaam Ibnu Cadiyah hordhaca tafsiirkiisa «المحرر الوجيز».", "source": "ai_exam_prep"}, {"question_ar": "من القائل: «أن الناس يسألون ما يستدلون به على وجود النظم في القرآن، أما أنا فأشاهده بعيني»؟", "options": ["سليمان الندوي", "شهباز الإصلاحي", "حميد الدين الفراهي", "ابن عطية"], "correct_index": 1, "question_type": "من القائل", "explanation_ar": "هو الشيخ المفسّر الكبير شهباز الإصلاحي رحمه الله (ص ٣٧).", "explanation_so": "Waa Sheekh Shahbaaz Al-Islaaxii.", "source": "ai_exam_prep"}, {"question_ar": "معنى حديث «ليس منا من لم يتغنَّ بالقرآن» عند وكيع بن الجراح وسفيان بن عيينة وابن حجر هو:", "options": ["يستغني به عن غيره من الكتب", "يتلوه بلا تدبر", "يكتفي بالترجمة"], "correct_index": 0, "question_type": "تعريف", "explanation_ar": "فسّراه بـ«يستغني به»، وقال الحافظ ابن حجر في الفتح: يؤول إلى تخصيص الاستغناء وأن يستغني به عن غيره من الكتب (ص ٥٣).", "explanation_so": "Macnahoodu waa in Qur'aanka la joogteeyo lagana kaaftoomo kutubta kale.", "source": "ai_exam_prep"}, {"question_ar": "الآية التي نزلت حين أُتي النبي ﷺ بكتف فيه كتاب، فقال: «كفى بقوم ضلالاً أن يرغبوا عمّا جاء به نبيهم...» هي:", "options": ["﴿لَوْ أَنْزَلْنَا هَذَا الْقُرْآنَ عَلَى جَبَلٍ﴾ [الحشر]", "﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ﴾ [الحجر]", "﴿أَوَلَمْ يَكْفِهِمْ أَنَّا أَنْزَلْنَا عَلَيْكَ الْكِتَابَ يُتْلَى عَلَيْهِمْ﴾ [العنكبوت]"], "correct_index": 2, "question_type": "املأ الفراغ", "explanation_ar": "أخرج الدارمي عن يحيى بن جعدة نزول آية العنكبوت ﴿أَوَلَمْ يَكْفِهِمْ...﴾ في هذه القصة (ص ٥٢-٥٣).", "explanation_so": "Waa aayadda Suuradda Al-Cankabuut: ﴿أَوَلَمْ يَكْفِهِمْ أَنَّا أَنْزَلْنَا عَلَيْكَ الْكِتَابَ يُتْلَى عَلَيْهِمْ﴾.", "source": "ai_exam_prep"}, {"question_ar": "مناسبة معجزة عيسى عليه السلام في زمنه كانت بغلبة:", "options": ["السحر", "الفصاحة", "الفلسفة", "الطب"], "correct_index": 3, "question_type": "تصنيف", "explanation_ar": "قامت الحجة في زمن موسى بالسحرة، وفي معجزة عيسى بالأطباء، وفي معجزة محمد ﷺ بأرباب الفصاحة (ص ٣٧).", "explanation_so": "Xilligii Ciise waxaa caan ahaa dhakhaatiirta & daawaynta; Muuse sixirka; Muxammad ﷺ fasaaxadda.", "source": "ai_exam_prep"}, {"question_ar": "الاشتغال بالعلوم الوضعية المستوردة كمنطق أرسطو لم يؤثر سلبًا على المفسرين:", "options": ["عبارة صحيحة", "عبارة خاطئة"], "correct_index": 1, "question_type": "صح/خطأ", "explanation_ar": "عبارة خاطئة؛ بل انحط ببعضهم حتى ذهبت محاسن القرآن ضحية صناعتهم وانفتحت أبواب الشكوك والشبهات (ص ٥٢).", "explanation_so": "Khalad: Ku mashquulka cilmiyadaas wuxuu furay albaabada shakiga wuxuuna qariyay quruxda Qur'aanka.", "source": "ai_exam_prep"}, {"question_ar": "عبارة: «القول بالصَّرْفة في إعجاز القرآن يعني أن العرب كانوا عاجزين عن الإتيان بمثله من الأصل».", "options": ["عبارة صحيحة", "عبارة خاطئة"], "correct_index": 1, "question_type": "صح/خطأ", "explanation_ar": "عبارة خاطئة؛ لأن أصحاب «الصَّرْفة» زعموا أن العرب كان في قدرتهم الإتيان بمثله ولكن الله صرفهم عنه، والصحيح الذي رد به المصنف أن الإتيان بمثله لم يكن قط في قدرة أحد من المخلوقين.", "explanation_so": "Waa khalad: kooxda «الصرفة» waxay ku andacoodeen in Carabtu awoodi kareen laakiin Alle ka jeediyay, halka xaqa ah inuusan makhluuqna weligiis awoodin.", "source": "ai_exam_prep"}, {"question_ar": "مراتب التحدي في القرآن الكريم جاءت على التدرّج الآتي:", "options": ["بمثله كله، ثم بعشر سور مفتريات، ثم بسورة من مثله", "بسورة واحدة، ثم بعشر سور، ثم بمثل القرآن كله", "بعشر آيات، ثم بسورة، ثم بنصف القرآن"], "correct_index": 0, "question_type": "تصنيف", "explanation_ar": "تحدّاهم بحديث مثله [الطور: ٣٤]، ثم بعشر سور مفتريات [هود: ١٣]، ثم بسورة واحدة [يونس: ٣٨، البقرة: ٢٣]، فلما عجزوا نادى عليهم بإظهار العجز بآية الإسراء [٨٨].", "explanation_so": "Saddex heer: dhan (At-Tuur), 10 suuradood (Huud), 1 suurad. Al-Israa 88 waa ku dhawaaqidda daalkooda.", "source": "ai_exam_prep"}, {"question_ar": "آية الإسراء ﴿قُلْ لَئِنِ اجْتَمَعَتِ الْإِنْسُ وَالْجِنُّ...﴾ جاءت في الكتاب:", "options": ["أول مراتب التحدي", "إعلانًا بعجزهم بعد المراتب الثلاث", "دليلًا على الصرفة"], "correct_index": 1, "question_type": "تصنيف", "explanation_ar": "«فلما عجزوا عن معارضته... نادى عليهم بإظهار العجز وإعجاز القرآن، فقال: ﴿قُلْ لَئِنِ اجْتَمَعَتِ...﴾» (ص ٣٥).", "explanation_so": "Waxay timid kaddib markay saddexda heer ku daaleen — waa ku dhawaaqidda daalkooda.", "source": "ai_exam_prep"}, {"question_ar": "«والبشر معهم الجهل، والنسيان، و.....»", "options": ["الذهول", "التعب", "الخطأ"], "correct_index": 0, "question_type": "املأ الفراغ", "explanation_ar": "نص ابن عطية: «والبشر معهم الجهل، والنسيان، والذهول» (ص ٣٦).", "explanation_so": "الذهول = is-moogaysi (gaflad), ma aha daal.", "source": "ai_exam_prep"}, {"question_ar": "قامت الحجة على العالم بالعرب لأنهم:", "options": ["أكثر الأمم عددًا", "أول من آمن بالقرآن", "أرباب الفصاحة ومظنة المعارضة"], "correct_index": 2, "question_type": "تعليل", "explanation_ar": "«وقامت الحجة على العالم بالعرب، إذ كانوا أرباب الفصاحة، ومظنة المعارضة» (ص ٣٦-٣٧).", "explanation_so": "Iyagaa ahaa milkiilayaasha fasaaxadda iyo kuwa laga filayo inay ka hor yimaadaan.", "source": "ai_exam_prep"}, {"question_ar": "قال ابن حجر في معنى «يتغنّى بالقرآن»: «الحث على ملازمة القرآن، وأن .....»", "options": ["يُقرأ بالألحان", "لا يتعدى إلى غيره", "يُحفظ كله"], "correct_index": 1, "question_type": "املأ الفراغ", "explanation_ar": "«فيكون معنى الحديث الحث على ملازمة القرآن، وأن لا يتعدى إلى غيره» (ص ٥٣).", "explanation_so": "In Qur'aanka la joogteeyo oo aan wax kale loo gudbin.", "source": "ai_exam_prep"}];
     const TOTAL_SECTIONS = 4;
@@ -1143,7 +1160,10 @@
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       const panel = document.getElementById("tab-" + tabName);
       if (panel) panel.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "instant" });
+      // Land on the section itself, not on the header (phone header filled the first screen).
+      const anchor = window.matchMedia("(max-width: 720px)").matches ? document.getElementById("mainContent") : document.querySelector(".tabs");
+      const y = anchor ? anchor.getBoundingClientRect().top + window.scrollY - 8 : 0;
+      if (window.scrollY > y || window.matchMedia("(max-width: 720px)").matches) window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
     }
     document.querySelectorAll("[data-tab]").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -1512,7 +1532,7 @@
           prevB.type = "button"; prevB.className = "ctrl-btn sm"; prevB.textContent = "← Previous";
           prevB.onclick = () => { quizFocusPos = (quizFocusPos - 1 + indexed.length) % indexed.length; renderQuizzes(); };
           const nextB = document.createElement("button");
-          nextB.type = "button"; nextB.className = "ctrl-btn sm"; nextB.textContent = "Next →";
+          nextB.type = "button"; nextB.className = "ctrl-btn sm"; nextB.textContent = "Xiga →";
           nextB.onclick = () => { quizFocusPos = (quizFocusPos + 1) % indexed.length; renderQuizzes(); };
           fnav.appendChild(prevB);
           fnav.appendChild(nextB);
