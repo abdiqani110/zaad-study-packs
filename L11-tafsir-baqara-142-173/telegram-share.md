@@ -26,7 +26,7 @@ Casharkan wuxuu ka bilaabmaa beddelka qiblada. Alle wuxuu ka jawaabay «السُ
 ✅ Ummadda Islaamku waa «وَسَط»: caddaalad u dhaxaysa xad-gudubka iyo gaabinta, waana markhaatiyaasha Alle ee dhulka.
 ✅ Salaadda Baytul-Maqdis loo tukaday ma lumin: ﴿وَمَا كَانَ اللَّهُ لِيُضِيعَ إِيمَانَكُمْ﴾ — iimaanka halkan waa salaadda.
 ✅ Qiblada waxaa lagu qaabilaa wejiga; «شَطْر» = jiho; saddex xaaladood ayaa qiblada laga dhaafaa.
-✅ Ism-ku wuxuu muujiyaa joogtaynta (ثبوت ودوام), fical-kuna cusboonaanta (حدوث وتجدد): ﴿وَمَا أَنْتَ بِتَابِعٍ قِبْلَتَهُمْ﴾.
+✅ Ism-ku wuxuu muujiyaa joogtaynta (ثبوت ودوام), ficil-kuna cusboonaanta (حدوث وتجدد): ﴿وَمَا أَنْتَ بِتَابِعٍ قِبْلَتَهُمْ﴾.
 
 ---
 
