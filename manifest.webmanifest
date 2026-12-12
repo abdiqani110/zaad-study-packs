@@ -1,7 +1,7 @@
 {
   "name": "Zaad Al-Mufassiriin — Casharrada",
   "short_name": "Zaad",
-  "description": "Casharrada Zaad Al-Mufassiriin: faahfaahin Soomaali, kaarar iyo tamaariin · دروس زاد المفسرين",
+  "description": "Casharrada Zaad Al-Mufassiriin: faahfaahin Soomaali, kaarar iyo tamaariin",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
