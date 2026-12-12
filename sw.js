@@ -1,5 +1,5 @@
-const CACHE_NAME = "zaad-packs-v1-bb77d093";
-const PRECACHE_URLS = ["./", "./index.html", "./aayado.html", "./muraajaco.html", "./manifest.webmanifest", "./icon.svg", "./L01-ulum-al-quran-part1/index.html", "./L02-ulum-al-quran-part2/index.html", "./L03-ulum-al-quran-part3/index.html", "./L04-madkhal-tafsir-part1/index.html", "./L05-madkhal-tafsir-part2/index.html", "./L06-tafsir-fatiha/index.html", "./L07-tafsir-baqara-1-39/index.html", "./L08-tafsir-baqara-40-74/index.html", "./L09-tafsir-baqara-75-103/index.html", "./L10-tafsir-baqara-104-141/index.html", "./L11-tafsir-baqara-142-173/index.html", "./L12-tafsir-baqara-174-186/index.html"];
+const CACHE_NAME = "zaad-packs-v1-8d4846ae";
+const PRECACHE_URLS = ["./", "./index.html", "./aayado.html", "./muraajaco.html", "./manifest.webmanifest", "./icon.svg", "./L01-ulum-al-quran-part1/index.html", "./L02-ulum-al-quran-part2/index.html", "./L03-ulum-al-quran-part3/index.html", "./L04-madkhal-tafsir-part1/index.html", "./L05-madkhal-tafsir-part2/index.html", "./L06-tafsir-fatiha/index.html", "./L07-tafsir-baqara-1-39/index.html", "./L08-tafsir-baqara-40-74/index.html", "./L09-tafsir-baqara-75-103/index.html", "./L10-tafsir-baqara-104-141/index.html", "./L11-tafsir-baqara-142-173/index.html", "./L12-tafsir-baqara-174-186/index.html", "./L13-tafsir-baqara-187-202/index.html"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
