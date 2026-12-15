@@ -839,6 +839,8 @@
     .la-list { list-style: none; margin: 0; padding: 0; }
     .la-row { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 10px 8px; border-radius: 12px; border-bottom: 1px solid var(--line); scroll-margin-top: 45vh; }
     .la-row.now { background: rgba(56, 211, 153, 0.12); outline: 1px solid var(--mint); }
+    /* the ayah coming next: shown early so a late time («≈» or heard) never leaves the viewer on an old ayah */
+    .la-row.next { background: rgba(56, 211, 153, 0.05); outline: 1px dashed var(--mint); }
     .la-t { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--raised); color: var(--text); font: inherit; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
     .la-t.none { visibility: hidden; padding: 0; border: 0; }
     .la-t.est { border-style: dashed; color: var(--muted); }
@@ -1207,6 +1209,31 @@
       if (!ytListen || !ytListen.seekTo) { openListen(); setTimeout(() => listenSeek(sec), 1200); return; }
       ytListen.seekTo(sec, true); ytListen.playVideo();
     }
+    /* Follow the video. The current ayah is lit; the next one gets a dashed outline LEAD seconds before its
+       time (more for «≈» estimates, which often run late), and the pair is kept in the middle of the free
+       screen below the video, so on a TV or laptop the viewer always sees where the Sheikh is going. */
+    const LISTEN_LEAD = 45, LISTEN_LEAD_EST = 90;
+    let listenKey = "";
+    function centerListenRows(cur, nxt) {
+      const first = cur || nxt, last = nxt || cur;
+      if (!first) return;
+      const box = first.closest(".listen-body");
+      const inBox = box && box.scrollHeight > box.clientHeight + 4;
+      let visTop, visBot;
+      if (inBox) {
+        const br = box.getBoundingClientRect(); visTop = br.top; visBot = br.bottom;
+      } else {
+        const pl = document.querySelector(".listen-player");
+        visTop = pl ? Math.max(0, pl.getBoundingClientRect().bottom) : 0; visBot = window.innerHeight;
+      }
+      const a = first.getBoundingClientRect().top, b = last.getBoundingClientRect().bottom;
+      const visH = visBot - visTop;
+      const delta = (b - a) <= visH * 0.9 ? (a + b) / 2 - (visTop + visBot) / 2
+                                          : last.getBoundingClientRect().top - (visTop + visH * 0.12);
+      if (Math.abs(delta) < 4) return;
+      if (inBox) box.scrollBy({ top: delta, behavior: "smooth" });
+      else window.scrollBy({ top: delta, behavior: "smooth" });
+    }
     function startListenTimer() {
       if (listenTimer) return;
       const rows = Array.from(document.querySelectorAll(".la-row")).filter(r => r.dataset.t !== "");
@@ -1215,16 +1242,17 @@
         const now = ytListen.getCurrentTime();
         let idx = -1;
         rows.forEach((r, i) => { if (Number(r.dataset.t) <= now + 0.5) idx = i; });
-        if (idx !== listenNow) {
-          rows.forEach((r, i) => r.classList.toggle("now", i === idx));
-          if (idx >= 0) {
-            const box = rows[idx].closest(".listen-body");
-            if (box && box.scrollHeight > box.clientHeight + 4) {
-              const top = box.scrollTop + rows[idx].getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
-              box.scrollTo({ top, behavior: "smooth" });
-            } else rows[idx].scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-          listenNow = idx;
+        let nxt = -1;
+        if (idx + 1 < rows.length) {
+          const r = rows[idx + 1];
+          const lead = r.dataset.est === "1" ? LISTEN_LEAD_EST : LISTEN_LEAD;
+          if (idx >= 0 && Number(r.dataset.t) - now <= lead) nxt = idx + 1;
+        }
+        const key = idx + ":" + nxt;
+        if (key !== listenKey) {
+          rows.forEach((r, i) => { r.classList.toggle("now", i === idx); r.classList.toggle("next", i === nxt); });
+          centerListenRows(idx >= 0 ? rows[idx] : null, nxt >= 0 ? rows[nxt] : null);
+          listenKey = key; listenNow = idx;
         }
       }, 1000);
     }
