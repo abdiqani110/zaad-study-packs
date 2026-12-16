@@ -25,8 +25,8 @@ Casharkan wuxuu bilaabay Suuratul Baqara. Aayadaha 1–20 waxay dadka u qaybiyaa
 ✅ Al-Baqara 1–20: mu'miniin (5) · gaalo (2) · munaafiqiin (13).
 ✅ Munaafiqu waa «من يظهر الخير ويبطن الشر»; isaga ayaa ugu khatarsan.
 ✅ Labada tusaale ee munaafiqiinta: dab (iftiin) iyo roob (nolol).
-✅ Xasr: ﴿أُولَئِكَ هُمُ الْمُفْلِحُونَ﴾ (labada dhinac oo macrifo ah + damiirka fasl).
-✅ «لم» = nafi + jazm + qalb; «لن» = nasb + ta'biid (badanaa).
+✅ Koobid (حصر): ﴿أُولَئِكَ هُمُ الْمُفْلِحُونَ﴾ (labada dhinac oo macrifo ah + damiirka fasl).
+✅ «لم» = diidmo, jazmi iyo u-jeedin (نفي وجزم وقلب); «لن» = nasbi iyo joogtayn (نصب وتأبيد — badanaa).
 
 ---
 

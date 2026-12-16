@@ -19,12 +19,12 @@
 ---
 
 ### Fahamka Guud (Af-Soomaali) — Casharka 10aad ee Tafsiirka: Suuratul Baqara, aayadaha 224–239 (dhaarta, iilaa'a, furriinka, cidda iyo jaqsiinta)
-Casharkan wuxuu sii wadaa nidaamka qoyska ee Islaamka, wuxuuna ku bilaabmaa dib u eegis: ﴿فَأْتُوا حَرْثَكُمْ أَنَّىٰ شِئْتُمْ﴾ iyo saddexda sababood ee aayaddaas loo soo dejiyay. Kadib Sheekhu wuxuu soo koobay baababka fiqiga ee aayadahani tilmaamayaan: dhaarta, iilaa'a, furriinka, cidda, khulca, jaqsiinta, masruufka, xannaanada, waliga, doonista, meherka iyo mutcada.
+Casharkani wuxuu sii wadaa nidaamka qoyska ee Islaamka, wuxuuna ku bilaabmaa dib u eegis: ﴿فَأْتُوا حَرْثَكُمْ أَنَّىٰ شِئْتُمْ﴾ iyo saddexda sababood ee aayaddaas loo soo dejiyay. Kadib Sheekhu wuxuu soo koobay baababka fiqiga ee aayadahani tilmaamayaan: dhaarta, iilaa'a, furriinka, ciddada, khulca, jaqsiinta, masruufka, xannaanada, waliga, doonista, meherka iyo mutcada.
 
-✅ Magaca Alle ha laga dhigin wax samafalka looga hor joogsado; haddii khayr la arko, samee oo kafaarad bixi.
+✅ Magaca Alle yaan laga dhigin wax samafalka looga hor joogsado; haddii khayr la arko, samee oo kafaarad bixi.
 ✅ «يَمِينُ اللَّغْو» = dhaar aan loola jeedin («لَا وَاللَّهِ، وَبَلَى وَاللَّهِ»); «الْيَمِينُ الْمُنْعَقِدَة» = tan qalbigu go'aansaday, iyada ayaa kafaarad leh.
 ✅ Iilaa'a: «تَرَبُّص» = sugitaan afar bilood ah; kadib ha soo noqdo ama ha furo.
-✅ Cidda furriinka: saddex «قُرُوء» (xayd ama daahirnimo); aan caado lahayn: saddex bilood; uur leh: umulidda; aan loo galmoon: cidda ma leh.
+✅ Ciddada furriinka: saddex «قُرُوء» (xayd ama daahirnimo); aan caado lahayn: saddex bilood; uur leh: umulidda; aan loo galmoon: ciddo ma leh.
 ✅ ﴿الطَّلَاقُ مَرَّتَانِ﴾: laba furriin oo la soo celin karo; saddexaad kadib ma bannaana ilaa nin kale.
 
 ---

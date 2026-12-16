@@ -2,7 +2,7 @@
 🎙️ Sheikh Maxamed Sheekh Cumar Dirir
 
 ### الملخص العربي
-تفسير الآيات ٢٠٣–٢٢٣ من سورة البقرة: الأيام المعدودات والتعجل، وصفة المنافق المفسد (الأخنس بن شريق) والمؤمن الذي يشري نفسه (صهيب)، والأمر بالدخول في الإسلام كافة، وتزيين الدنيا للكافرين، وكون الناس أمة واحدة ثم الاختلاف بغيًا، وسنة الابتلاء، ثم أسئلة الصحابة: مصارف النفقة، وفرض القتال، والقتال في الشهر الحرام والردة، والخمر والميسر والتدرج في تحريمهما، والعفو، واليتامى، ونكاح المشركين، والمحيض، و﴿نِسَاؤُكُمْ حَرْثٌ لَكُمْ﴾.
+تفسير الآيات ٢٠٣–٢٢٣ من سورة البقرة: الأيام المعدودات والتعجل، وصفة المنافق المفسد (الأخنس بن شريق) والمؤمن الذي يشري نفسه (صهيب)، والأمر بالدخول في الإسلام كافة، وتزيين الدنيا للكافرين، وكون الناس أمة واحدة ثم الاختلاف بغيًا، وسنة الابتلاء، ثم أسئلة الصحابة: مصارف النفقة، وفرض القتال، والقتال في الشهر الحرام والردة، والخمر والميسر والتدرج في تحريم الخمر، والعفو، واليتامى، ونكاح المشركين، والمحيض، و﴿نِسَاؤُكُمْ حَرْثٌ لَكُمْ﴾.
 
 ▪️ **الأيام المعدودات والتعجل**
   - ﴿وَاذْكُرُوا اللَّهَ فِي أَيَّامٍ مَعْدُودَاتٍ﴾: هي أيام التشريق، الحادي عشر والثاني عشر والثالث عشر من ذي الحجة.
@@ -20,7 +20,7 @@
 ---
 
 ### Fahamka Guud (Af-Soomaali) — Casharka 9aad ee Tafsiirka: Suuratul Baqara, aayadaha 203–223 (munaafiqa iyo mu'minka, imtixaanka iyo su'aalaha asxaabta)
-Casharku wuxuu ku bilaabmaa aayadda 203: «الْأَيَّام الْمَعْدُودَات» waa maalmaha tashriiqa (11–13 Dul-Xijja); kii laba maalmood ku degdega iyo kii saddex joogaba dembi ma saarna, haddii ay Alle ka cabsadaan. Kadib Alle wuxuu tusaale u soo qaataa laba nooc oo dad ah: munaafiqa hadalkiisu ku yaabiyo ee dhulka fasaadiya, beeraha iyo xoolaha baabi'iya oo kibir dembi ugu riixo (204–206, Al-Akhnas ibnu Shariiq), iyo mu'minka naftiisa Alle ka iibiya (207, Suhayb ar-Ruumi).
+Casharku wuxuu ku bilaabmaa aayadda 203: «الْأَيَّام الْمَعْدُودَات» waa maalmaha tashriiqa (11–13 Dul-Xijja); kii laba maalmood ku degdega iyo kii saddex joogaba dembi ma saarna, haddii ay Alle ka cabsadaan. Kadib Alle wuxuu tusaale u soo qaataa laba nooc oo dad ah: munaafiqa hadalkiisu ku yaabiyo ee dhulka fasaadiya, beeraha iyo xoolaha baabi'iya oo kibirku dembi ku riixo (204–206, Al-Akhnas ibnu Shariiq), iyo mu'minka naftiisa Alle ka iibiya (207, Suhayb ar-Ruumi).
 
 ✅ «الْأَيَّام الْمَعْدُودَات» = maalmaha tashriiqa (11–13 Dul-Xijja); «الْأَيَّام الْمَعْلُومَات» = tobanka Dul-Xijja.
 ✅ Munaafiqa: hadal macaan, dhaar Alle, dood adag, fasaad, iyo kibir marka lagu yiraahdo «Alle ka cabso» (Al-Akhnas ibnu Shariiq).

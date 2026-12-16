@@ -26,7 +26,7 @@ Casharkan wuxuu bilaabay qisada Banii Israa'iil, oo ah qisada ugu badan ee Qur'a
 ✅ «إذ» = waqtigii hore; ilaa 15 jeer ayay ku soo noqnoqotay qaybtan.
 ✅ ﴿وَلَا تَكُونُوا أَوَّلَ كَافِرٍ بِهِ﴾: «لا مفهوم له».
 ✅ Xaqa iyo baadilka ha isku darina, xaqana ha qarinina: mid kasta keligiis waa xaaraan.
-✅ Salaadda iyo zakada waa isku xidhan yihiin (Abuu Bakar).
+✅ Salaadda iyo zakada waa isku xiran yihiin (Abuu Bakar).
 
 ---
 

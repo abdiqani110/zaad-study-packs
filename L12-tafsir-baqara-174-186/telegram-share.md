@@ -22,7 +22,7 @@
 ### Fahamka Guud (Af-Soomaali) — Casharka 7aad ee Tafsiirka: Suuratul Baqara, aayadaha 174–186 (samafalka, qisaaska, dardaaranka iyo soonka)
 Casharkan wuxuu ka bilaabmaa digniinta kuwa qariya waxa Alle soo dejiyay ee dan adduun ku beddela: naar ayay calooshooda ku shubanayaan, Alle lama hadlo, mana nadiifiyo (174–176). Ka dib waxaa bilaabmaya qaybta axkaamta ee Suuratul Baqara (177–242). Aayadda 177 waxay qeexaysaa «الْبِرّ»: ma aha jiho la qaabilo, waa iimaan, maal la bixiyo isagoo la jecel yahay, salaad, sako, ballan-fulin iyo samir.
 
-✅ Qarinta cilmiga iyo ku-beddelashada dan adduun waa khiyaamo diinta; ciqaabteedu waa saddex: Alle lama hadlo, ma nadiifiyo, cadaab ayaana sugaya.
+✅ Qarinta cilmiga iyo ku-beddelashada dan adduun waa khiyaamo diinta laga galay; ciqaabteedu waa saddex: Alle lama hadlo, ma nadiifiyo, cadaab ayaana sugaya.
 ✅ ﴿فَمَا أَصْبَرَهُمْ عَلَى النَّارِ﴾ waa qaab la-yaab: «ما أفعله».
 ✅ Aayadaha 177–242 waa qaybta axkaamta; «كُتِبَ» waxay tilmaamaysaa waajibnimo.
 ✅ «الْبِرّ» ma aha jiho; waa iimaan + bixin + cibaado + akhlaaq. «بِرُّ مَنْ آمَنَ» waa mudaaf la qaddaray.

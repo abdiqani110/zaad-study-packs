@@ -25,7 +25,7 @@ Kani waa casharka ugu horreeya ee qaybta tafsiirka. Sheekhu kitaab gaar ah kama 
 ✅ Jidadka tafsiirka: Qur'aan → Sunno → saxaabada → taabiciinta; ra'yi aan cilmi lahayn waa xaaraan.
 ✅ Mufassirku wuxuu u baahan yahay: naxwe, sarf, balaaqa, tajwiid, siira, xadiis, caqiido iyo fiqi.
 ✅ Aayadaha Qur'aanku waa 6,236 (tirinta Kuufiyiinta); «6,666» ma jirto.
-✅ Faatixa = السبع المثاني, ruqyo, iyo rukun salaadda (raajixa).
+✅ Faatixa = السبع المثاني, ruqyo, iyo rukunka salaadda (raajixa).
 ✅ «إياك نعبد» = xasr (adiga kaliya); cibaado ayaa ka horreysa gargaar-weydiisi.
 
 ---

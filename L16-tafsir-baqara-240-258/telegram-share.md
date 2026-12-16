@@ -20,7 +20,7 @@
 ---
 
 ### Fahamka Guud (Af-Soomaali) — Casharka 11aad ee Tafsiirka: Suuratul Baqara, aayadaha 240–258 (qisadii Daaluut iyo Jaaluut, Aayatul Kursi, diinta qasab ma leh iyo doodii Ibraahim)
-Casharkan wuxuu ku bilaabmaa gabagabada axkaamta qoyska: ﴿وَصِيَّةً لِأَزْوَاجِهِمْ مَتَاعًا إِلَى الْحَوْلِ﴾ (240) oo ay nasakhday aayadda cidda afarta bilood iyo tobanka maalmood (234), iyo mutcada haweenka la furay oo xaq ku ah kuwa Alle ka cabsada (241). Sheekhu wuxuu xusuusiyay in kala horreynta soo degidda aysan ahayn kala horreynta musxafka.
+Casharkan wuxuu ku bilaabmaa gabagabada axkaamta qoyska: ﴿وَصِيَّةً لِأَزْوَاجِهِمْ مَتَاعًا إِلَى الْحَوْلِ﴾ (240) oo ay nasakhday aayadda ciddada afarta bilood iyo tobanka maalmood (234), iyo mutcada haweenka la furay oo xaq ku ah kuwa Alle ka cabsada (241). Sheekhu wuxuu xusuusiyay in kala horreynta soo degidda aysan ahayn kala horreynta musxafka.
 
 ✅ Aayadda 240 (dardaaran sannad ah) waxaa nasakhday aayadda 234 (afar bilood iyo toban maalmood): «الترتيب في النزول غير الترتيب في المصحف».
 ✅ Mutcada: tii la furay iyadoo lala aqal galay iyo tii aan meher loo magacaabin ayaa leh; tii aqal-gal ka hor la furay iyadoo meher loo magacaabay badhka meherka ayay leedahay.
