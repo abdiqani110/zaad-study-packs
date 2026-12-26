@@ -2,7 +2,7 @@
 🎙️ Sheikh Maxamed Sheekh Cumar Dirir
 
 ### الملخص العربي
-تفسير الآيات ٣٦–٧٢ من سورة آل عمران: مولد مريم وإعاذتها وكفالة زكريا لها، ودعاء زكريا وبشارته بيحيى، واصطفاء مريم والاقتراع على كفالتها، والبشارة بعيسى ومعجزاته بإذن الله، ونصرة الحواريين ومكر الكافرين، ورفع عيسى، وبيان أن مثل عيسى كمثل آدم، والمباهلة مع وفد نجران، والدعوة إلى كلمة سواء، وبراءة إبراهيم من اليهودية والنصرانية، وكشف مكايد أهل الكتاب.
+تفسير الآيات ٣٦–٧٢ من سورة آل عمران: مولد مريم وإعاذتها وكفالة زكريا لها، ودعاء زكريا وبشارته بيحيى، واصطفاء مريم والاقتراع على كفالتها، والبشارة بعيسى ومعجزاته بإذن الله، ونصرة الحواريين ومكر الكافرين، ورفع عيسى، وبيان أن مثل عيسى كمثل آدم، ودعوة وفد نجران إلى المباهلة، والدعوة إلى كلمة سواء، وبراءة إبراهيم من اليهودية والنصرانية، وكشف مكايد طائفة من أهل الكتاب.
 
 ▪️ **مولد مريم وإعاذتها**
   - رجت امرأة عمران ذكرًا يخدم بيت العبادة، فوضعت أنثى: ﴿وَلَيْسَ الذَّكَرُ كَالْأُنثَىٰ﴾.
@@ -26,7 +26,7 @@ Casharkii hore wuxuu ku dhammaaday nadarkii hooyada Maryam. Casharkani wuxuu ka 
 ✅ ﴿وَكَفَّلَهَا زَكَرِيَّا﴾: Alle ayaa u xilsaaray; «وَكَفَلَهَا»: Zakariye ayaa xilka qaaday.
 ✅ Risqigu wuxuu ka yimaadaa Alle; ubadkana saalix weydiiso.
 ✅ «حَصُور»: zaahid cibaadadu dumarka ka mashquulisay, iin ma aha.
-✅ «رَمْز» = ishaaro; calaamadda Zakariye waa saddex maalmood oo aan hadal lahayn.
+✅ «رَمْز» = ishaaro; calaamadda Zakariye waa saddex maalmood oo aanu dadka la hadlin ishaaro mooyee; xuska Alle se waa la faray.
 
 ---
 
