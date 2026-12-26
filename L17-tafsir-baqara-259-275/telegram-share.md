@@ -6,7 +6,7 @@
 
 ▪️ **الذي مرّ على قرية**
   - ثلاثة أمثلة متتالية على أن الحياة والموت بيد الله: محاجة إبراهيم (٢٥٨)، والذي مرّ على قرية (٢٥٩)، وطيور إبراهيم (٢٦٠).
-  - المارّ رجل صالح من بني إسرائيل، والمشهور أنه عُزَير، والقرية بيت المقدس بعد تخريب بختنصر لها (ابن كثير ١/٦٨٧).
+  - المارّ عند الشيخ رجل صالح من بني إسرائيل، والمشهور أنه عُزَير، والقرية بيت المقدس بعد تخريب بختنصر لها (ابن كثير ١/٦٨٧).
 ▪️ **طيور إبراهيم**
   - سأل إبراهيم ربه أن يريه كيف يحيي الموتى لينتقل من علم اليقين إلى عين اليقين، لا شكًّا في قدرة الله.
   - قال ﷺ: «نَحْنُ أَحَقُّ بِالشَّكِّ مِنْ إِبْرَاهِيمَ» (البخاري ٣٣٧٢، مسلم ١٥١)، والمعنى: لم يشكّ إبراهيم ولا نشكّ نحن.
@@ -20,12 +20,12 @@
 ---
 
 ### Fahamka Guud (Af-Soomaali) — Casharka 12aad ee Tafsiirka: Suuratul Baqara, aayadaha 259–275 (ninkii magaalada soo maray, shimbirihii Ibraahim, edebta wax bixinta iyo xaaraantinimada ribada)
-Casharkan wuxuu ku bilaabmaa labada tusaale ee ka dambeeya dooddii Ibraahim iyo boqorkii (258). Saddexdaba waxay muujinayaan in nolosha iyo geeridu Alle gacantiisa ku jiraan. Tusaalaha 1aad (259): nin saalix ah oo reer Banii Israa'iil ah, culimada qaarkood waxay yiraahdaan waa Cuzayr, ayaa soo maray Baytul Muqaddas oo uu Bukhtunassar burburiyay. Wuxuu yiri «sidee Alle u soo noolayn doonaa tan?» Alle wuu dilay boqol sano, kadibna wuu soo nooleeyay: cuntadiisii isma beddelin, dameerkiisiina lafo ayuu noqday, wuxuuna arkay sida Alle lafaha isugu kiciyo oo hilib ugu huwiyo. Tusaalaha 2aad (260): Ibraahim wuxuu Alle ka codsaday inuu tuso sida uu u nooleeyo meydka. Ma ahayn shaki: wuxuu doonayay inuu ka gudbo «عِلْمُ الْيَقِينِ» una gudbo «عَيْنُ الْيَقِينِ». Afar shimbirood ayaa la gowracay, buuro ayaa lagu kala qaybiyay, markuu u yeerayna way u yimaadeen iyagoo ordaya.
+Casharkan wuxuu ku bilaabmaa labada tusaale ee ka dambeeya dooddii Ibraahim iyo boqorkii (258). Saddexdaba waxay muujinayaan in nolosha iyo geeridu Alle gacantiisa ku jiraan. Tusaalaha 1aad (259): nin, Sheekhu wuxuu yiri saalix ayuu ahaa oo reer Banii Israa'iil ah, culimada qaarkoodna waxay yiraahdaan waa Cuzayr, wuxuu soo maray Baytul Muqaddas oo uu Bukhtunassar burburiyay. Wuxuu yiri «sidee Alle u soo noolayn doonaa tan?» Alle wuu dilay boqol sano, kadibna wuu soo nooleeyay: cuntadiisii isma beddelin, dameerkiisiina lafo ayuu noqday, wuxuuna arkay sida Alle lafaha isugu kiciyo oo hilib ugu huwiyo. Tusaalaha 2aad (260): Ibraahim wuxuu Alle ka codsaday inuu tuso sida uu u nooleeyo meydka. Ma ahayn shaki: wuxuu doonayay inuu ka gudbo «عِلْمُ الْيَقِينِ» una gudbo «عَيْنُ الْيَقِينِ». Afar shimbirood ayaa la gowracay, buuro ayaa lagu kala qaybiyay, markuu u yeerayna way u yimaadeen iyagoo ordaya.
 
 ✅ Saddex tusaale oo isku xiga (258–260) ayaa muujinaya in nolosha iyo geeridu Alle gacantiisa ku jiraan.
-✅ ﴿أَوْ كَالَّذِي مَرَّ عَلَىٰ قَرْيَةٍ﴾: magaaladu waa Baytul Muqaddas; ninkuna, sida culimada qaarkood yiraahdaan, waa Cuzayr; boqol sano ayuu dhintay.
+✅ ﴿أَوْ كَالَّذِي مَرَّ عَلَىٰ قَرْيَةٍ﴾: magaaladu, sida caanka ah, waa Baytul Muqaddas; ninkuna, sida culimada qaarkood yiraahdaan, waa Cuzayr; boqol sano ayuu dhintay.
 ✅ Codsigii Ibraahim ma ahayn shaki: «نَحْنُ أَحَقُّ بِالشَّكِّ مِنْ إِبْرَاهِيمَ» (Al-Bukhaari 3372); wuxuu ka gudbayay «عِلْمُ الْيَقِينِ» una gudbayay «عَيْنُ الْيَقِينِ».
-✅ Aayadda 261 ilaa dhammaadka suuradda: nidaamka dhaqaalaha Islaamka: halka lagu bixiyo iyo halka laga soo shaqaysto.
+✅ Aayadaha 261–283: nidaamka dhaqaalaha Islaamka: halka lagu bixiyo iyo halka laga soo shaqaysto.
 ✅ Hal xabbo = toddoba naas × boqol = toddoba boqol, Allena wuu sii laablaabaa.
 
 ---
