@@ -5,10 +5,10 @@
 تفسير الآيات ٢٤٠–٢٥٨ من سورة البقرة: ختام أحكام الأسرة بوصية المتوفى عنها زوجها ونسخها بآية العدة، ومتعة المطلقات، ثم قصة الذين خرجوا من ديارهم حذر الموت، والأمر بالقتال والقرض الحسن، وقصة الملأ من بني إسرائيل وطالوت والتابوت والنهر وجالوت وقتل داود إياه، وحكمة دفع الناس بعضهم ببعض، ثم تفضيل الرسل، والإنفاق قبل يوم لا بيع فيه ولا خلة ولا شفاعة، وآية الكرسي، و﴿لَا إِكْرَاهَ فِي الدِّينِ﴾، وولاية الله للمؤمنين، ومحاجة إبراهيم للذي آتاه الله الملك.
 
 ▪️ **وصية المتوفى عنها زوجها ونسخها**
-  - ﴿وَصِيَّةً لِأَزْوَاجِهِمْ مَتَاعًا إِلَى الْحَوْلِ غَيْرَ إِخْرَاجٍ﴾: كانت عدة الوفاة حولًا، فنسختها آية ﴿يَتَرَبَّصْنَ بِأَنْفُسِهِنَّ أَرْبَعَةَ أَشْهُرٍ وَعَشْرًا﴾ (البقرة ٢٣٤).
+  - ﴿وَصِيَّةً لِأَزْوَاجِهِمْ مَتَاعًا إِلَى الْحَوْلِ غَيْرَ إِخْرَاجٍ﴾: كانت عدة الوفاة حولًا، فنسختها عند الأكثرين آية ﴿يَتَرَبَّصْنَ بِأَنْفُسِهِنَّ أَرْبَعَةَ أَشْهُرٍ وَعَشْرًا﴾ (البقرة ٢٣٤).
   - والناسخ متقدم في المصحف لأن «الترتيب في النزول غير الترتيب في المصحف».
 ▪️ **متعة المطلقات**
-  - ﴿وَلِلْمُطَلَّقَاتِ مَتَاعٌ بِالْمَعْرُوفِ حَقًّا عَلَى الْمُتَّقِينَ﴾: المتعة للمدخول بها ولمن لم يُسَمَّ لها مهر، وأما المطلقة قبل الدخول وقد سُمِّي لها مهر فلها نصف المهر.
+  - ﴿وَلِلْمُطَلَّقَاتِ مَتَاعٌ بِالْمَعْرُوفِ حَقًّا عَلَى الْمُتَّقِينَ﴾: المتعة عند الشيخ للمدخول بها ولمن لم يُسَمَّ لها مهر، وأما المطلقة قبل الدخول وقد سُمِّي لها مهر فلها نصف المهر.
   - جاء في الآية ٢٣٦ ﴿حَقًّا عَلَى الْمُحْسِنِينَ﴾ وهنا ﴿حَقًّا عَلَى الْمُتَّقِينَ﴾، ولا غنى لأحد عن التقوى.
 ▪️ **الذين خرجوا من ديارهم حذر الموت**
   - قوم من بني إسرائيل فرّوا من الطاعون وهم ألوف، فأماتهم الله ثم أحياهم، وذكر المفسرون أن نبيًّا يقال له حزقيل دعا الله فأحياهم (ابن كثير).
@@ -20,10 +20,10 @@
 ---
 
 ### Fahamka Guud (Af-Soomaali) — Casharka 11aad ee Tafsiirka: Suuratul Baqara, aayadaha 240–258 (qisadii Daaluut iyo Jaaluut, Aayatul Kursi, diinta qasab ma leh iyo doodii Ibraahim)
-Casharkan wuxuu ku bilaabmaa gabagabada axkaamta qoyska: ﴿وَصِيَّةً لِأَزْوَاجِهِمْ مَتَاعًا إِلَى الْحَوْلِ﴾ (240) oo ay nasakhday aayadda ciddada afarta bilood iyo tobanka maalmood (234), iyo mutcada haweenka la furay oo xaq ku ah kuwa Alle ka cabsada (241). Sheekhu wuxuu xusuusiyay in kala horreynta soo degidda aysan ahayn kala horreynta musxafka.
+Casharkan wuxuu ku bilaabmaa gabagabada axkaamta qoyska: ﴿وَصِيَّةً لِأَزْوَاجِهِمْ مَتَاعًا إِلَى الْحَوْلِ﴾ (240) oo ay nasakhday (sida qawlka culimada badankood yahay) aayadda ciddada afarta bilood iyo tobanka maalmood (234), iyo mutcada haweenka la furay oo xaq ku ah kuwa Alle ka cabsada (241). Sheekhu wuxuu xusuusiyay in kala horreynta soo degidda aysan ahayn kala horreynta musxafka.
 
 ✅ Aayadda 240 (dardaaran sannad ah) waxaa nasakhday aayadda 234 (afar bilood iyo toban maalmood): «الترتيب في النزول غير الترتيب في المصحف».
-✅ Mutcada: tii la furay iyadoo lala aqal galay iyo tii aan meher loo magacaabin ayaa leh; tii aqal-gal ka hor la furay iyadoo meher loo magacaabay badhka meherka ayay leedahay.
+✅ Mutcada, sida Sheekhu u kala qaybiyay: tii la furay iyadoo lala aqal galay iyo tii aan meher loo magacaabin ayaa leh; tii aqal-gal ka hor la furay iyadoo meher loo magacaabay badhka meherka ayay leedahay.
 ✅ Geeri laga carari maayo (243): daacuunka ha gelina, hana ka cararina (Al-Bukhaari 5729).
 ✅ Hoggaanka: Alle ayaa doortay Daaluut, aqoon iyo awood jir ayuu siiyay; xoolo iyo abtirsiin ma aha qiyaasta.
 ✅ «آيَة» = calaamad; calaamadda boqornimada Daaluut waxay ahayd «التَّابُوت» oo malaa'igtu xambaarsanayd.

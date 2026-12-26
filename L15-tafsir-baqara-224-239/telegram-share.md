@@ -6,7 +6,7 @@
 
 ▪️ **مراجعة: نساؤكم حرث لكم**
   - ذكر الشيخ أن المنع في النكاح سببه الكفر لا اللون.
-  - في سبب نزول ﴿فَأْتُوا حَرْثَكُمْ أَنَّىٰ شِئْتُمْ﴾ ثلاثة أسباب: قول اليهود «إِذَا جَامَعَهَا مِنْ وَرَائِهَا جَاءَ الْوَلَدُ أَحْوَلَ» (البخاري ٤٥٢٨)، واختلاف المهاجرين من قريش والأنصار، وقول عمر: «حَوَّلْتُ رَحْلِيَ اللَّيْلَةَ» (أحمد والترمذي).
+  - في سبب نزول ﴿فَأْتُوا حَرْثَكُمْ أَنَّىٰ شِئْتُمْ﴾ ثلاثة أسباب: قول اليهود «إِذَا جَامَعَهَا مِنْ وَرَائِهَا جَاءَ الْوَلَدُ أَحْوَلَ» (البخاري ٤٥٢٨)، واختلاف المهاجرين من قريش والأنصار (أبو داود ٢١٦٤)، وقول عمر: «حَوَّلْتُ رَحْلِيَ اللَّيْلَةَ» (الترمذي ٢٩٨٠، وقال: حسن غريب).
 ▪️ **أبواب الأسرة في الآيات**
   - هذه الآيات أصل لبضعة عشر بابًا في كتب الفقه: الأيمان، والإيلاء، والطلاق الرجعي والبائن، والعدة (عدة الطلاق وعدة الوفاة)، والخلع، والرضاع، والنفقة، والحضانة، والولاية، والخطبة، والمهر، والمتعة، والحقوق الزوجية.
 ▪️ **ولا تجعلوا الله عرضة لأيمانكم**
@@ -22,7 +22,7 @@
 Casharkani wuxuu sii wadaa nidaamka qoyska ee Islaamka, wuxuuna ku bilaabmaa dib u eegis: ﴿فَأْتُوا حَرْثَكُمْ أَنَّىٰ شِئْتُمْ﴾ iyo saddexda sababood ee aayaddaas loo soo dejiyay. Kadib Sheekhu wuxuu soo koobay baababka fiqiga ee aayadahani tilmaamayaan: dhaarta, iilaa'a, furriinka, ciddada, khulca, jaqsiinta, masruufka, xannaanada, waliga, doonista, meherka iyo mutcada.
 
 ✅ Magaca Alle yaan laga dhigin wax samafalka looga hor joogsado; haddii khayr la arko, samee oo kafaarad bixi.
-✅ «يَمِينُ اللَّغْو» = dhaar aan loola jeedin («لَا وَاللَّهِ، وَبَلَى وَاللَّهِ»); «الْيَمِينُ الْمُنْعَقِدَة» = tan qalbigu go'aansaday, iyada ayaa kafaarad leh.
+✅ «يَمِينُ اللَّغْو» = dhaar aan loola jeedin («لَا وَاللَّهِ، وَبَلَى وَاللَّهِ»); «الْيَمِينُ الْمُنْعَقِدَة» = tan qalbigu go'aansaday, kafaarad ayaa waajibta haddii la jebiyo.
 ✅ Iilaa'a: «تَرَبُّص» = sugitaan afar bilood ah; kadib ha soo noqdo ama ha furo.
 ✅ Ciddada furriinka: saddex «قُرُوء» (xayd ama daahirnimo); aan caado lahayn: saddex bilood; uur leh: umulidda; aan loo galmoon: ciddo ma leh.
 ✅ ﴿الطَّلَاقُ مَرَّتَانِ﴾: laba furriin oo la soo celin karo; saddexaad kadib ma bannaana ilaa nin kale.
