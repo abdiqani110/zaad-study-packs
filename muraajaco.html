@@ -176,7 +176,7 @@
   <div class="wrap">
     <a class="back" href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Dhammaan casharrada</span></a>
     <h1>Muraajaco maanta</h1>
-    <p class="sub" id="sub">Kaarar iyo su'aalo laga soo qaaday casharrada aad qaadatay. Wixii aad garato dib ayaa laguugu dhigayaa; wixii aad gefto'se waa soo noqonayaan si aad u saxdo.</p>
+    <p class="sub" id="sub">Kaarar iyo su'aalo laga soo qaaday casharrada aad qaadatay. Wixii aad garato dib ayaa laguugu dhigayaa; wixii aad geftose waa soo noqonayaan si aad u saxdo.</p>
     <div class="stats">
       <div class="stat"><b id="sLeft">0</b><span>Maanta</span></div>
       <div class="stat"><b id="sDone">0</b><span>La dhammeeyay</span></div>
@@ -247,7 +247,14 @@
       return due.slice(0, DAILY_MAX).concat(picked).sort(() => rnd() - 0.5);
     }
     let day = load(KEY_DAY, null);
-    if (!day || day.date !== today || !Array.isArray(day.ids)) { day = { date: today, ids: buildQueue(), done: [], again: [] }; save(KEY_DAY, day); }
+    if (!day || day.date !== today || !Array.isArray(day.ids)) {
+      day = { date: today, ids: [], done: [], again: [] };
+    }
+    // A student may open this page before studying their first lesson today.
+    if (!day.ids.length && !day.done.length && !day.again.length) {
+      day.ids = buildQueue();
+      save(KEY_DAY, day);
+    }
     // Today's list first, then anything missed today comes back once at the end.
     function queue() { return day.ids.filter(id => !day.done.includes(id)).concat(day.again); }
     function grade(id, ok) {
@@ -289,12 +296,12 @@
       const nm = zGetName();
       const q = queue();
       if (!day.ids.length) {
-        st.innerHTML = `<div class="item empty"><h2>${nm ? esc(nm) + ", " : ""}weli wax muraajaco ah ma jiraan</h2><p>Fur cashar, ku tababar kaararka ama su'aalaha, ama calaamadee «Waan dhammeeyay». Kadib halkan ayay maalin kasta kuugu soo bixi doonaan.</p><a class="btn main" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:260px" href="index.html">Casharrada · الدروس</a></div>`;
+        st.innerHTML = `<div class="item empty"><h2>${nm ? esc(nm) + ", " : ""}weli wax muraajaco ah ma jiraan</h2><p>Fur cashar, ku tababar kaararka ama su'aalaha, ama calaamadee «Waan dhammeeyay». Kadib halkan ayay maalin kasta kuugu soo bixi doonaan.</p><a class="btn main" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:260px" href="index.html">Casharrada</a></div>`;
         return;
       }
       if (!q.length) {
         const tmr = Object.values(srs).filter(x => x.due <= addDays(today, 1)).length;
-        st.innerHTML = `<div class="item empty"><h2>Maashaa Allaah, hambalyo${nm ? ", " + esc(nm) : ""}! Muraajacada maanta waad dhammaysay ✓</h2><p>Joogtayn: ${streak()} ${streak() === 1 ? "maalin" : "maalmood"} · بارك الله فيك. Berri: ${tmr} su'aalood/kaar.</p><a class="btn main" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:260px" href="index.html">Casharrada · الدروس</a></div>`;
+        st.innerHTML = `<div class="item empty"><h2>Maashaa Allaah, hambalyo${nm ? ", " + esc(nm) : ""}! Muraajacada maanta waad dhammaysay ✓</h2><p>Joogtayn: ${streak()} ${streak() === 1 ? "maalin" : "maalmood"} · بارك الله فيك. Berri: ${tmr} su'aalood/kaar.</p><a class="btn main" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;max-width:260px" href="index.html">Casharrada</a></div>`;
         return;
       }
       const it = getItem(q[0]);

@@ -364,6 +364,7 @@
 
     .panel { display: none; }
     .panel.active { display: block; }
+    .panel:focus-visible { outline: none; box-shadow: 0 -3px 0 var(--mint); }
 
     /* Cards & Prose */
     .card {
@@ -668,6 +669,7 @@
       margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
     }
+    .quiz-filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .quiz-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -677,6 +679,10 @@
       box-shadow: var(--shadow-sm);
     }
     .quiz-meta { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    .quiz-feedback { margin: 0; font-weight: 700; }
+    .quiz-feedback:not(:empty) { margin-top: 10px; }
+    .quiz-feedback[data-result="correct"] { color: var(--mint); }
+    .quiz-feedback[data-result="wrong"] { color: var(--rose); }
     .quiz-num { color: var(--muted); margin-inline-end: 4px; }
     .quiz-q {
       font-size: calc(1.18rem * var(--ar-scale));
@@ -817,6 +823,11 @@
         padding: 4px 2px;
         border-radius: 10px;
       }
+      /* one row that scrolls sideways; the faded edge shows there are more filters */
+      .quiz-filters { flex-wrap: nowrap; gap: 6px; overflow-x: auto; max-width: 100%; padding: 4px 30px 4px 4px; scrollbar-width: thin;
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent); }
+      .quiz-filters .ctrl-btn.sm { flex: none; min-height: 44px; padding-inline: 9px; }
+      .fc-toolbar .ctrl-btn.sm, .fc-rate-row .ctrl-btn.sm, .listen-acts .btn-outline.sm { min-height: 44px; }
       .dock-btn.active { color: var(--mint); background: rgba(56, 211, 153, 0.10); }
     }
 
@@ -839,15 +850,16 @@
     .listen-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; }
     .listen-bar .btn-outline.sm { min-height: 36px; padding: 4px 12px; }
     .listen-player { position: sticky; top: 0; z-index: 5; background: #000; }
-    .listen-player iframe, .listen-player #ytListen { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 42vh; border: 0; }
+    .listen-player iframe, .listen-player #ytListen { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; min-height: 200px; max-height: 42vh; border: 0; }
     .listen-body { padding: 6px 14px 14px; }
+    .listen-status { margin: 0; padding: 6px 14px; color: var(--muted); font-size: 0.85rem; }
     .la-head { font-size: 1rem; margin: 10px 0 6px; color: var(--muted); font-weight: 600; text-align: center; }
     .la-list { list-style: none; margin: 0; padding: 0; }
     .la-row { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 10px 8px; border-radius: 12px; border-bottom: 1px solid var(--line); scroll-margin-top: 45vh; }
     .la-row.now { background: rgba(56, 211, 153, 0.12); outline: 1px solid var(--mint); }
     /* the ayah coming next: shown early so a late time («≈» or heard) never leaves the viewer on an old ayah */
     .la-row.next { background: rgba(56, 211, 153, 0.05); outline: 1px dashed var(--mint); }
-    .la-t { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--raised); color: var(--text); font: inherit; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
+    .la-t { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--raised); color: var(--text); font: inherit; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
     .la-t.none { visibility: hidden; padding: 0; border: 0; }
     .la-t.est { border-style: dashed; color: var(--muted); }
     .la-text { margin: 0; font-family: "Amiri Quran", "Amiri", serif; font-size: calc(1.45rem * var(--ar-scale, 1)); line-height: 2.2; text-align: right; }
@@ -892,6 +904,7 @@
         <span class="listen-acts"><a class="listen-yt" href="https://www.youtube.com/watch?v=5lZtdh0H8f8" target="_blank" rel="noopener noreferrer">Muuqaalka fur</a><button class="btn-outline sm" type="button" onclick="closeListen()" aria-label="Xir">✕ <span>Xir</span></button></span>
       </div>
       <div class="listen-player"><div id="ytListen" data-yt="5lZtdh0H8f8"></div></div>
+      <p class="listen-status" id="listenStatus" role="status" hidden></p>
       <div class="listen-body"><h2 class="la-head"><bdi dir="rtl">سورة البقرة · ١–٣٩</bdi></h2><ol class="la-list"><li class="la-basmala" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</li><li class="la-row" data-t="361"><button class="la-t" type="button" onclick="listenSeek(361)" aria-label="Ka bilow 06:01"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>06:01</span></button><p class="la-text" dir="rtl" lang="ar">الٓمٓ <span class="la-num">﴿١﴾</span></p></li><li class="la-row" data-t="363"><button class="la-t" type="button" onclick="listenSeek(363)" aria-label="Ka bilow 06:03"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>06:03</span></button><p class="la-text" dir="rtl" lang="ar">ذَٰلِكَ ٱلْكِتَـٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًۭى لِّلْمُتَّقِينَ <span class="la-num">﴿٢﴾</span></p></li><li class="la-row" data-t="419"><button class="la-t" type="button" onclick="listenSeek(419)" aria-label="Ka bilow 06:59"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>06:59</span></button><p class="la-text" dir="rtl" lang="ar">ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَـٰهُمْ يُنفِقُونَ <span class="la-num">﴿٣﴾</span></p></li><li class="la-row" data-t="541"><button class="la-t" type="button" onclick="listenSeek(541)" aria-label="Ka bilow 09:01"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>09:01</span></button><p class="la-text" dir="rtl" lang="ar">وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ أُنزِلَ إِلَيْكَ وَمَآ أُنزِلَ مِن قَبْلِكَ وَبِٱلْـَٔاخِرَةِ هُمْ يُوقِنُونَ <span class="la-num">﴿٤﴾</span></p></li><li class="la-row" data-t="598"><button class="la-t" type="button" onclick="listenSeek(598)" aria-label="Ka bilow 09:58"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>09:58</span></button><p class="la-text" dir="rtl" lang="ar">أُو۟لَـٰٓئِكَ عَلَىٰ هُدًۭى مِّن رَّبِّهِمْ ۖ وَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ <span class="la-num">﴿٥﴾</span></p></li><li class="la-row" data-t="686"><button class="la-t" type="button" onclick="listenSeek(686)" aria-label="Ka bilow 11:26"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>11:26</span></button><p class="la-text" dir="rtl" lang="ar">إِنَّ ٱلَّذِينَ كَفَرُوا۟ سَوَآءٌ عَلَيْهِمْ ءَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ <span class="la-num">﴿٦﴾</span></p></li><li class="la-row" data-t="725"><button class="la-t" type="button" onclick="listenSeek(725)" aria-label="Ka bilow 12:05"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>12:05</span></button><p class="la-text" dir="rtl" lang="ar">خَتَمَ ٱللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْ ۖ وَعَلَىٰٓ أَبْصَـٰرِهِمْ غِشَـٰوَةٌۭ ۖ وَلَهُمْ عَذَابٌ عَظِيمٌۭ <span class="la-num">﴿٧﴾</span></p></li><li class="la-row" data-t="816"><button class="la-t" type="button" onclick="listenSeek(816)" aria-label="Ka bilow 13:36"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>13:36</span></button><p class="la-text" dir="rtl" lang="ar">وَمِنَ ٱلنَّاسِ مَن يَقُولُ ءَامَنَّا بِٱللَّهِ وَبِٱلْيَوْمِ ٱلْـَٔاخِرِ وَمَا هُم بِمُؤْمِنِينَ <span class="la-num">﴿٨﴾</span></p></li><li class="la-row" data-t="895"><button class="la-t" type="button" onclick="listenSeek(895)" aria-label="Ka bilow 14:55"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>14:55</span></button><p class="la-text" dir="rtl" lang="ar">يُخَـٰدِعُونَ ٱللَّهَ وَٱلَّذِينَ ءَامَنُوا۟ وَمَا يَخْدَعُونَ إِلَّآ أَنفُسَهُمْ وَمَا يَشْعُرُونَ <span class="la-num">﴿٩﴾</span></p></li><li class="la-row" data-t="942"><button class="la-t" type="button" onclick="listenSeek(942)" aria-label="Ka bilow 15:42"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>15:42</span></button><p class="la-text" dir="rtl" lang="ar">فِى قُلُوبِهِم مَّرَضٌۭ فَزَادَهُمُ ٱللَّهُ مَرَضًۭا ۖ وَلَهُمْ عَذَابٌ أَلِيمٌۢ بِمَا كَانُوا۟ يَكْذِبُونَ <span class="la-num">﴿١٠﴾</span></p></li><li class="la-row" data-t="1011"><button class="la-t" type="button" onclick="listenSeek(1011)" aria-label="Ka bilow 16:51"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>16:51</span></button><p class="la-text" dir="rtl" lang="ar">وَإِذَا قِيلَ لَهُمْ لَا تُفْسِدُوا۟ فِى ٱلْأَرْضِ قَالُوٓا۟ إِنَّمَا نَحْنُ مُصْلِحُونَ <span class="la-num">﴿١١﴾</span></p></li><li class="la-row" data-t="1025"><button class="la-t" type="button" onclick="listenSeek(1025)" aria-label="Ka bilow 17:05"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>17:05</span></button><p class="la-text" dir="rtl" lang="ar">أَلَآ إِنَّهُمْ هُمُ ٱلْمُفْسِدُونَ وَلَـٰكِن لَّا يَشْعُرُونَ <span class="la-num">﴿١٢﴾</span></p></li><li class="la-row" data-t="1092"><button class="la-t" type="button" onclick="listenSeek(1092)" aria-label="Ka bilow 18:12"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>18:12</span></button><p class="la-text" dir="rtl" lang="ar">وَإِذَا قِيلَ لَهُمْ ءَامِنُوا۟ كَمَآ ءَامَنَ ٱلنَّاسُ قَالُوٓا۟ أَنُؤْمِنُ كَمَآ ءَامَنَ ٱلسُّفَهَآءُ ۗ أَلَآ إِنَّهُمْ هُمُ ٱلسُّفَهَآءُ وَلَـٰكِن لَّا يَعْلَمُونَ <span class="la-num">﴿١٣﴾</span></p></li><li class="la-row" data-t="1188"><button class="la-t" type="button" onclick="listenSeek(1188)" aria-label="Ka bilow 19:48"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>19:48</span></button><p class="la-text" dir="rtl" lang="ar">وَإِذَا لَقُوا۟ ٱلَّذِينَ ءَامَنُوا۟ قَالُوٓا۟ ءَامَنَّا وَإِذَا خَلَوْا۟ إِلَىٰ شَيَـٰطِينِهِمْ قَالُوٓا۟ إِنَّا مَعَكُمْ إِنَّمَا نَحْنُ مُسْتَهْزِءُونَ <span class="la-num">﴿١٤﴾</span></p></li><li class="la-row" data-t="1297"><button class="la-t" type="button" onclick="listenSeek(1297)" aria-label="Ka bilow 21:37"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>21:37</span></button><p class="la-text" dir="rtl" lang="ar">ٱللَّهُ يَسْتَهْزِئُ بِهِمْ وَيَمُدُّهُمْ فِى طُغْيَـٰنِهِمْ يَعْمَهُونَ <span class="la-num">﴿١٥﴾</span></p></li><li class="la-row" data-t="1430"><button class="la-t" type="button" onclick="listenSeek(1430)" aria-label="Ka bilow 23:50"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>23:50</span></button><p class="la-text" dir="rtl" lang="ar">أُو۟لَـٰٓئِكَ ٱلَّذِينَ ٱشْتَرَوُا۟ ٱلضَّلَـٰلَةَ بِٱلْهُدَىٰ فَمَا رَبِحَت تِّجَـٰرَتُهُمْ وَمَا كَانُوا۟ مُهْتَدِينَ <span class="la-num">﴿١٦﴾</span></p></li><li class="la-row" data-t="1502"><button class="la-t" type="button" onclick="listenSeek(1502)" aria-label="Ka bilow 25:02"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>25:02</span></button><p class="la-text" dir="rtl" lang="ar">مَثَلُهُمْ كَمَثَلِ ٱلَّذِى ٱسْتَوْقَدَ نَارًۭا فَلَمَّآ أَضَآءَتْ مَا حَوْلَهُۥ ذَهَبَ ٱللَّهُ بِنُورِهِمْ وَتَرَكَهُمْ فِى ظُلُمَـٰتٍۢ لَّا يُبْصِرُونَ <span class="la-num">﴿١٧﴾</span></p></li><li class="la-row" data-t="1578"><button class="la-t" type="button" onclick="listenSeek(1578)" aria-label="Ka bilow 26:18"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>26:18</span></button><p class="la-text" dir="rtl" lang="ar">صُمٌّۢ بُكْمٌ عُمْىٌۭ فَهُمْ لَا يَرْجِعُونَ <span class="la-num">﴿١٨﴾</span></p></li><li class="la-row" data-t="1620"><button class="la-t" type="button" onclick="listenSeek(1620)" aria-label="Ka bilow 27:00"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>27:00</span></button><p class="la-text" dir="rtl" lang="ar">أَوْ كَصَيِّبٍۢ مِّنَ ٱلسَّمَآءِ فِيهِ ظُلُمَـٰتٌۭ وَرَعْدٌۭ وَبَرْقٌۭ يَجْعَلُونَ أَصَـٰبِعَهُمْ فِىٓ ءَاذَانِهِم مِّنَ ٱلصَّوَٰعِقِ حَذَرَ ٱلْمَوْتِ ۚ وَٱللَّهُ مُحِيطٌۢ بِٱلْكَـٰفِرِينَ <span class="la-num">﴿١٩﴾</span></p></li><li class="la-row" data-t="1782"><button class="la-t" type="button" onclick="listenSeek(1782)" aria-label="Ka bilow 29:42"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>29:42</span></button><p class="la-text" dir="rtl" lang="ar">يَكَادُ ٱلْبَرْقُ يَخْطَفُ أَبْصَـٰرَهُمْ ۖ كُلَّمَآ أَضَآءَ لَهُم مَّشَوْا۟ فِيهِ وَإِذَآ أَظْلَمَ عَلَيْهِمْ قَامُوا۟ ۚ وَلَوْ شَآءَ ٱللَّهُ لَذَهَبَ بِسَمْعِهِمْ وَأَبْصَـٰرِهِمْ ۚ إِنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ <span class="la-num">﴿٢٠﴾</span></p></li><li class="la-row" data-t="1883"><button class="la-t" type="button" onclick="listenSeek(1883)" aria-label="Ka bilow 31:23"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>31:23</span></button><p class="la-text" dir="rtl" lang="ar">يَـٰٓأَيُّهَا ٱلنَّاسُ ٱعْبُدُوا۟ رَبَّكُمُ ٱلَّذِى خَلَقَكُمْ وَٱلَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ <span class="la-num">﴿٢١﴾</span></p></li><li class="la-row" data-t="1922"><button class="la-t" type="button" onclick="listenSeek(1922)" aria-label="Ka bilow 32:02"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>32:02</span></button><p class="la-text" dir="rtl" lang="ar">ٱلَّذِى جَعَلَ لَكُمُ ٱلْأَرْضَ فِرَٰشًۭا وَٱلسَّمَآءَ بِنَآءًۭ وَأَنزَلَ مِنَ ٱلسَّمَآءِ مَآءًۭ فَأَخْرَجَ بِهِۦ مِنَ ٱلثَّمَرَٰتِ رِزْقًۭا لَّكُمْ ۖ فَلَا تَجْعَلُوا۟ لِلَّهِ أَندَادًۭا وَأَنتُمْ تَعْلَمُونَ <span class="la-num">﴿٢٢﴾</span></p></li><li class="la-row" data-t="1993"><button class="la-t" type="button" onclick="listenSeek(1993)" aria-label="Ka bilow 33:13"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>33:13</span></button><p class="la-text" dir="rtl" lang="ar">وَإِن كُنتُمْ فِى رَيْبٍۢ مِّمَّا نَزَّلْنَا عَلَىٰ عَبْدِنَا فَأْتُوا۟ بِسُورَةٍۢ مِّن مِّثْلِهِۦ وَٱدْعُوا۟ شُهَدَآءَكُم مِّن دُونِ ٱللَّهِ إِن كُنتُمْ صَـٰدِقِينَ <span class="la-num">﴿٢٣﴾</span></p></li><li class="la-row" data-t="2053"><button class="la-t" type="button" onclick="listenSeek(2053)" aria-label="Ka bilow 34:13"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>34:13</span></button><p class="la-text" dir="rtl" lang="ar">فَإِن لَّمْ تَفْعَلُوا۟ وَلَن تَفْعَلُوا۟ فَٱتَّقُوا۟ ٱلنَّارَ ٱلَّتِى وَقُودُهَا ٱلنَّاسُ وَٱلْحِجَارَةُ ۖ أُعِدَّتْ لِلْكَـٰفِرِينَ <span class="la-num">﴿٢٤﴾</span></p></li><li class="la-row" data-t="2166"><button class="la-t" type="button" onclick="listenSeek(2166)" aria-label="Ka bilow 36:06"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>36:06</span></button><p class="la-text" dir="rtl" lang="ar">وَبَشِّرِ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ أَنَّ لَهُمْ جَنَّـٰتٍۢ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۖ كُلَّمَا رُزِقُوا۟ مِنْهَا مِن ثَمَرَةٍۢ رِّزْقًۭا ۙ قَالُوا۟ هَـٰذَا ٱلَّذِى رُزِقْنَا مِن قَبْلُ ۖ وَأُتُوا۟ بِهِۦ مُتَشَـٰبِهًۭا ۖ وَلَهُمْ فِيهَآ أَزْوَٰجٌۭ مُّطَهَّرَةٌۭ ۖ وَهُمْ فِيهَا خَـٰلِدُونَ <span class="la-num">﴿٢٥﴾</span></p></li><li class="la-row" data-t="2316"><button class="la-t" type="button" onclick="listenSeek(2316)" aria-label="Ka bilow 38:36"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>38:36</span></button><p class="la-text" dir="rtl" lang="ar">۞ إِنَّ ٱللَّهَ لَا يَسْتَحْىِۦٓ أَن يَضْرِبَ مَثَلًۭا مَّا بَعُوضَةًۭ فَمَا فَوْقَهَا ۚ فَأَمَّا ٱلَّذِينَ ءَامَنُوا۟ فَيَعْلَمُونَ أَنَّهُ ٱلْحَقُّ مِن رَّبِّهِمْ ۖ وَأَمَّا ٱلَّذِينَ كَفَرُوا۟ فَيَقُولُونَ مَاذَآ أَرَادَ ٱللَّهُ بِهَـٰذَا مَثَلًۭا ۘ يُضِلُّ بِهِۦ كَثِيرًۭا وَيَهْدِى بِهِۦ كَثِيرًۭا ۚ وَمَا يُضِلُّ بِهِۦٓ إِلَّا ٱلْفَـٰسِقِينَ <span class="la-num">﴿٢٦﴾</span></p></li><li class="la-row" data-t="2510"><button class="la-t" type="button" onclick="listenSeek(2510)" aria-label="Ka bilow 41:50"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>41:50</span></button><p class="la-text" dir="rtl" lang="ar">ٱلَّذِينَ يَنقُضُونَ عَهْدَ ٱللَّهِ مِنۢ بَعْدِ مِيثَـٰقِهِۦ وَيَقْطَعُونَ مَآ أَمَرَ ٱللَّهُ بِهِۦٓ أَن يُوصَلَ وَيُفْسِدُونَ فِى ٱلْأَرْضِ ۚ أُو۟لَـٰٓئِكَ هُمُ ٱلْخَـٰسِرُونَ <span class="la-num">﴿٢٧﴾</span></p></li><li class="la-row" data-t="2562"><button class="la-t" type="button" onclick="listenSeek(2562)" aria-label="Ka bilow 42:42"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>42:42</span></button><p class="la-text" dir="rtl" lang="ar">كَيْفَ تَكْفُرُونَ بِٱللَّهِ وَكُنتُمْ أَمْوَٰتًۭا فَأَحْيَـٰكُمْ ۖ ثُمَّ يُمِيتُكُمْ ثُمَّ يُحْيِيكُمْ ثُمَّ إِلَيْهِ تُرْجَعُونَ <span class="la-num">﴿٢٨﴾</span></p></li><li class="la-row" data-t="2621"><button class="la-t" type="button" onclick="listenSeek(2621)" aria-label="Ka bilow 43:41"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>43:41</span></button><p class="la-text" dir="rtl" lang="ar">هُوَ ٱلَّذِى خَلَقَ لَكُم مَّا فِى ٱلْأَرْضِ جَمِيعًۭا ثُمَّ ٱسْتَوَىٰٓ إِلَى ٱلسَّمَآءِ فَسَوَّىٰهُنَّ سَبْعَ سَمَـٰوَٰتٍۢ ۚ وَهُوَ بِكُلِّ شَىْءٍ عَلِيمٌۭ <span class="la-num">﴿٢٩﴾</span></p></li><li class="la-row" data-t="2799"><button class="la-t" type="button" onclick="listenSeek(2799)" aria-label="Ka bilow 46:39"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>46:39</span></button><p class="la-text" dir="rtl" lang="ar">وَإِذْ قَالَ رَبُّكَ لِلْمَلَـٰٓئِكَةِ إِنِّى جَاعِلٌۭ فِى ٱلْأَرْضِ خَلِيفَةًۭ ۖ قَالُوٓا۟ أَتَجْعَلُ فِيهَا مَن يُفْسِدُ فِيهَا وَيَسْفِكُ ٱلدِّمَآءَ وَنَحْنُ نُسَبِّحُ بِحَمْدِكَ وَنُقَدِّسُ لَكَ ۖ قَالَ إِنِّىٓ أَعْلَمُ مَا لَا تَعْلَمُونَ <span class="la-num">﴿٣٠﴾</span></p></li><li class="la-row" data-t="2884"><button class="la-t" type="button" onclick="listenSeek(2884)" aria-label="Ka bilow 48:04"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>48:04</span></button><p class="la-text" dir="rtl" lang="ar">وَعَلَّمَ ءَادَمَ ٱلْأَسْمَآءَ كُلَّهَا ثُمَّ عَرَضَهُمْ عَلَى ٱلْمَلَـٰٓئِكَةِ فَقَالَ أَنۢبِـُٔونِى بِأَسْمَآءِ هَـٰٓؤُلَآءِ إِن كُنتُمْ صَـٰدِقِينَ <span class="la-num">﴿٣١﴾</span></p></li><li class="la-row" data-t="2955"><button class="la-t" type="button" onclick="listenSeek(2955)" aria-label="Ka bilow 49:15"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>49:15</span></button><p class="la-text" dir="rtl" lang="ar">قَالُوا۟ سُبْحَـٰنَكَ لَا عِلْمَ لَنَآ إِلَّا مَا عَلَّمْتَنَآ ۖ إِنَّكَ أَنتَ ٱلْعَلِيمُ ٱلْحَكِيمُ <span class="la-num">﴿٣٢﴾</span></p></li><li class="la-row" data-t="2976"><button class="la-t" type="button" onclick="listenSeek(2976)" aria-label="Ka bilow 49:36"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>49:36</span></button><p class="la-text" dir="rtl" lang="ar">قَالَ يَـٰٓـَٔادَمُ أَنۢبِئْهُم بِأَسْمَآئِهِمْ ۖ فَلَمَّآ أَنۢبَأَهُم بِأَسْمَآئِهِمْ قَالَ أَلَمْ أَقُل لَّكُمْ إِنِّىٓ أَعْلَمُ غَيْبَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَأَعْلَمُ مَا تُبْدُونَ وَمَا كُنتُمْ تَكْتُمُونَ <span class="la-num">﴿٣٣﴾</span></p></li><li class="la-row" data-t="3097"><button class="la-t" type="button" onclick="listenSeek(3097)" aria-label="Ka bilow 51:37"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>51:37</span></button><p class="la-text" dir="rtl" lang="ar">وَإِذْ قُلْنَا لِلْمَلَـٰٓئِكَةِ ٱسْجُدُوا۟ لِـَٔادَمَ فَسَجَدُوٓا۟ إِلَّآ إِبْلِيسَ أَبَىٰ وَٱسْتَكْبَرَ وَكَانَ مِنَ ٱلْكَـٰفِرِينَ <span class="la-num">﴿٣٤﴾</span></p></li><li class="la-row" data-t="3165"><button class="la-t" type="button" onclick="listenSeek(3165)" aria-label="Ka bilow 52:45"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>52:45</span></button><p class="la-text" dir="rtl" lang="ar">وَقُلْنَا يَـٰٓـَٔادَمُ ٱسْكُنْ أَنتَ وَزَوْجُكَ ٱلْجَنَّةَ وَكُلَا مِنْهَا رَغَدًا حَيْثُ شِئْتُمَا وَلَا تَقْرَبَا هَـٰذِهِ ٱلشَّجَرَةَ فَتَكُونَا مِنَ ٱلظَّـٰلِمِينَ <span class="la-num">﴿٣٥﴾</span></p></li><li class="la-row" data-t="3278"><button class="la-t" type="button" onclick="listenSeek(3278)" aria-label="Ka bilow 54:38"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>54:38</span></button><p class="la-text" dir="rtl" lang="ar">فَأَزَلَّهُمَا ٱلشَّيْطَـٰنُ عَنْهَا فَأَخْرَجَهُمَا مِمَّا كَانَا فِيهِ ۖ وَقُلْنَا ٱهْبِطُوا۟ بَعْضُكُمْ لِبَعْضٍ عَدُوٌّۭ ۖ وَلَكُمْ فِى ٱلْأَرْضِ مُسْتَقَرٌّۭ وَمَتَـٰعٌ إِلَىٰ حِينٍۢ <span class="la-num">﴿٣٦﴾</span></p></li><li class="la-row" data-t="3471"><button class="la-t" type="button" onclick="listenSeek(3471)" aria-label="Ka bilow 57:51"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>57:51</span></button><p class="la-text" dir="rtl" lang="ar">فَتَلَقَّىٰٓ ءَادَمُ مِن رَّبِّهِۦ كَلِمَـٰتٍۢ فَتَابَ عَلَيْهِ ۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ <span class="la-num">﴿٣٧﴾</span></p></li><li class="la-row" data-t="3543"><button class="la-t" type="button" onclick="listenSeek(3543)" aria-label="Ka bilow 59:03"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>59:03</span></button><p class="la-text" dir="rtl" lang="ar">قُلْنَا ٱهْبِطُوا۟ مِنْهَا جَمِيعًۭا ۖ فَإِمَّا يَأْتِيَنَّكُم مِّنِّى هُدًۭى فَمَن تَبِعَ هُدَاىَ فَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ <span class="la-num">﴿٣٨﴾</span></p></li><li class="la-row" data-t="3607"><button class="la-t" type="button" onclick="listenSeek(3607)" aria-label="Ka bilow 1:00:07"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>1:00:07</span></button><p class="la-text" dir="rtl" lang="ar">وَٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِـَٔايَـٰتِنَآ أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلنَّارِ ۖ هُمْ فِيهَا خَـٰلِدُونَ <span class="la-num">﴿٣٩﴾</span></p></li></ol><p class="la-note" dir="ltr">Taabo waqtiga aayadda si casharku halkaas uga bilaabmo (waqtiyada waxaa lagu hubiyay codka casharka). Qoraalka Qur'aanka: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a>, lama beddelin.</p></div>
     </section>
     <header class="hero" style="border-top-color:#0E9F6E;--k:#0E9F6E">
@@ -925,16 +938,16 @@
     </header>
 
     <nav class="tabs" role="tablist" aria-label="Qaybaha casharka">
-      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-mindmap" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>1. Dulmar</span></button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-somali" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>2. Faahfaahin Soomaali</span></button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-arabic" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>3. الملخص العربي</span></button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-vocab" data-tab="vocab" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="16" height="13" rx="2"/><path d="M7 3h13a2 2 0 0 1 2 2v10"/></svg><span>4. Erayo iyo kaarar (19/22)</span></button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-quiz" data-tab="quiz" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>5. Su'aalo (33)</span></button>
-      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-transcript" data-tab="transcript" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>6. Qoraalka casharka</span></button>
+      <button class="tab-btn active" id="button-mindmap" role="tab" aria-selected="true" aria-controls="tab-mindmap" tabindex="0" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>1. Dulmar</span></button>
+      <button class="tab-btn" id="button-somali" role="tab" aria-selected="false" aria-controls="tab-somali" tabindex="-1" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>2. Faahfaahin Soomaali</span></button>
+      <button class="tab-btn" id="button-arabic" role="tab" aria-selected="false" aria-controls="tab-arabic" tabindex="-1" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>3. الملخص العربي</span></button>
+      <button class="tab-btn" id="button-vocab" role="tab" aria-selected="false" aria-controls="tab-vocab" tabindex="-1" data-tab="vocab" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="16" height="13" rx="2"/><path d="M7 3h13a2 2 0 0 1 2 2v10"/></svg><span>4. Erayo iyo kaarar (19/22)</span></button>
+      <button class="tab-btn" id="button-quiz" role="tab" aria-selected="false" aria-controls="tab-quiz" tabindex="-1" data-tab="quiz" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>5. Su'aalo (33)</span></button>
+      <button class="tab-btn" id="button-transcript" role="tab" aria-selected="false" aria-controls="tab-transcript" tabindex="-1" data-tab="transcript" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>6. Qoraalka casharka</span></button>
     </nav>
 
     <main id="mainContent">
-    <section id="tab-mindmap" class="panel active" role="tabpanel">
+    <section id="tab-mindmap" class="panel active" role="tabpanel" aria-labelledby="button-mindmap" tabindex="0">
       <p class="mm-intro" dir="ltr">Dulmarka casharka: qaybaha waaweyn iyo waxa ku hoos jira. Taabo qayb si aad u furto ama u xirto.</p>
       <div class="mm-search-row">
         <div class="search-box">
@@ -959,7 +972,7 @@
       </div>
     </section>
 
-    <section id="tab-somali" class="panel">
+    <section id="tab-somali" class="panel" role="tabpanel" aria-labelledby="button-somali" tabindex="0">
       <div class="summary-mode-bar">
         <span class="badge mint">Faahfaahin Soomaali ah + xigashooyin Carabi ah</span>
         <button class="ctrl-btn sm split-toggle-btn" id="btnSplitSo" type="button" onclick="toggleSplitSummary()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span>Isbarbardhig</span></button>
@@ -977,7 +990,7 @@
       </div>
     </section>
 
-    <section id="tab-arabic" class="panel">
+    <section id="tab-arabic" class="panel" role="tabpanel" aria-labelledby="button-arabic" tabindex="0">
       <div class="summary-mode-bar">
         <span class="badge gold">الملخص العلمي المعتمد على الكتاب والدرس</span>
         <button class="ctrl-btn sm split-toggle-btn" type="button" onclick="toggleSplitSummary()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span>Isbarbardhig</span></button>
@@ -992,7 +1005,7 @@
       <article class="card study-sec" dir="rtl" data-sec-idx="0"><div class="card-head"><h3>فضل السورة</h3><div class="card-head-right"><span class="badge"><bdi dir="ltr">⏱ 00:23–05:09</bdi></span></div></div><ul class="clean-list ar-body"><li>أطول سور القرآن (٢٨٦ آية)، وفيها آية الكرسي وأطول آية: آية الدَّين.</li><li>تطرد الشيطان من البيت، وتنزل الملائكة لقراءتها، وتحاجّ مع آل عمران عن أهلها العاملين بها، ولا تستطيعها البطلة (السحرة).</li></ul></article><article class="card study-sec" dir="rtl" data-sec-idx="1"><div class="card-head"><h3>أصناف الناس</h3><div class="card-head-right"><span class="badge">البقرة ١–٢٠</span></div></div><ul class="clean-list ar-body"><li>خمس آيات في المؤمنين، وآيتان في الكافرين، وثلاث عشرة في المنافقين لشدة خطرهم.</li><li>«على» في ﴿عَلَى هُدًى﴾ للاستعلاء والتمكن، و﴿أُولَئِكَ هُمُ الْمُفْلِحُونَ﴾ يفيد الحصر بتعريف الطرفين وضمير الفصل.</li><li>«مِن» في ﴿وَمِمَّا رَزَقْنَاهُمْ﴾ للتبعيض، و«مَن» في ﴿وَمِنَ النَّاسِ مَنْ﴾ موصول مشترك.</li><li>النفاق: إظهار الخير وإبطان الشر، ومثلاه: الناري والمائي، و«أو» بينهما مانعة خلو لا مانعة جمع.</li></ul></article><article class="card study-sec" dir="rtl" data-sec-idx="2"><div class="card-head"><h3>الدعوة والتحدي</h3><div class="card-head-right"><span class="badge">البقرة ٢١–٢٩</span></div></div><ul class="clean-list ar-body"><li>أول نداء عام بالعبادة، مع أدلة الربوبية، والنهي عن اتخاذ الأنداد.</li><li>التحدي بسورة، و«لن» حرف نفي ونصب واستقبال، وذكر الشيخ أنها تفيد التأبيد غالبًا، ودوام النفي هنا مفهوم من سياق التحدي، و«لم» حرف نفي وجزم وقلب.</li><li>الوَقود: ما يوقد به، والوُقود: الاشتعال.</li><li>ضرب المثل بالبعوضة يهدي المؤمنين ويضل الفاسقين.</li></ul></article><article class="card study-sec" dir="rtl" data-sec-idx="3"><div class="card-head"><h3>قصة آدم</h3><div class="card-head-right"><span class="badge">البقرة ٣٠–٣٩</span></div></div><ul class="clean-list ar-body"><li>استخلاف آدم، وتعليمه الأسماء كلها، وعجز الملائكة وأدبهم: ﴿لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا﴾.</li><li>إبليس من الجن [الكهف: ٥٠]، أبى واستكبر وقاس في مقابلة النص.</li><li>توكيد الضمير المستتر بـ«أنت» ليحسن العطف في ﴿اسْكُنْ أَنْتَ وَزَوْجُكَ﴾.</li><li>الكلمات التي تلقاها آدم: ﴿رَبَّنَا ظَلَمْنَا أَنْفُسَنَا﴾، والقاعدة: من اتبع الهدى فلا خوف عليه ولا حزن.</li></ul></article>
     </section>
 
-    <section id="tab-vocab" class="panel">
+    <section id="tab-vocab" class="panel" role="tabpanel" aria-labelledby="button-vocab" tabindex="0">
       <div class="card">
         <div class="fc-toolbar">
           <div>
@@ -1052,14 +1065,14 @@
       </div>
     </section>
 
-    <section id="tab-quiz" class="panel">
+    <section id="tab-quiz" class="panel" role="tabpanel" aria-labelledby="button-quiz" tabindex="0">
       <div class="score-bar">
         <div>
           <strong>Natiijada:</strong> <span id="quizScore">0</span> sax / <span id="quizAnswered">0</span> la jawaabay
           <span class="badge mint" id="quizAccBadge" style="margin-inline-start:8px;">0%</span>
           <span class="quiz-left" id="quizLeft" style="margin-inline-start:8px;color:var(--muted);font-size:0.86rem;">33 aan laga jawaabin</span>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <div class="quiz-filters">
           <button class="ctrl-btn sm active" data-qfilter="all" onclick="setQuizFilter('all', this)" type="button">Dhammaan (33)</button>
           <button class="ctrl-btn sm" data-qfilter="telegram" onclick="setQuizFilter('telegram', this)" type="button">تمارين رسمية</button>
           <button class="ctrl-btn sm" data-qfilter="ai_exam_prep" onclick="setQuizFilter('ai_exam_prep', this)" type="button">Diyaarin</button>
@@ -1069,10 +1082,10 @@
           <button class="ctrl-btn sm" type="button" onclick="resetQuizzes()">Soo bilow</button>
         </div>
       </div>
-      <div id="quizContainer" aria-live="polite"></div>
+      <div id="quizContainer"></div>
     </section>
 
-    <section id="tab-transcript" class="panel">
+    <section id="tab-transcript" class="panel" role="tabpanel" aria-labelledby="button-transcript" tabindex="0">
       <div class="card" style="padding:14px 16px;">
         <div class="mm-toolbar" style="margin-bottom:0;">
           <div class="search-box" style="flex:1 1 240px;">
@@ -1094,15 +1107,30 @@
   </div>
 
   <nav class="mobile-dock" aria-label="Qaybaha casharka">
-    <button class="dock-btn active" data-tab="mindmap" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>Dulmar</span></button>
-    <button class="dock-btn" data-tab="somali" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Soomaali</span></button>
-    <button class="dock-btn" data-tab="arabic" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>عربي</span></button>
-    <button class="dock-btn" data-tab="vocab" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="16" height="13" rx="2"/><path d="M7 3h13a2 2 0 0 1 2 2v10"/></svg><span>Kaarar</span></button>
-    <button class="dock-btn" data-tab="quiz" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Su'aalo</span></button>
-    <button class="dock-btn" data-tab="transcript" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>Qoraal</span></button>
+    <button class="dock-btn active" data-tab="mindmap" aria-controls="tab-mindmap" aria-pressed="true" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.7 7.5m7.8 3 2.8-3m-7.8 6-2.8 3m7.8-3 2.8 3"/></svg><span>Dulmar</span></button>
+    <button class="dock-btn" data-tab="somali" aria-controls="tab-somali" aria-pressed="false" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Soomaali</span></button>
+    <button class="dock-btn" data-tab="arabic" aria-controls="tab-arabic" aria-pressed="false" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>عربي</span></button>
+    <button class="dock-btn" data-tab="vocab" aria-controls="tab-vocab" aria-pressed="false" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="16" height="13" rx="2"/><path d="M7 3h13a2 2 0 0 1 2 2v10"/></svg><span>Kaarar</span></button>
+    <button class="dock-btn" data-tab="quiz" aria-controls="tab-quiz" aria-pressed="false" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Su'aalo</span></button>
+    <button class="dock-btn" data-tab="transcript" aria-controls="tab-transcript" aria-pressed="false" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>Qoraal</span></button>
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  
+  <script>
+    function foldSearch(text, fullAlif) {
+      let t = String(text || "").toLowerCase().replace(/\u0649\u0670/g, "\u064A");
+      t = fullAlif ? t.replace(/\u0648\u0670|\u0670/g, "\u0627") : t.replace(/\u0670/g, "");
+      return t.replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640]/g, "")
+        .replace(/\u0621\u0627/g, "\u0627").replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627")
+        .replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647").trim();
+    }
+    function searchHit(text, query) {
+      const q = foldSearch(query, false);
+      return !q || foldSearch(text, false).includes(q) || foldSearch(text, true).includes(foldSearch(query, true));
+    }
+  </script>
 
   <script>
     const LESSON_ID = "L07";
@@ -1178,43 +1206,134 @@
     }
 
     /* ===== Dhageyso: YouTube player + the lesson's ayat, highlighted as the Sheikh reaches them ===== */
-    let ytListen = null, listenTimer = null, listenNow = -1;
+    const listenVideoId = document.getElementById("ytListen")?.dataset.yt;
+    let ytListen = null, listenTimer = null, listenPlaybackCheck = null;
+    let listenReady = false, listenFailed = false, pendingListenSeek = null;
+    function setListenStatus(message) {
+      const status = document.getElementById("listenStatus");
+      status.textContent = message;
+      status.hidden = !message;
+    }
     function openListen() {
       const panel = document.getElementById("listenPanel");
       if (!panel) return;
-      panel.hidden = false;
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (panel.hidden) {
+        panel.hidden = false;
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       if (!document.getElementById("amiriQuranFont")) {
         const l = document.createElement("link");
         l.id = "amiriQuranFont"; l.rel = "stylesheet";
         l.href = "https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap";
         document.head.appendChild(l);
       }
-      if (ytListen) return;
+      if (ytListen || document.getElementById("listenEmbedScript")) return;
       const make = () => {
         const el = document.getElementById("ytListen");
+        const playerVars = { playsinline: 1, rel: 0 };
+        if (location.protocol.startsWith("http")) playerVars.origin = location.origin;
         ytListen = new YT.Player(el, {
-          videoId: el.dataset.yt, host: "https://www.youtube-nocookie.com",
-          playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
-          events: { onStateChange: (e) => { if (e.data === 1) startListenTimer(); } }
+          videoId: listenVideoId, host: "https://www.youtube-nocookie.com", playerVars,
+          events: {
+            onReady: () => {
+              listenReady = true;
+              setListenStatus("");
+              const sec = pendingListenSeek;
+              pendingListenSeek = null;
+              if (sec !== null && !panel.hidden) listenSeek(sec);
+            },
+            onStateChange: (e) => {
+              if (e.data === 1 && !panel.hidden) {
+                listenFailed = false;
+                setListenStatus("");
+                startListenTimer();
+              } else {
+                clearInterval(listenTimer);
+                listenTimer = null;
+              }
+            },
+            onError: showListenFallback,
+            onAutoplayBlocked: () => setListenStatus("Taabo ▶ gudaha muuqaalka si aad u sii waddo.")
+          }
         });
       };
       if (window.YT && window.YT.Player) make();
       else {
+        listenFailed = false;
         window.onYouTubeIframeAPIReady = make;
         const sc = document.createElement("script");
+        sc.id = "listenEmbedScript";
         sc.src = "https://www.youtube.com/iframe_api";
+        sc.onerror = () => {
+          sc.remove();
+          showListenFallback();
+        };
         document.head.appendChild(sc);
       }
     }
+    function showListenFallback() {
+      listenFailed = true;
+      pendingListenSeek = null;
+      clearTimeout(listenPlaybackCheck);
+      setListenStatus("Muuqaalku halkan kama furmin. Taabo «Muuqaalka fur».");
+    }
     function closeListen() {
       const panel = document.getElementById("listenPanel");
-      if (ytListen && ytListen.pauseVideo) ytListen.pauseVideo();
+      pendingListenSeek = null;
+      clearTimeout(listenPlaybackCheck);
+      clearInterval(listenTimer);
+      listenTimer = null;
+      if (listenReady) ytListen.pauseVideo();
       if (panel) panel.hidden = true;
     }
     function listenSeek(sec) {
-      if (!ytListen || !ytListen.seekTo) { openListen(); setTimeout(() => listenSeek(sec), 1200); return; }
-      ytListen.seekTo(sec, true); ytListen.playVideo();
+      const panel = document.getElementById("listenPanel");
+      const fallback = panel.querySelector(".listen-yt");
+      if (fallback) {
+        const url = new URL(fallback.href);
+        url.searchParams.set("t", sec + "s");
+        fallback.href = url.href;
+      }
+      if (listenFailed) {
+        showListenFallback();
+        return;
+      }
+      if (!listenReady) {
+        pendingListenSeek = sec;
+        setListenStatus("Muuqaalka ayaa furmaya…");
+        openListen();
+        return;
+      }
+      const state = ytListen.getPlayerState();
+      if (state === -1 || state === 5) {
+        ytListen.loadVideoById({ videoId: listenVideoId, startSeconds: sec });
+      } else {
+        ytListen.seekTo(sec, true);
+        ytListen.playVideo();
+      }
+      clearTimeout(listenPlaybackCheck);
+      const deadline = Date.now() + 12000;
+      let retried = false;
+      function verifyPlayback() {
+        if (ytListen.getPlayerState() === 1) {
+          if (Math.abs(ytListen.getCurrentTime() - sec) <= 5) {
+            setListenStatus("");
+            startListenTimer();
+            return;
+          }
+          // The player can start from zero after reporting the requested time while cued.
+          if (!retried) {
+            retried = true;
+            ytListen.seekTo(sec, true);
+          }
+        }
+        if (Date.now() < deadline) {
+          listenPlaybackCheck = setTimeout(verifyPlayback, 300);
+        } else if (!document.getElementById("listenStatus").textContent) {
+          setListenStatus("Haddii muuqaalku waqtigii la rabay u boodi waayo, taabo «Muuqaalka fur».");
+        }
+      }
+      listenPlaybackCheck = setTimeout(verifyPlayback, 900);
     }
     /* Follow the video. The current ayah is lit; the next one gets a dashed outline LEAD seconds before its
        time (more for «≈» estimates, which often run late), and the pair is kept in the middle of the free
@@ -1259,7 +1378,7 @@
         if (key !== listenKey) {
           rows.forEach((r, i) => { r.classList.toggle("now", i === idx); r.classList.toggle("next", i === nxt); });
           centerListenRows(idx >= 0 ? rows[idx] : null, nxt >= 0 ? rows[nxt] : null);
-          listenKey = key; listenNow = idx;
+          listenKey = key;
         }
       }, 1000);
     }
@@ -1308,7 +1427,12 @@
       document.querySelectorAll("[data-tab]").forEach(b => {
         const active = b.dataset.tab === tabName;
         b.classList.toggle("active", active);
-        if (b.getAttribute("role") === "tab") b.setAttribute("aria-selected", active ? "true" : "false");
+        if (b.getAttribute("role") === "tab") {
+          b.setAttribute("aria-selected", String(active));
+          b.tabIndex = active ? 0 : -1;
+        } else {
+          b.setAttribute("aria-pressed", String(active));
+        }
       });
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       const panel = document.getElementById("tab-" + tabName);
@@ -1320,6 +1444,19 @@
     }
     document.querySelectorAll("[data-tab]").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    const desktopTabs = Array.from(document.querySelectorAll(".tabs [role='tab']"));
+    document.querySelector(".tabs").addEventListener("keydown", e => {
+      const current = desktopTabs.indexOf(e.target);
+      if (current === -1 || e.altKey || e.ctrlKey || e.metaKey) return;
+      const steps = { ArrowLeft: -1, ArrowRight: 1 };
+      const target = e.key === "Home" ? 0 : e.key === "End" ? desktopTabs.length - 1 :
+        e.key in steps ? (current + steps[e.key] + desktopTabs.length) % desktopTabs.length : -1;
+      if (target === -1) return;
+      e.preventDefault();
+      switchTab(desktopTabs[target].dataset.tab);
+      desktopTabs[target].focus();
     });
 
     /* ===== Hero Mastery Telemetry ===== */
@@ -1394,7 +1531,7 @@
       applyMindFilters();
     }
     function filterMindMap(val) {
-      mmSearchQuery = (val || "").trim().toLowerCase();
+      mmSearchQuery = (val || "").trim();
       applyMindFilters();
     }
     function applyMindFilters() {
@@ -1404,11 +1541,11 @@
       items.forEach(el => el.classList.remove("mm-hit", "mm-dim"));
       document.querySelectorAll("#mmOutlineWrap .mm-branch").forEach(br => {
         let branchHit = false;
-        const selfText = (br.querySelector(".mm-branch-head")?.textContent || "").toLowerCase();
-        const selfOk = (!mmSearchQuery || selfText.includes(mmSearchQuery)) && (!mmKindFilter || br.dataset.kind === mmKindFilter);
+        const selfText = br.querySelector(".mm-branch-head")?.textContent || "";
+        const selfOk = searchHit(selfText, mmSearchQuery) && (!mmKindFilter || br.dataset.kind === mmKindFilter);
         br.querySelectorAll(".mm-leaf").forEach(leaf => {
-          const own = Array.from(leaf.children).filter(c => !c.classList.contains("mm-subleaves")).map(c => c.textContent).join(" ").toLowerCase();
-          const ok = (!mmSearchQuery || own.includes(mmSearchQuery)) && (!mmKindFilter || leaf.dataset.kind === mmKindFilter);
+          const own = Array.from(leaf.children).filter(c => !c.classList.contains("mm-subleaves")).map(c => c.textContent).join(" ");
+          const ok = searchHit(own, mmSearchQuery) && (!mmKindFilter || leaf.dataset.kind === mmKindFilter);
           if (active && ok) { leaf.classList.add("mm-hit"); matchCount += 1; branchHit = true; }
           else if (active) leaf.classList.add("mm-dim");
         });
@@ -1418,7 +1555,7 @@
       });
       const badge = document.getElementById("mmSearchCount");
       badge.style.display = active ? "inline-flex" : "none";
-      badge.textContent = `${matchCount} match${matchCount === 1 ? "" : "es"}`;
+      badge.textContent = matchCount + " natiijo";
     }
 
     /* ===== Active-Recall Flashcards & Vocab ===== */
@@ -1520,9 +1657,8 @@
     renderCard();
 
     function filterVocab(q) {
-      const term = q.toLowerCase();
       document.querySelectorAll("#vocabTable tbody tr").forEach(tr => {
-        tr.style.display = tr.textContent.toLowerCase().includes(term) ? "" : "none";
+        tr.style.display = searchHit(tr.textContent, q) ? "" : "none";
       });
     }
     function toggleVocabBlur(col, btn) {
@@ -1637,6 +1773,9 @@
         optsDiv.className = "quiz-opts";
         const expDiv = document.createElement("div");
         expDiv.className = "quiz-exp";
+        const feedback = document.createElement("p");
+        feedback.className = "quiz-feedback";
+        feedback.setAttribute("role", "status");
 
         function showState(chosenIdx) {
           const buttons = optsDiv.querySelectorAll(".opt-btn");
@@ -1653,6 +1792,9 @@
               if (mark) mark.textContent = "✕";
             }
           });
+          const correct = chosenIdx === q.correct_index;
+          feedback.textContent = correct ? "✓ Waa sax" : "✕ Waa qalad. Jawaabta saxda ah waa tan ✓ leh.";
+          feedback.dataset.result = correct ? "correct" : "wrong";
           const arExp = q.explanation_ar ? `<div dir="rtl" class="ar-body">${q.explanation_ar}</div>` : "";
           const soExp = q.explanation_so ? `<div dir="ltr" style="color:var(--muted);margin-top:6px;">${q.explanation_so}</div>` : "";
           if (arExp || soExp) {
@@ -1685,6 +1827,7 @@
           optsDiv.appendChild(btn);
         });
         card.appendChild(optsDiv);
+        card.appendChild(feedback);
         card.appendChild(expDiv);
         if (quizAnswers[qi] !== undefined && quizFilter !== "missed") {
           showState(quizAnswers[qi]);
@@ -1741,9 +1884,9 @@
       filterTranscript();
     }
     function filterTranscript() {
-      const q = (document.getElementById("segSearch").value || "").toLowerCase();
+      const q = document.getElementById("segSearch").value.trim();
       document.querySelectorAll(".seg-card").forEach(card => {
-        const textOk = !q || card.textContent.toLowerCase().includes(q);
+        const textOk = searchHit(card.textContent, q);
         const bmOk = !segBmOnly || !!segBookmarks[card.dataset.seg];
         card.style.display = (textOk && bmOk) ? "" : "none";
       });
@@ -1752,29 +1895,46 @@
 
     /* ===== Global Keyboard Shortcuts ===== */
     document.addEventListener("keydown", e => {
-      const tag = (e.target && e.target.tagName) || "";
-      if (tag === "INPUT" || tag === "TEXTAREA") {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target.closest("input, textarea, select, [contenteditable]")) {
         if (e.key === "Escape") e.target.blur();
         return;
       }
+      const active = document.querySelector(".panel.active");
+      if (active?.id === "tab-quiz" && quizFocusMode && /^[1-6]$/.test(e.key)) {
+        const option = active.querySelectorAll(".opt-btn")[Number(e.key) - 1];
+        if (option) {
+          e.preventDefault();
+          option.focus();
+          option.click();
+        }
+        return;
+      }
       const tabMap = { "1": "mindmap", "2": "somali", "3": "arabic", "4": "vocab", "5": "quiz", "6": "transcript" };
-      if (tabMap[e.key]) { switchTab(tabMap[e.key]); return; }
+      if (tabMap[e.key]) {
+        switchTab(tabMap[e.key]);
+        document.querySelector(".panel.active").focus({ preventScroll: true });
+        return;
+      }
       if (e.key === "/") {
-        e.preventDefault();
-        const activePanel = document.querySelector(".panel.active");
-        const inp = activePanel && activePanel.querySelector("input[type='search']");
-        if (inp) inp.focus();
+        const input = active?.querySelector("input[type='search']");
+        if (input) {
+          e.preventDefault();
+          input.focus();
+        }
       }
-      if (document.getElementById("tab-vocab").classList.contains("active")) {
-        if (e.code === "Space") { e.preventDefault(); flipCard(); }
-        if (e.key === "ArrowRight") fcMove(1);
-        if (e.key === "ArrowLeft") fcMove(-1);
-      }
-      if (document.getElementById("tab-quiz").classList.contains("active") && quizFocusMode) {
-        const n = parseInt(e.key, 10);
-        if (n >= 1 && n <= 6) {
-          const opts = document.querySelectorAll("#quizContainer .opt-btn");
-          if (opts[n - 1]) opts[n - 1].click();
+      const reviewingCards = active?.id === "tab-vocab";
+      const onCard = e.target.id === "fcStage";
+      if (reviewingCards) {
+        // Space on a focused button must press that button, so it flips only from the card or the page itself.
+        const onPage = onCard || e.target === document.body || e.target === active;
+        if ((onPage && e.code === "Space") || (onCard && e.key === "Enter")) {
+          e.preventDefault();
+          if (!e.repeat) flipCard();
+        }
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          fcMove(e.key === "ArrowRight" ? 1 : -1);
         }
       }
     });
