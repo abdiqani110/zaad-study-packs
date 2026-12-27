@@ -25,7 +25,7 @@ Casharku wuxuu isku xirayaa saddex arrimood: sidii waxyiga loo beddelay ama loo 
 ✅ Qisada Yahuudda waa muraayad: cudurradooda — beddelidda kitaabka, nifaaqa, kibirka, xasadka — yaanay ummaddan ku dhicin.
 ✅ «أماني» (rajo camal la'aan) waa la diiday; «رجاء» (rajo camal leh) waa la ogol yahay.
 ✅ Beddelidda lafdiga iyo beddelidda macnaha waa isku xukun.
-✅ ﴿وَأَحَاطَتْ بِهِ خَطِيئَتُهُ﴾ = gaalnimo (Ahlus-Sunnah); Khawaarijtu waxay ka dhigeen dembi-gale kasta.
+✅ ﴿وَأَحَاطَتْ بِهِ خَطِيئَتُهُ﴾ = gaalnimo (Ahlus-Sunnah); Khawaarijtu waxay ka dhigeen dambi-gale kasta.
 ✅ Ballanta 83: towxiid, waalid, xigto, agoon, masaakiin, hadal wanaagsan, salaad, zako — usuul aan la nasakhin.
 
 ---
