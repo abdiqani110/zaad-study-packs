@@ -2,7 +2,7 @@
 🎙️ Sheikh Maxamed Sheekh Cumar Dirir
 
 ### الملخص العربي
-تفسير الآيات ١١١–١٤٥ من سورة آل عمران: وعد الله أن أعداء المؤمنين لا يضرونهم إلا أذى، وذلة من كفر من أهل الكتاب وثناء القرآن على من آمن منهم، وخيبة ما ينفقه الكفار، والنهي عن اتخاذ البطانة من غير المؤمنين، ثم غزوة أحد ودروسها: الطائفتان، ونصر بدر، والإمداد بالملائكة، وأن الأمر كله لله، والنهي عن الربا، وصفات المتقين، ومداولة الأيام، وأن الدين باقٍ بعد موت النبي ﷺ.
+تفسير الآيات ١١١–١٤٥ من سورة آل عمران: وعد الله أن من عادى المؤمنين من أهل الكتاب لا يضرونهم إلا أذى، وذلة من كفر من أهل الكتاب وثناء القرآن على من آمن منهم، وخيبة ما ينفقه الكفار، والنهي عن اتخاذ البطانة من غير المؤمنين، ثم غزوة أحد ودروسها: الطائفتان، ونصر بدر، والإمداد بالملائكة، وأن الأمر كله لله، والنهي عن الربا، وصفات المتقين، ومداولة الأيام، وأن الدين باقٍ بعد موت النبي ﷺ.
 
 ▪️ **وعد الله: لن يضروكم إلا أذى**
   - الأذى هنا: الكذب والسبّ وتشويه الصورة.
@@ -22,11 +22,11 @@
 ### Fahamka Guud (Af-Soomaali) — Casharka 17aad ee Tafsiirka: Suuratu Aal Cimraan, aayadaha 111–145 (xaaladda Ahlul Kitaabka, saaxiibka hoose, dagaalkii Uxud, gargaarka malaa'igta, ribada, sifooyinka muttaqiinta iyo wareejinta maalmaha)
 Casharkii hore wuxuu ku dhammaaday in ummaddani tahay tan ugu khayr badan (110). Casharkani wuxuu ka jawaabayaa su'aal ka dhalata: haddii ay sidaas tahay, maxaa loo dhibayaa, maxaase loo jabiyaa mararka qaar? Wuxuu leeyahay laba qaybood: garashada cadowga (111–120), iyo Uxud oo tusaale nool ah (121–145).
 
-✅ Dhibka cadowgu ma dhaafo af-xumo haddii mu'miniintu Alle la jirto.
+✅ Aayadda 111: dhibka Ahlul Kitaabka ma dhaafo af-xumo haddii mu'miniintu Alle la jirto.
 ✅ «الْمَسْكَنَة» waa faqri qalbiga ah, xataa haddii xoolo la haysto.
 ✅ Caddaalad: Ahlul Kitaabku isku mid ma aha; koodii islaamay waa la ammaanay.
 ✅ Camal aan iimaan lahayn waa beer dabayl qabow («صِرّ») baabi'isay.
-✅ «بِطَانَة» waa saaxiibka sirta; cid aan muslim ahayn lagama dhigto.
+✅ «بِطَانَة» waa saaxiibka sirta; cid aan muslim ahayn lagama dhigto, caddaaladse waa loogu dhaqmaa.
 
 ---
 
