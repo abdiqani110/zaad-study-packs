@@ -2,7 +2,7 @@
 🎙️ Sheikh Maxamed Sheekh Cumar Dirir
 
 ### الملخص العربي
-يتناول الدرس الثالث والأخير من كتاب «علوم القرآن» ثلاثة مباحث ختامية: إعجاز القرآن الكريم ومراتب التحدي وإبطال مذهب الصَّرفة، ثم بديع تناسق الآيات والسور، وتُختتم السلسلة بخاتمة في وجوب الاستغناء بالقرآن الكريم عن العلوم الوضعية والفلسفات المستوردة.
+يتناول الدرس الثالث والأخير من كتاب «علوم القرآن» ثلاثة مباحث ختامية: إعجاز القرآن الكريم ومراتب التحدي وإبطال مذهب الصَّرفة، ثم بديع تناسق الآيات والسور، وتُختتم السلسلة بخاتمة في الاستغناء بهداية القرآن الكريم والتحذير من إخضاع تفسيره لمنطق أرسطو والنظريات المستوردة المتغيرة.
 
 ▪️ **إعجاز القرآن الكريم ومراتب التحدي**
   - تدرّج التحدي ثلاث مراتب: بحديث مثله [الطور: ٣٤]، ثم بعشر سور مفتريات [هود: ١٣]، ثم بسورة واحدة [يونس: ٣٨، البقرة: ٢٣]؛ فلما عجزوا مع كثرة الخطباء والبلغاء وتوافر الدواعي «نادى عليهم بإظهار العجز» بقوله: ﴿قُلْ لَئِنِ اجْتَمَعَتِ الْإِنْسُ وَالْجِنُّ...﴾ [الإسراء: ٨٨].
@@ -11,15 +11,15 @@
   - القرآن متّسق اتساقًا كاملاً في آياته وسوره، فكل آية تنسجم مع ما قبلها وما بعدها، وكل سورة ترتبط بما قبلها وما بعدها.
   - نقل شهادة المفسّر شهباز الإصلاحي: «أن الناس يسألون ما يستدلون به على وجود النظم في القرآن، أما أنا فأشاهده بعيني».
 ▪️ **الخاتمة في الاستغناء بالقرآن الكريم**
-  - التحذير من محاولة ربط القرآن بالعلوم الوضعية المستوردة ومنطق أرسطو والعقل الغربي مما فتح أبواب الشكوك والشبهات.
-  - الاستدلال بقوله تعالى: ﴿أَوَلَمْ يَكْفِهِمْ أَنَّا أَنْزَلْنَا عَلَيْكَ الْكِتَابَ يُتْلَى عَلَيْهِمْ﴾ وأثر الكتف عند الدارمي عن يحيى بن جعدة.
+  - التحذير من إخضاع القرآن في تفسيره للعلوم الوضعية المستوردة ومنطق أرسطو والعقل الغربي مما فتح أبواب الشكوك والشبهات.
+  - الاستدلال بقوله تعالى: ﴿أَوَلَمْ يَكْفِهِمْ أَنَّا أَنْزَلْنَا عَلَيْكَ الْكِتَابَ يُتْلَى عَلَيْهِمْ﴾ وخبر الكتف عند الدارمي عن التابعي يحيى بن جعدة مرسلًا.
 
 ---
 
 ### Fahamka Guud (Af-Soomaali) — Mucjisada Qur'aanka, Isku xirnaanta Aayadaha iyo Suuradaha, iyo Ku filnaanshaha Qur'aanka
 Casharkan saddexaad ee 'Culuumul Qur'aan' (ee lagu soo afjaray kitaabka 1aad) wuxuu Sheekh Maxamed Sheekh Cumar Dirir ku sharxayaa saddex mabxath oo waaweyn:
 
-✅ Loollanku wuxuu ahaa saddex heer (dhan → 10 suuradood → 1 suurad); Al-Israa 88 waa ku dhawaaqidda daalkooda ee kaddib.
+✅ Loollanku wuxuu ahaa saddex heer (dhan → 10 suuradood → 1 suurad); Al-Israa 88 waa ku dhawaaqidda awood-la'aantooda ee kaddib.
 ✅ Mucjisada Qur'aanku waa nidaamkiisa, saxnaanta macnihiisa, iyo fasaaxadda joogtada ah (Ibnu Cadiyah) — ma aha aragtida baadilka ah ee «الصَّرْفة».
 ✅ Tanaasuqa aayadaha iyo suuradaha waa cilmi qurux badan oo mufassirku u baahan yahay, laakiin waa in aan lagu kalliifin (من دون تكلف).
 ✅ Qur'aanka waa in lagu kaaftoomo («يستغني به عن غيره من الكتب»), lagana dhigin mid la jaanqaada mantiqa Aristotle ama cilmiga isbeddela.
