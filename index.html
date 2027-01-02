@@ -196,7 +196,7 @@
     summary.week-head::after { content: "+"; color: var(--mint); font-size: 1.3rem; line-height: 1; }
     .week-row[open] > summary.week-head::after { content: "−"; }
     .week-row:not([open]) { margin-bottom: 4px; }
-    summary.week-head { min-height: 48px; align-items: center; cursor: pointer; font-weight: 700; }
+    summary.week-head { flex-wrap: nowrap; white-space: nowrap; min-height: 48px; align-items: center; cursor: pointer; font-weight: 700; }
     .week-head bdi { font-family: "IBM Plex Sans Arabic", sans-serif; color: var(--muted); font-weight: 600; }
     .week-span { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
     .week-count { margin-inline-start: auto; font-size: 0.8rem; font-weight: 700; color: var(--mint); }
@@ -530,7 +530,11 @@
       document.getElementById("nameEdit").hidden = !nm || nameEditing;
       Object.keys(weeks).forEach(w => {
         const el = document.querySelector(`[data-week-count="${w}"]`);
-        if (el) el.textContent = `${weeks[w].filter(x => x.done).length}/${weeks[w].length} la dhammeeyay`;
+        if (el) {
+          const n = weeks[w].filter(x => x.done).length, all = weeks[w].length;
+          el.textContent = `${n}/${all}` + (n === all ? " ✓" : "");   // short, so the row stays on one line on a phone
+          el.setAttribute("aria-label", `${n}/${all} la dhammeeyay`);
+        }
       });
       const next = SCHEDULE.find(it => it.date > today);
       const firstBehind = SCHEDULE.find(it => it.date <= today && !zGetDone(it.lesson_id));
