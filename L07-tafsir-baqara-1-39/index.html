@@ -1079,7 +1079,7 @@
         <div class="quiz-filters">
           <button class="ctrl-btn sm active" data-qfilter="all" onclick="setQuizFilter('all', this)" type="button">Dhammaan (33)</button>
           <button class="ctrl-btn sm" data-qfilter="telegram" onclick="setQuizFilter('telegram', this)" type="button">تمارين رسمية</button>
-          <button class="ctrl-btn sm" data-qfilter="ai_exam_prep" onclick="setQuizFilter('ai_exam_prep', this)" type="button">Diyaarin</button>
+          <button class="ctrl-btn sm" data-qfilter="ai_exam_prep" onclick="setQuizFilter('ai_exam_prep', this)" type="button">Su'aalo dheeraad ah</button>
           <button class="ctrl-btn sm" data-qfilter="unanswered" onclick="setQuizFilter('unanswered', this)" type="button">Aan laga jawaabin</button>
           <button class="ctrl-btn sm" data-qfilter="missed" onclick="setQuizFilter('missed', this)" type="button">Kuwa aad geftay</button>
           <button class="ctrl-btn sm" id="btnQuizFocus" onclick="toggleQuizFocus()" type="button">Imtixaan (mid-mid)</button>
@@ -1728,7 +1728,7 @@
         metaRow.dir = "rtl";  // badges start on the same (right) edge as the Arabic question
         const srcBadge = document.createElement("span");
         srcBadge.className = "badge " + ((q.source || "telegram") === "telegram" ? "mint" : "gold");
-        srcBadge.textContent = (q.source || "telegram") === "telegram" ? "تمارين رسمية" : "Diyaarin";
+        srcBadge.textContent = (q.source || "telegram") === "telegram" ? "تمارين رسمية" : "Su'aalo dheeraad ah";
         srcBadge.dir = "ltr";
         metaRow.appendChild(srcBadge);
         if (q.question_type) {
