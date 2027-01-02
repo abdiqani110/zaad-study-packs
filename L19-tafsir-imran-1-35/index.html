@@ -622,6 +622,10 @@
       max-width: 58ch;
     }
     .fc-stage.flipped .fc-back { display: block; }
+    #fcBackSo { font-size: 0.98rem; }
+    .fc-back > :first-child { color: var(--mint); font-weight: 700; }
+    .fc-back > :last-child { color: var(--text); margin-top: 8px; }
+    .fc-back > #fcBackSo:first-child { font-size: 1.15rem; }
     .fc-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
     .fc-rate-row {
       display: flex;
@@ -1017,18 +1021,18 @@
             <button class="ctrl-btn sm active" data-fcfilter="all" type="button" onclick="setFcFilter('all', this)">Dhammaan (27)</button>
             <button class="ctrl-btn sm" data-fcfilter="due" type="button" onclick="setFcFilter('due', this)">Dib u eeg</button>
             <button class="ctrl-btn sm" type="button" onclick="shuffleFlashcards()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span>Isku qas</span></button>
-            <button class="ctrl-btn sm" id="btnFcDir" type="button" onclick="toggleFcDir()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><span>Soomaaliga hor mari</span></button>
+            <button class="ctrl-btn sm" id="btnFcDir" type="button" onclick="toggleFcDir()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><span>Jawaabta Soomaaliga hor mari</span></button>
             <a class="ctrl-btn sm" href="flashcards.apkg" download onclick="zTrack('anki-' + LESSON_ID)" title="Kaararka ku dejiso barnaamijka Anki"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Kaararka soo deji</span></a>
           </div>
           <span class="badge gold" id="fcMasteredBadge">La xafiday: 0</span>
         </div>
         <div class="fc-progress-track"><div class="fc-progress-fill" id="fcMasteryBar"></div></div>
         <div class="fc-stage" id="fcStage" tabindex="0" role="button" aria-label="Kaarka xusuusta: taabo si aad u rogto" onclick="flipCard()">
-          <span class="fc-dir-pill" id="fcDirPill">Carabiga ka bilow</span>
+          <span class="fc-dir-pill">Su'aal</span>
           <div class="fc-front ar-body" dir="rtl" id="fcFront">Taabo si aad u bilowdo</div>
           <div class="fc-back" id="fcBack">
-            <div class="ar-body" dir="rtl" id="fcBackAr" style="color:var(--mint);font-weight:700;"></div>
-            <div dir="ltr" id="fcBackSo" style="color:var(--text);margin-top:8px;font-size:0.98rem;"></div>
+            <div class="ar-body" dir="rtl" id="fcBackAr"></div>
+            <div dir="ltr" id="fcBackSo"></div>
           </div>
         </div>
         <div class="fc-controls">
@@ -1559,7 +1563,7 @@
     /* ===== Active-Recall Flashcards & Vocab ===== */
     let fcOrder = FLASHCARDS.map((_, i) => i);
     let fcFilter = "all";
-    let fcReverse = false;
+    let fcSoFirst = false; // order of the two answers only: the question is always the front of the card
     let fcPos = 0;
 
     function getFilteredCards() {
@@ -1580,7 +1584,6 @@
       const frontEl = document.getElementById("fcFront");
       const backArEl = document.getElementById("fcBackAr");
       const backSoEl = document.getElementById("fcBackSo");
-      const dirPill = document.getElementById("fcDirPill");
       if (!list.length) {
         document.getElementById("fcProgress").textContent = "0 / 0";
         frontEl.dir = "ltr";
@@ -1594,25 +1597,10 @@
       const realIdx = list[fcPos];
       const card = FLASHCARDS[realIdx];
       document.getElementById("fcProgress").textContent = `${fcPos + 1} / ${list.length}`;
-      if (!fcReverse) {
-        dirPill.textContent = "Carabiga ka bilow";
-        frontEl.dir = "rtl";
-        frontEl.className = "fc-front ar-body";
-        frontEl.textContent = card.front_ar || "";
-        backArEl.textContent = card.back_ar || "";
-        backSoEl.textContent = card.back_so || "";
-        backSoEl.dir = "ltr";
-        backSoEl.classList.remove("ar-body");
-      } else {
-        dirPill.textContent = "Soomaaliga ka bilow";
-        frontEl.dir = "ltr";
-        frontEl.className = "fc-front";
-        frontEl.textContent = card.back_so || card.back_ar || "";
-        backArEl.textContent = card.front_ar || "";
-        backSoEl.textContent = card.back_ar || "";
-        backSoEl.dir = "rtl";
-        backSoEl.classList.add("ar-body");
-      }
+      frontEl.dir = "rtl";
+      frontEl.textContent = card.front_ar || "";
+      backArEl.textContent = card.back_ar || "";
+      backSoEl.textContent = card.back_so || "";
       updateFcStats();
     }
     function flipCard() { document.getElementById("fcStage").classList.toggle("flipped"); }
@@ -1639,9 +1627,10 @@
       showToast("Kaararka waa la isku qasay");
     }
     function toggleFcDir() {
-      fcReverse = !fcReverse;
-      document.getElementById("btnFcDir").innerHTML = "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/></svg>" + `<span>${fcReverse ? "Carabiga hor mari" : "Soomaaliga hor mari"}</span>`;
-      renderCard();
+      fcSoFirst = !fcSoFirst;
+      document.getElementById("fcBack").prepend(document.getElementById(fcSoFirst ? "fcBackSo" : "fcBackAr"));
+      document.getElementById("btnFcDir").querySelector("span").textContent = fcSoFirst ? "Jawaabta Carabiga hor mari" : "Jawaabta Soomaaliga hor mari";
+      showToast(fcSoFirst ? "Jawaabta Soomaaliga ayaa hor imanaysa" : "Jawaabta Carabiga ayaa hor imanaysa");
     }
     function rateCard(status) {
       const list = getFilteredCards();
